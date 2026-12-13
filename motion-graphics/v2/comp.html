@@ -33,6 +33,7 @@ html,body{width:720px;height:1282px;overflow:hidden;font-family:Inter,sans-serif
 <div id="bgLight" class="L bg"></div>
 <div id="bgGreen" class="L bg grid"></div>
 <div id="bgRed" class="L bg grid"></div>
+<img id="brBack" class="L" style="object-fit:cover;opacity:0;filter:brightness(.68)">
 <img id="vid">
 <!-- text behind person -->
 <div id="behind340" class="big" style="top:110px;font-size:230px;color:#ff3b3b;text-shadow:0 8px 30px rgba(0,0,0,.4)">$340</div>
@@ -40,6 +41,9 @@ html,body{width:720px;height:1282px;overflow:hidden;font-family:Inter,sans-serif
 <div id="bigMo" class="big" style="top:300px;font-size:60px;color:#fff;letter-spacing:0">PER MONTH</div>
 <canvas id="cut" width="720" height="1282"></canvas>
 
+<div id="brCard" class="el" style="left:40px;top:70px;width:640px;height:500px;border-radius:28px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.35);border:5px solid #fff"><img id="brCardImg" style="width:100%;height:100%;object-fit:cover"></div>
+<img id="brFront" class="L" style="object-fit:cover;opacity:0">
+<div id="halfp" class="el pill" style="left:50%;top:530px;background:#1fbf5b;font-size:36px">HALF MY OFFICE ALREADY DID IT</div>
 <!-- MAP + STATES -->
 <div id="hdr" class="el" style="left:0;width:720px;top:22px;text-align:center"><div class="k" style="font-size:40px;color:#fff">IS YOUR STATE <span style="color:#ffd400">ON THIS LIST?</span></div></div>
 <div id="deadline" class="el pill" style="left:50%;top:18px;background:#e5303a;font-size:36px;display:flex;align-items:center;gap:12px">
@@ -69,7 +73,7 @@ html,body{width:720px;height:1282px;overflow:hidden;font-family:Inter,sans-serif
  <svg width="52" height="52" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>IT'S NOT FAKE</div>
 
 <!-- how it works -->
-<div id="hiw" class="el" style="left:30px;top:24px"><div class="k" style="font-size:40px;color:#fff">HOW IT <span style="color:#ffd400">WORKS</span></div></div>
+<div id="hiw" class="el" style="left:30px;top:24px"><div class="k" style="font-size:40px;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.8)">HOW IT <span style="color:#ffd400">WORKS</span></div></div>
 <div id="phone" class="el phone" style="left:30px;top:90px;width:330px;height:640px">
  <div class="screen">
   <div class="k" style="font-size:24px">Rate Check</div>
@@ -173,7 +177,13 @@ function caption(t,y){const cap=$('cap');cap.style.top=y+'px';
 // ---------- frame images
 const vid=$('vid'),cut=$('cut'),cx=cut.getContext('2d'),mc=document.createElement('canvas');mc.width=720;mc.height=1282;const mx=mc.getContext('2d');
 async function loadImg(src){const im=new Image();im.src=src;await im.decode();return im;}
-async function setFrame(n){
+const BR={mgr:{t0:7.55,t1:9.95,off:0.3},office:{t0:19.6,t1:22.1,off:0.5},car:{t0:30.75,t1:32.3,off:1.0},lunch:{t0:35.3,t1:37.2,off:0.8}};
+let BRK=null;
+async function setBroll(t){BRK=null;for(const k in BR){const b=BR[k];if(t>=b.t0-.05&&t<=b.t1+.2){BRK=k;const n=Math.min(180,Math.max(1,Math.floor((t-b.t0+b.off)*30)+1));
+  const src='broll/'+k+'/'+String(n).padStart(5,'0')+'.jpg';const im=await loadImg(src);
+  const el=k==='office'?$('brCardImg'):k==='car'?$('brBack'):$('brFront');el.src=im.src;await el.decode();}}}
+async function setFrame(n,t){
+  if(t!==undefined) await setBroll(t);
   const id=String(n).padStart(5,'0');
   const [f,m]=await Promise.all([loadImg('src/'+id+'.jpg'),loadImg('mask/'+id+'.png')]);
   vid.src=f.src;await vid.decode();
@@ -189,6 +199,12 @@ function render(t){
   vid.style.filter=`grayscale(${l.gray}) brightness(${1-.5*l.gray})`;
   cut.style.filter=l.vo<.99?'drop-shadow(0 0 18px rgba(0,0,0,.45))':'none';
   bgs(t);
+  const bw=(b)=>clamp(Math.min((t-b.t0)/.15,(b.t1-t)/.15));
+  $('brFront').style.opacity=BRK==='mgr'?bw(BR.mgr):BRK==='lunch'?bw(BR.lunch):0;
+  $('brFront').style.transform=`scale(${1.04+.04*((t%6)/6)})`;
+  $('brBack').style.opacity=BRK==='car'?bw(BR.car):0;
+  anim($('brCard'),t,19.65,22.0,{mode:'down'});
+  anim($('halfp'),t,20.3,22.0,{mode:'pop',c:true});
   // MAP + list : 0-7.3 and 49.6-55
   const mapOn=(t>=0&&t<7.4)||(t>=49.55);
   anim($('map'),t,-1,7.2,{mode:'down'}); if(t>49.5) anim($('map'),t,49.6,56,{mode:'down'});
@@ -208,7 +224,7 @@ function render(t){
   anim($('behind340'),t,14.55,15.95,{mode:'up'});
   anim($('q2'),t,17.85,19.35,{mode:'pop'});
   // office
-  anim($('office'),t,19.7,21.95,{mode:'down',c:true});
+  
   for(let i=0;i<10;i++){const a=clamp((t-(20.3+i*.12))/.25);const ch=$('d'+i).querySelector('.dchk');
     ch.style.transform=`scale(${i%2==0||i<0?(a>0?back(a):0):0})`;
     $('d'+i).style.background=(i%2==0&&a>0)?'#d9f7e5':'#fff';}
@@ -222,7 +238,7 @@ function render(t){
   q('pq1',27.2);q('pq2',30.88);q('pq3',32.16);q('pres',33.76);
   const sel=t>28.6;$('optNone').style.background=sel?'#1fbf5b':'#fff';$('optNone').style.color=sel?'#fff':'#333';$('optNone').style.borderColor=sel?'#1fbf5b':'#ccd';
   $('qual').style.opacity=clamp((t-29.9)/.2);
-  const car='My car details';$('typed').textContent=car.slice(0,Math.floor(clamp((t-31.2)/.9)*car.length));
+  const car='2021 Toyota Camry';$('typed').textContent=car.slice(0,Math.floor(clamp((t-31.2)/.9)*car.length));
   $('caret').style.opacity=t>30.9&&t<32.3&&Math.floor(t*3)%2?1:0;
   $('hand2').setAttribute('transform',`rotate(${t*200} 12 13)`);
   $('pbar').style.width=(5+95*clamp((t-27.2)/6.8))+'%';

@@ -12,6 +12,6 @@ const srv=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(q.
  await p.evaluate(()=>document.fonts.ready);
  fs.mkdirSync(root+'/'+outdir,{recursive:true});
  for(const t of list){const n=Math.min(1652,Math.round(t*30)+1);
-  await p.evaluate(async([n,t])=>{await API.setFrame(n);API.render(t);},[n,t]);
+  await p.evaluate(async([n,t])=>{await API.setFrame(n,t);API.render(t);},[n,t]);
   await p.screenshot({path:`${root}/${outdir}/${String(Math.round(t*30)).padStart(5,'0')}.jpg`,type:'jpeg',quality:92});}
  await br.close();srv.close();})();
