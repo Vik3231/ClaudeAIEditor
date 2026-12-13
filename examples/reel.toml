@@ -1,0 +1,55 @@
+# Turn landscape footage into a 9:16 Reel / TikTok / Short.
+# Render with:  vedit render examples/reel.toml
+# Paths are relative to this file, so put your footage in examples/footage/.
+
+output = "out/reel.mp4"
+
+[settings]
+crf = 20            # quality: 18 near-lossless, 23 good, 28 small
+preset = "medium"   # slower presets give smaller files at the same quality
+
+# Clips are trimmed and joined in order.
+[[clips]]
+src = "footage/intro.mp4"
+start = "0:02"
+end = "0:07"
+
+[[clips]]
+src = "footage/demo.mp4"
+start = 12
+duration = 8
+
+[timeline]
+transition = 0.4    # crossfade between clips, in seconds
+
+# Steps run in order on the joined video.
+[[steps]]
+op = "fit"
+aspect = "9:16"
+mode = "blur"       # pad | blur | crop | stretch
+
+[[steps]]
+op = "text"
+text = "3 tricks you\nnever knew"
+end = 3
+position = "top"
+
+[[steps]]
+op = "overlay"
+image = "footage/logo.png"
+position = "bottom-right"
+opacity = 0.85
+
+[[steps]]
+op = "music"
+audio = "footage/music.mp3"
+volume_db = -16
+
+[[steps]]
+op = "normalize"
+lufs = -14
+
+[[steps]]
+op = "fade"
+fade_in = 0.3
+fade_out = 0.8

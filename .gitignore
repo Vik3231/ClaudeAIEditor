@@ -1,0 +1,14 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+# media you're working on
+out/
+footage/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.gif

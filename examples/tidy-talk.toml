@@ -1,0 +1,17 @@
+# Clean up a talking-head recording: remove mistakes, burn in captions, even out the sound.
+# Render with:  vedit render examples/tidy-talk.toml
+
+input = "footage/talk.mp4"
+output = "out/talk-clean.mp4"
+
+[[steps]]
+op = "cut"
+remove = ["0:00-0:03.2", "1:14-1:21", ["2:40", "2:44.5"]]
+
+[[steps]]
+op = "subtitles"
+file = "footage/talk.srt"     # timed to the cut video
+style = "FontSize=22,Outline=2,MarginV=40"
+
+[[steps]]
+op = "normalize"
