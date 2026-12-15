@@ -1,0 +1,16 @@
+const ST=["Massachusetts","New Jersey","Florida","Idaho","Virginia","Connecticut","Colorado","New Mexico","Pennsylvania","Washington"];
+const PANEL=`<div style="font:800 26px Inter;color:#0a58d0;text-align:center;letter-spacing:.5px;margin-bottom:8px">ONLY FOR DRIVERS IN THESE 10 STATES</div>
+<div style="display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:4px 10px">${ST.map((s,i)=>`<div style="display:flex;align-items:center;gap:7px;font:800 26px Inter;color:#0b2a5b"><b data-t="-1" style="width:24px;height:24px;border-radius:50%;background:#0a58d0;color:#fff;font:900 15px Inter;display:flex;align-items:center;justify-content:center;flex:none">✓</b>${s}</div>`).join('')}</div>`;
+window.CFGDATA={dur:55.1,cardTop:815,capTop:1120,capOff:99,glow:[[0,2.2],[49.6,52.6]],els:[
+ {t0:-1,t1:99,cls:'panel',st:'left:16px;width:688px;top:14px;background:rgba(255,255,255,.97);border-radius:22px;padding:14px 18px 16px;box-shadow:0 14px 40px rgba(0,0,0,.45)',html:PANEL},
+ {t0:-1,t1:7.3,cls:'card',html:`<div class="lab">Insurance reduction program</div><div class="big">Apply before the<br>end of this week</div>`},
+ {t0:14.55,t1:17.2,cls:'card',html:`<div class="lab">What she was paying</div><div class="big" style="font-size:72px">$340<span style="font-size:44px;color:#555"> / month</span></div>`},
+ {t0:20.2,t1:22.15,cls:'card',html:`<div class="lab">Her office</div><div class="big">Half of them have<br>already done it</div>`},
+ {t0:25.85,t1:30.75,cls:'card',html:`<div class="lab">How it works · Step 1</div><div class="big">No accidents in the last 5 years?</div><div class="ok" data-t="29.95">✓ You could qualify</div>`},
+ {t0:30.85,t1:35.3,cls:'card',html:`<div class="lab">Step 2</div><div class="big">Enter your car</div><div class="ok" style="color:#0a58d0" data-t="32.75">⏱ About 2 minutes</div>`},
+ {t0:37.35,t1:42.15,cls:'card',html:`<div class="lab">Her monthly price</div><div class="rowp"><span class="k">Before</span><span data-strike="39.0">$340/month</span></div><div class="rowp" data-t="39.0" style="border-top:3px solid #eee"><span class="k">Now</span><span style="color:#13803b;font-size:64px">$59/month</span></div>`},
+ {t0:42.25,t1:43.65,cls:'card',html:`<div style="display:flex;align-items:center;gap:24px"><div style="width:110px;height:110px;border-radius:50%;background:#13803b;color:#fff;font:900 64px Inter;display:flex;align-items:center;justify-content:center;flex:none">✓</div><div><div class="lab" style="color:#13803b">You can trust it</div><div class="big">State-approved</div></div></div>`},
+ {t0:43.7,t1:49.45,cls:'card',html:`<div class="lab">Why it costs less</div><div class="big">No agent in the middle</div><div class="ok" data-t="45.6">✓ $0 commission</div><div class="ok" style="margin-top:4px" data-t="46.55">✓ $0 agent fees</div>`},
+ {t0:49.55,t1:52.6,cls:'card',st:'text-align:center',html:`<div class="bob" style="font:900 70px/1 Inter;color:#0a58d0;transform-origin:center">↑</div><div class="big">Is your state<br>on the list above?</div>`},
+ {t0:52.65,t1:56,cls:'card',st:'text-align:center',html:`<div class="lab">Check before the week ends</div><div class="big" style="font-size:50px">Tap the button below<br>to check your state</div><div class="bob" style="font:900 72px/1 Inter;color:#0a58d0;margin-top:2px">↓</div>`},
+]};
