@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(anton.woff2)}
+@font-face{font-family:Mont;src:url(mont.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:720px;height:1280px;overflow:hidden;background:#000}
+.L{position:absolute;left:0;top:0;width:720px;height:1280px}
+#bgv{position:absolute;left:-20px;top:-36px;width:760px;height:1352px;object-fit:cover;opacity:0}
+#bgtint{opacity:0}
+#camwrap{position:absolute;left:0;top:0;width:720px;height:1280px;transform-origin:360px 420px}
+#vid,#cut{position:absolute;left:0;top:0;width:720px;height:1280px}
+#flash{background:#fff;opacity:0}
+.el{position:absolute;opacity:0}
+.T{position:absolute;left:0;width:720px;text-align:center;pointer-events:none}
+.T .ln{display:block;white-space:nowrap}
+.T .w{display:inline-block;font:400 112px/0.95 Anton;letter-spacing:1px;color:#fff;text-transform:uppercase;
+  -webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.55),0 12px 34px rgba(0,0,0,.6)}
+.y{color:#ffd400!important}.r{color:#ff2d3d!important}.g{color:#2bff88!important}
+.sm .w{font-size:62px}
+#cap{position:absolute;left:30px;width:660px;top:1040px;text-align:center}
+#cap .w{display:inline-block;font:900 50px/1.15 Mont;color:#fff;text-transform:uppercase;margin:0 13px;
+  -webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:0 5px 0 rgba(0,0,0,.6)}
+#cap .w.on{color:#ffd400;transform:scale(1.12)}
+.card{background:#fff;border-radius:26px;box-shadow:0 26px 60px rgba(0,0,0,.55);overflow:hidden}
+.ph{background:#111;border:7px solid #fff;border-radius:30px;box-shadow:0 26px 60px rgba(0,0,0,.6);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.stk{white-space:nowrap;font:900 34px Mont;color:#fff;padding:10px 20px;border-radius:14px;display:inline-block;text-transform:uppercase}
+#cursor{position:absolute;width:64px;height:64px;opacity:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.rip{position:absolute;border:6px solid #ffd400;border-radius:50%;opacity:0}
+</style></head><body>
+<img id="bgv">
+<div id="bgtint" class="L"></div>
+<div id="camwrap"><img id="vid"><canvas id="cut" width="1080" height="1920"></canvas></div>
+<div id="stage" class="L"></div>
+<div id="titles" class="L"></div>
+<div id="cap"></div>
+<svg id="cursor" viewBox="0 0 24 24"><path d="M4 2 L4 20 L9 15 L12.5 22 L15.5 20.6 L12 13.8 L19 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div id="flash" class="L"></div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-x,3), eo5=x=>1-Math.pow(1-x,5);
+const back=x=>{const c1=2.2,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+// ---------------- timeline config
+// scenes: cam = normal footage; cut = he is cut out over b-roll
+const SC=[[0,5.6,'cut','viral'],[5.6,13.9,'cam'],[13.9,18.9,'cut','city'],[18.9,22.6,'cut','office'],[22.6,28.4,'cam'],[28.4,35.1,'cut','car'],[35.1,99,'cam']];
+const BR={viral:{n:180,dark:.35,tint:'rgba(120,0,255,.25)'},city:{n:180,dark:.45,tint:'rgba(0,40,140,.35)'},office:{n:180,dark:.3,tint:'rgba(0,160,80,.18)'},car:{n:180,dark:.35,tint:'rgba(0,0,0,.1)'},cash:{n:180}};
+// punch zooms [time, strength]
+const PZ=[[1.84,.22],[2.64,.16],[4.24,.14],[7.52,.16],[10.56,.22],[15.76,.2],[17.12,.16],[20.16,.24],[21.6,.18],[23.44,.16],[26.8,.16],[30.88,.2],[33.84,.2],[36.72,.16],[39.76,.22]];
+// big titles: [t0,t1,y,[lines: [text,class]], size]
+const TT=[
+ [1.3,2.6,720,[["THIS GUY",""],["WENT VIRAL","y"]]],
+ [2.62,5.3,720,[["EXPOSED WHY YOU'RE",""],["OVERPAYING","r"]],[.62,1]],
+ [5.9,7.4,740,[["HERE'S",""],["WHY","y"]]],
+ [14.0,15.7,720,[["THE WEBSITE",""],["GOT TAKEN","r"],["DOWN","r"]],[.62,1,1]],
+ [17.0,18.8,720,[["A THREAT TO",""],["BIG INSURANCE","y"]],[.62,.9]],
+ [19.36,20.65,720,[["BUT NOW",""],["IT'S BACK","g"]]],
+ [20.7,22.5,720,[["AMERICANS ARE",""],["GOING CRAZY","y"]],[.62,1]],
+ [26.3,27.9,740,[["NO HEFTY",""],["COMMISSIONS","r"]],[.62,.86]],
+ [35.25,37.0,740,[["LINK",""],["BELOW","y"],["⬇",""]],[1,1,.7]],
+];
+// ---------------- build
+function buildTitles(){$('titles').innerHTML=TT.map((T,i)=>`<div class="T" id="T${i}" style="top:${T[2]}px">${T[3].map((l,j)=>`<span class="ln" id="T${i}_${j}"><span class="w ${l[1]}" style="font-size:${Math.round(112*((T[4]||[])[j]||1))}px">${l[0]}</span></span>`).join('')}</div>`).join('');}
+const G=(id,html,st)=>`<div id="${id}" class="el" style="${st}">${html}</div>`;
+function buildStage(){$('stage').innerHTML=[
+ // viral sticker
+ G('viralTag',`<span class="stk" style="background:#ff2d55;font-size:40px;transform:rotate(-6deg);display:inline-block">🔥 VIRAL</span>`,'left:440px;top:140px'),
+ // payment bar graphic
+ G('payCard',`<div class="card" style="width:620px;padding:24px 26px">
+   <div style="font:900 30px Mont;color:#111;text-transform:uppercase">Your monthly payment</div>
+   <div style="display:flex;height:74px;border-radius:16px;overflow:hidden;margin-top:16px;background:#eee">
+     <div id="barA" style="background:#ff2d3d;width:0;display:flex;align-items:center;justify-content:center;font:900 24px Mont;color:#fff;white-space:nowrap;overflow:hidden">AGENT COMMISSION</div>
+     <div id="barB" style="background:#18c964;flex:1;display:flex;align-items:center;justify-content:center;font:900 22px Mont;color:#fff;white-space:nowrap;overflow:hidden">INSURANCE</div></div>
+   <div style="display:flex;justify-content:space-between;font:800 22px Mont;color:#666;margin-top:10px"><span>where most of it goes</span><span>what you need</span></div></div>`,'left:50px;top:110px'),
+ // cash b-roll card
+ G('cashCard',`<div class="ph" style="width:300px;height:420px"><img id="cashImg"></div>`,'left:400px;top:520px'),
+ G('commTag',`<span class="stk" style="background:#ff2d3d">💸 Agent commission</span>`,'left:300px;top:930px'),
+ // taken down stamp
+ G('downStamp',`<div style="border:8px solid #ff2d3d;border-radius:18px;padding:6px 22px;font:400 70px Anton;color:#ff2d3d;transform:rotate(-12deg);background:rgba(0,0,0,.35)">OFFLINE</div>`,'left:420px;top:150px'),
+ // you -> agent -> insurance
+ G('flowCard',`<div class="card" style="width:640px;padding:26px 24px">
+   <div style="display:flex;align-items:center;justify-content:space-between">
+   ${['🙋 You','🧑‍💼 Agent','🛡️ Insurance'].map((s,i)=>`<div id="fl${i}" style="text-align:center;position:relative"><div style="font-size:64px;line-height:1">${s.split(' ')[0]}</div><div style="font:900 24px Mont;color:#111;margin-top:6px;text-transform:uppercase">${s.split(' ')[1]}</div>${i==1?'<div id="flX" style="position:absolute;left:-14px;top:-10px;font:400 120px/1 Anton;color:#ff2d3d;opacity:0">✕</div>':''}</div>${i<2?`<div id="fa${i}" style="flex:1;height:8px;background:#0a84ff;margin:0 10px 30px;border-radius:4px"></div>`:''}`).join('')}
+   </div></div>`,'left:40px;top:110px'),
+ // price tags
+ G('p1',`<div class="card" style="padding:18px 30px;text-align:center;transform:rotate(-4deg)"><div style="font:900 28px Mont;color:#555;text-transform:uppercase">Liability</div><div style="font:400 110px/1 Anton;color:#111"><span id="p1n">$0</span><span style="font-size:44px">/mo</span></div></div>`,'left:24px;top:690px'),
+ G('p2',`<div class="card" style="padding:18px 30px;text-align:center;transform:rotate(4deg);background:#ffd400"><div style="font:900 28px Mont;color:#111;text-transform:uppercase">Full coverage</div><div style="font:400 110px/1 Anton;color:#111"><span id="p2n">$0</span><span style="font-size:44px">/mo</span></div></div>`,'left:392px;top:800px'),
+ // CTA button
+ G('btn',`<div style="white-space:nowrap;background:#ff2d55;color:#fff;border-radius:999px;padding:26px 52px;font:900 44px Mont;text-transform:uppercase;box-shadow:0 18px 40px rgba(255,45,85,.55),0 0 0 6px #fff">Check my price ➜</div>`,'left:50%;top:740px'),
+ G('share',`<span class="stk" style="background:#0a84ff;font-size:40px">↗ Share with friends</span>`,'left:50%;top:900px'),
+ '<div id="rip" class="rip"></div>'
+].join('');}
+let WORDS=[],CH=[];
+function buildChunks(){CH=[];let cur=[];WORDS.forEach((w,i)=>{const p=WORDS[i-1];
+  if(cur.length&&(cur.length>=3||cur.map(x=>x[0]).join(' ').length+w[0].length>16||(p&&w[1]-p[2]>0.3)||/[.,?!]$/.test(p[0]))){CH.push(cur);cur=[];}cur.push(w);});if(cur.length)CH.push(cur);}
+function caption(t,hide){const cap=$('cap');
+  const i=CH.findIndex((c,i)=>t>=c[0][1]-.05&&t<(CH[i+1]?Math.min(CH[i+1][0][1]-.05,c[c.length-1][2]+.4):c[c.length-1][2]+.4));
+  if(hide||i<0){cap.innerHTML='';return;}const c=CH[i];let last=-1;c.forEach((w,k)=>{if(t>=w[1]-.03)last=k;});
+  const a=eo5(clamp((t-c[0][1]+.05)/.12));
+  cap.innerHTML=c.map((w,k)=>`<span class="w${k===last?' on':''}">${w[0]}</span>`).join('');cap.style.transform=`scale(${.7+.3*back(a)})`;}
+// ---------------- frames
+const cx=$('cut').getContext('2d'),mc=document.createElement('canvas');mc.width=1080;mc.height=1920;const mx=mc.getContext('2d');
+const scene=t=>SC.find(s=>t>=s[0]&&t<s[1]);
+async function li(src){const im=new Image();im.src=src;await im.decode();return im;}
+let curCut=false;
+async function setFrame(n,t){const id=String(n).padStart(5,'0');const S=scene(t);
+  const jobs=[li('src/'+id+'.jpg')];
+  if(S[2]==='cut'){jobs.push(li('mask/'+id+'.png').catch(()=>null));}
+  const brs=[];if(S[3])brs.push(['bgv',S[3],S[0]]);if(t>=10.3&&t<13.9)brs.push(['cashImg','cash',10.3]);
+  for(const [el,k,a] of brs){const bn=Math.min(BR[k].n,Math.max(1,Math.floor((t-a)*30*.8)+1));jobs.push((async()=>{const e=$(el);e.src='broll/'+k+'/'+String(bn).padStart(5,'0')+'.jpg';await e.decode();})());}
+  const r=await Promise.all(jobs);const f=r[0];
+  const v=$('vid');v.src=f.src;await v.decode();
+  curCut=S[2]==='cut'&&!!r[1];
+  if(curCut){const m=r[1];cx.clearRect(0,0,1080,1920);cx.drawImage(f,0,0);mx.clearRect(0,0,1080,1920);mx.drawImage(m,0,0,1080,1920);
+    const a=cx.getImageData(0,0,1080,1920),b=mx.getImageData(0,0,1080,1920);
+    for(let i=3;i<a.data.length;i+=4){let x=b.data[i-3];a.data[i]=Math.min(255,Math.max(0,(x-50)*1.5));}
+    cx.putImageData(a,0,0);}
+}
+// ---------------- render
+function pop(el,t,t0,t1,{dy=0,rot=0,c=false,out=.18,sc0=.2}={}){let o=0,s=1,y=0;
+  if(t>=t0&&t<=t1+out){const a=clamp((t-t0)/.28),z=clamp((t1+out-t)/out);o=Math.min(clamp(a*3),z);s=(sc0+(1-sc0)*back(a))*(1+.0*(1-z));y=dy*(1-eo(a));if(z<1)s*=1-.4*(1-z);}
+  el.style.opacity=o;el.style.transform=`${c?'translateX(-50%) ':''}translateY(${y}px) rotate(${rot*(1-clamp((t-t0)/.3))}deg) scale(${s})`;return o;}
+function render(t){const S=scene(t);
+  // zoom: base slow push + punches
+  let z=1.04+.02*Math.sin(t*.4);for(const [p,k] of PZ){const d=t-p;if(d>=-.04&&d<.9){const a=d<.08?eo5(clamp((d+.04)/.12)):1-eo(clamp((d-.08)/.8))*.75;z+=k*a;}}
+  // scene-change whip
+  let tb=0;for(const s of SC.slice(1)){const d=t-s[0];if(Math.abs(d)<.16)tb=Math.max(tb,1-Math.abs(d)/.16);}
+  const shake=tb>0?(Math.sin(t*90)*14*tb):0;
+  $('camwrap').style.transform=`translate(${shake}px,${-shake*.5}px) scale(${z+.25*tb})`;$('camwrap').style.filter=tb>.1?`blur(${tb*12}px)`:'none';
+  $('flash').style.opacity=tb>.7?(tb-.7)*1.6:0;
+  const cut=curCut;$('vid').style.opacity=cut?0:1;$('cut').style.opacity=cut?1:0;
+  $('bgv').style.opacity=cut?1:0;const b=S[3]?BR[S[3]]:null;
+  if(b){$('bgv').style.filter=`brightness(${1-b.dark}) saturate(1.2) blur(${2}px)`;$('bgv').style.transform=`scale(${1.05+.04*(t-S[0])/5})`;$('bgtint').style.background=b.tint;$('bgtint').style.opacity=1;}else $('bgtint').style.opacity=0;
+  // titles
+  let tOn=false;
+  TT.forEach((T,i)=>{const on=t>=T[0]&&t<=T[1]+.15;if(on)tOn=true;
+    T[3].forEach((l,j)=>{const e=$(`T${i}_${j}`);const st=T[0]+j*.09;const a=clamp((t-st)/.24),z=clamp((T[1]+.15-t)/.15);
+      const o=on&&t>=st?Math.min(1,z):0;const s=on?(.3+.7*back(a))*(z<1?1+.3*(1-z):1):1;
+      const jit=(t-st)<.35&&(t-st)>0?Math.sin(t*80+j)*5*(1-(t-st)/.35):0;
+      e.style.opacity=o;e.style.transform=`translateX(${jit}px) rotate(${(j%2?3:-3)*(1-eo(a))}deg) scale(${s})`;});});
+  // glitch on TAKEN DOWN
+  const gl=t>=14.0&&t<15.7&&Math.floor(t*14)%3===0;$('T3').style.filter=gl?'drop-shadow(5px 0 0 #00e5ff) drop-shadow(-5px 0 0 #ff00aa)':'none';$('T3').style.marginLeft=gl?(Math.sin(t*120)*8)+'px':'0';
+  // stage
+  pop($('viralTag'),t,1.84,5.4,{rot:-30});
+  pop($('payCard'),t,7.5,10.25,{dy:-60,sc0:.6});
+  const ba=eo(clamp((t-8.0)/.9));$('barA').style.width=(ba*72)+'%';
+  pop($('cashCard'),t,10.4,13.8,{rot:12,sc0:.4});$('cashCard').style.transform+=` rotate(5deg)`;
+  pop($('commTag'),t,10.56,13.8,{rot:-15});
+  pop($('downStamp'),t,15.76,18.8,{sc0:2.2,rot:-20});
+  pop($('flowCard'),t,22.7,26.2,{dy:-60,sc0:.6});
+  const xa=clamp((t-23.44)/.2);$('flX').style.opacity=xa;$('flX').style.transform=`scale(${1.8-.8*eo(xa)})`;
+  ['fa0','fa1'].forEach(id=>$(id).style.background=t>23.44?'#ccc':'#0a84ff');$('fl1').style.opacity=t>23.7?.45:1;
+  pop($('p1'),t,30.7,35.0,{sc0:.1,rot:-25});const c1=eo(clamp((t-30.8)/.5));$('p1n').textContent='$'+Math.round(19*c1);
+  pop($('p2'),t,33.7,35.0,{sc0:.1,rot:25});const c2=eo(clamp((t-33.8)/.5));$('p2n').textContent='$'+Math.round(29*c2);
+  pop($('btn'),t,37.15,42.5,{c:true,sc0:.3});pop($('share'),t,40.5,42.5,{c:true,sc0:.3});
+  // button press + cursor
+  const press=t>=39.72&&t<39.9;$('btn').style.transform+=press?' scale(.9)':'';
+  const cu=$('cursor');if(t>=38.2&&t<41.2){const a=eo(clamp((t-38.3)/1.3));cu.style.opacity=Math.min(1,clamp((t-38.2)/.15));
+    const x=640-(640-400)*a,y=1200-(1200-800)*a;cu.style.left=x+'px';cu.style.top=y+'px';cu.style.transform=`scale(${press?.82:1})`;}else cu.style.opacity=0;
+  const rp=$('rip');const ra=clamp((t-39.76)/.45);if(t>=39.76&&ra<1){rp.style.opacity=1-ra;const r=40+160*eo(ra);rp.style.left=(400-r)+'px';rp.style.top=(810-r)+'px';rp.style.width=rp.style.height=(2*r)+'px';}else rp.style.opacity=0;
+  // captions hidden during big titles and the bar graphic headline
+  caption(t,tOn);
+}
+window.API={setWords:w=>{WORDS=w;buildChunks();},setFrame,render};
+buildTitles();buildStage();
+</script></body></html>
