@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__TikTok_for_Business__auth_advertiser_get",
+      "mcp__TikTok_for_Business__report_integrated_get",
+      "mcp__TikTok_for_Business__smart_plus_campaign_get",
+      "mcp__TikTok_for_Business__smart_plus_adgroup_get",
+      "mcp__TikTok_for_Business__smart_plus_ad_get",
+      "mcp__TikTok_for_Business__tool_list",
+      "mcp__TikTok_for_Business__tool_get",
+      "mcp__Voluum__get_session_context",
+      "mcp__Voluum__get_reporting_guide",
+      "mcp__Voluum__run_report",
+      "mcp__claude-code-remote__get_trigger",
+      "ReadNotifications",
+      "PushNotification"
+    ]
+  }
+}
