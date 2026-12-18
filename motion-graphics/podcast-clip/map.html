@@ -1,8 +1,8 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:1080px;height:1920px;background:transparent}
-svg{position:absolute;left:30px;top:70px}
+svg{position:absolute;left:25px;top:120px}
 .s{fill:rgba(255,255,255,.42);stroke:rgba(255,255,255,.95);stroke-width:1.1}
 .h{fill:#ffd21f;stroke:#fff;stroke-width:1.4}</style></head><body>
-<svg width="1020" height="634" viewBox="0 0 660 410"><g id="g"></g></svg>
+<svg width="1030" height="640" viewBox="0 0 660 410"><g id="g"></g></svg>
 <script>
 const SEL=new Set(["Massachusetts","New Jersey","Florida","Idaho","Virginia","Connecticut","Colorado","New Mexico","Pennsylvania","Washington"]);
 window.draw=st=>{document.getElementById('g').innerHTML=st.map(s=>`<path class="${SEL.has(s.n)?'h':'s'}" d="${s.d}"/>`).join('');}
