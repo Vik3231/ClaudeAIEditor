@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;src:url(mont.woff2);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:720px;height:1280px;overflow:hidden;background:transparent}
+#st{position:absolute;left:40px;width:640px;top:842px;background:rgba(10,10,12,.62);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:16px 26px 18px}
+#st .h{font:800 22px Mont;letter-spacing:2px;color:#ffe14d;text-align:center;margin-bottom:8px}
+#st .g{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px}
+#st .g div{font:700 27px/1.35 Mont;color:#fff;display:flex;align-items:center;gap:10px}
+#st .g div:before{content:'';width:9px;height:9px;border-radius:50%;background:#ffe14d;flex:none}
+#cap{position:absolute;left:30px;width:660px;top:700px;text-align:center}
+#cap span{display:inline-block;font:800 44px/1.2 Mont;color:#fff;margin:0 6px;text-shadow:0 0 2px #000,0 3px 10px rgba(0,0,0,.8),0 0 18px rgba(0,0,0,.4)}
+#cap span.on{color:#ffe14d}
+</style></head><body>
+<div id="st"><div class="h">ONLY IN THESE 10 STATES</div><div class="g"></div></div>
+<div id="cap"></div>
+<script>
+const ST=["Massachusetts","New Jersey","Florida","Idaho","Virginia","Connecticut","Colorado","New Mexico","Pennsylvania","Washington"];
+document.querySelector('#st .g').innerHTML=ST.map(s=>`<div>${s}</div>`).join('');
+let W=[],CH=[];
+function chunks(){CH=[];let c=[];W.forEach((w,i)=>{const p=W[i-1];if(c.length&&(c.length>=4||c.map(x=>x[0]).join(' ').length+w[0].length>20||(p&&w[1]-p[2]>.3)||/[.,?!:]$/.test(p[0]))){CH.push(c);c=[];}c.push(w);});if(c.length)CH.push(c);}
+function render(t){const cap=document.getElementById('cap');
+  const i=CH.findIndex((c,i)=>t>=c[0][1]-.05&&t<(CH[i+1]?Math.min(CH[i+1][0][1]-.05,c[c.length-1][2]+.5):c[c.length-1][2]+.5));
+  if(i<0){cap.innerHTML='';return;}const c=CH[i];let last=-1;c.forEach((w,k)=>{if(t>=w[1]-.03)last=k;});
+  cap.innerHTML=c.map((w,k)=>`<span class="${k===last?'on':''}">${w[0]}</span>`).join('');}
+window.API={setWords:w=>{W=w;chunks();},render};
+</script></body></html>
