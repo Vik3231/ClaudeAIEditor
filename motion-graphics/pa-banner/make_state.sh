@@ -40,7 +40,7 @@ R=$(python3 -c "from fractions import Fraction as F;print(float(F('$FPS')))"); N
 sed -i "s#i/25#i/$R#g; s#\*25)#*$R)#g" render.js
 (for v in 1 2 3; do STATE="$STATE" node render.js $v 0-$NF ov$v & done; wait)
 O=/home/user/ClaudeAIEditor/output; ENC="-c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart"
-ffmpeg -v error -y -i "$VID" -framerate $R -start_number 0 -i ov1/%05d.png -filter_complex "[0:v]scale=1080:1920,setsar=1,split[a][b];[a]boxblur=30:3,eq=brightness=-0.12[bg];[b]scale=886:1574[fg];[bg][fg]overlay=97:346[v0];[v0][1:v]overlay=0:0:eof_action=pass[v]" -map "[v]" -map 0:a $ENC -t $DUR $O/${PFX}V1.mp4
+ffmpeg -v error -y -i "$VID" -framerate $R -start_number 0 -i ov1/%05d.png -filter_complex "[0:v]scale=1080:1920,setsar=1,split[a][b];[a]boxblur=30:3,eq=brightness=-0.12[bg];[b]scale=810:1440[fg];[bg][fg]overlay=135:480[v0];[v0][1:v]overlay=0:0:eof_action=pass[v]" -map "[v]" -map 0:a $ENC -t $DUR $O/${PFX}V1.mp4
 for v in 2 3; do ffmpeg -v error -y -i "$VID" -framerate $R -start_number 0 -i ov$v/%05d.png -filter_complex "[0:v]scale=1080:1920,setsar=1[b];[b][1:v]overlay=0:0:eof_action=pass[v]" -map "[v]" -map 0:a $ENC -t $DUR $O/${PFX}V$v.mp4; done
 for v in 1 2 3; do ffmpeg -v error -y -ss 3 -i $O/${PFX}V$v.mp4 -frames:v 1 -vf scale=300:-1 chk$v.jpg; done
 ffmpeg -v error -y -i chk1.jpg -i chk2.jpg -i chk3.jpg -filter_complex hstack=3 check.jpg
