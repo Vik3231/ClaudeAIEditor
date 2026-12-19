@@ -29,7 +29,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
 <div id="v3" class="el"><div class="tag">ONLY FOR</div><div class="bar"><div class="l">PENNSYLVANIA DRIVERS</div></div><div class="sub" id="sub">Insurance reduction program · Check before the week ends</div></div>
 <div id="cap"></div>
 <script>
-const V=+new URLSearchParams(location.search).get('v')||1;
+const Q=new URLSearchParams(location.search);const V=+Q.get('v')||1;const STN=(Q.get('state')||'PENNSYLVANIA').toUpperCase()+' DRIVERS';
+document.querySelectorAll('#v1 .big,#v2 .b,#v3 .bar .l').forEach(e=>e.textContent=STN);
+function fit(e,maxW){let fs=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>maxW&&fs>40){fs-=2;e.style.fontSize=fs+'px';}}
+fit(document.querySelector('#v1 .big'),1020);fit(document.querySelector('#v2 .b'),1000);fit(document.querySelector('#v3 .bar .l'),980);
 ['v1','v2','v3'].forEach((id,i)=>document.getElementById(id).style.display=(i+1===V)?'block':'none');
 const CAPY={1:930,2:760,3:820}[V];document.getElementById('cap').style.top=CAPY+'px';
 let W=[],CH=[];
