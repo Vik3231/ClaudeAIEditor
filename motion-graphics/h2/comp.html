@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:720px;height:1282px;overflow:hidden;font-family:Inter,sans-serif;background:#0b1633}
+.L{position:absolute;left:0;top:0;width:720px;height:1282px}
+.bg{opacity:0}
+#bgNavy{background:radial-gradient(circle at 50% 30%,#21458f 0%,#0d1b3d 60%,#070f24 100%)}
+#bgLight{background:linear-gradient(180deg,#f4f6fb,#dde4f2)}
+#bgGreen{background:radial-gradient(circle at 50% 40%,#1fd16a 0%,#0c7a3a 60%,#05431f 100%)}
+#bgRed{background:radial-gradient(circle at 50% 40%,#ff5a5a 0%,#a3121d 60%,#5c0a10 100%)}
+.grid{background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:48px 48px}
+#vid,#cut{position:absolute;left:0;top:0;width:720px;height:1282px;transform-origin:360px 450px}
+.el{position:absolute;opacity:0}
+.card{background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:16px 24px;color:#111}
+.pill{border-radius:999px;padding:12px 26px;font-weight:900;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.35);white-space:nowrap}
+.k{font-weight:900;letter-spacing:-.5px}
+#cap{position:absolute;left:0;width:720px;text-align:center;font-weight:900;font-size:50px;color:#fff;
+  -webkit-text-stroke:9px #000;paint-order:stroke fill;letter-spacing:-.5px;text-transform:uppercase;line-height:1.1}
+#cap span{display:inline-block;margin:0 7px}
+#cap span.on{color:#ffd400}
+.st{font-weight:900;font-size:30px;color:#fff;background:#e5303a;padding:4px 14px;border-radius:10px;margin-bottom:8px;display:block;width:max-content;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.big{position:absolute;left:0;width:720px;text-align:center;font-weight:900;letter-spacing:-6px;opacity:0}
+.mapst{fill:#2a4a8c;stroke:#0d1b3d;stroke-width:.8}
+.hl{fill:#e5303a}
+.phone{background:#111;border-radius:40px;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.screen{background:#f5f6fa;border-radius:30px;width:100%;height:100%;overflow:hidden;position:relative;padding:22px 18px}
+.q{background:#fff;border-radius:14px;padding:12px 14px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,.08);opacity:0}
+.opt{display:inline-block;border:2px solid #ccd;border-radius:10px;padding:5px 12px;font-weight:800;font-size:18px;margin:6px 6px 0 0;color:#333}
+.desk{width:96px;height:96px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+</style></head><body>
+<div id="bgNavy" class="L bg grid"></div>
+<div id="bgLight" class="L bg"></div>
+<div id="bgGreen" class="L bg grid"></div>
+<div id="bgRed" class="L bg grid"></div>
+<canvas id="fx" class="L" width="720" height="1282"></canvas>
+<img id="vid">
+<!-- text behind person -->
+<div id="behind340" class="big" style="top:110px;font-size:230px;color:#ff3b3b;text-shadow:0 8px 30px rgba(0,0,0,.4)">$340</div>
+<div id="bigOld" class="big" style="top:70px;font-size:210px;color:#fff">$<span id="bigN">340</span></div>
+<div id="bigMo" class="big" style="top:300px;font-size:60px;color:#fff;letter-spacing:0">PER MONTH</div>
+<canvas id="cut" width="720" height="1282"></canvas>
+
+<!-- MAP + STATES -->
+<div id="hdr" class="el" style="left:0;width:720px;top:22px;text-align:center"><div class="k" style="font-size:40px;color:#fff"></div></div>
+<div id="deadline" class="el pill" style="left:50%;top:18px;background:#e5303a;font-size:36px;display:flex;align-items:center;gap:12px">
+  <svg width="40" height="40" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="2.6" fill="none"/><line id="hand" x1="12" y1="12" x2="12" y2="5.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+  APPLY BEFORE THIS WEEK ENDS</div>
+<svg id="map" class="el" style="left:30px;top:78px" width="660" height="410" viewBox="0 0 660 410"></svg>
+<div id="stlist" class="el" style="left:22px;top:470px"></div>
+
+<!-- story -->
+<div id="scroll" class="el pill" style="left:50%;top:18px;background:#555;font-size:34px;display:flex;align-items:center;gap:12px">
+ <svg id="sarr" width="38" height="38" viewBox="0 0 24 24"><path d="M12 21V6m0 0l-7 7m7-7l7 7" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>EVERYONE ELSE: KEEP SCROLLING</div>
+<div id="hdr2" class="el" style="left:0;width:720px;top:22px;text-align:center"><div class="k" style="font-size:40px;color:#fff">LIVE IN <span style="color:#ffd400">ONE OF THEM?</span></div></div>
+<div id="serious" class="el" style="left:120px;top:200px;font-weight:900;font-size:80px;color:#fff;background:#e5303a;padding:6px 26px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.4)">I'M SERIOUS.</div>
+<div id="yday" class="el pill" style="left:40px;top:90px;background:#1d6ff2;font-size:36px;display:flex;align-items:center;gap:12px">
+ <svg width="38" height="38" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="#fff"/><rect x="3" y="5" width="18" height="5" fill="#ffd400"/><path d="M8 3v4M16 3v4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>DID IT YESTERDAY</div>
+<div id="mgr" class="el pill" style="left:40px;top:80px;background:#1d6ff2;font-size:34px;display:flex;align-items:center;gap:12px">
+ <svg width="36" height="36" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="#fff"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="#fff"/></svg>MY COWORKER TOLD ME</div>
+<div id="noway" class="el card" style="left:40px;top:60px;width:440px;border-radius:26px 26px 26px 6px">
+ <div class="k" style="font-size:40px;line-height:1.1">"There's no way."</div></div>
+<div id="fake" class="el" style="left:330px;top:190px;border:7px solid #e5303a;color:#e5303a;border-radius:14px;padding:4px 18px;font-weight:900;font-size:70px;background:rgba(255,255,255,.9)">FAKE?</div>
+<div id="real" class="el pill" style="left:50%;top:110px;background:#1fbf5b;font-size:52px;display:flex;align-items:center;gap:14px">
+ <svg width="52" height="52" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>IT'S NOT FAKE</div>
+<div id="save" class="el pill" style="left:50%;top:330px;background:#111;font-size:40px">SAVING <span style="color:#1fea6a">$281</span> EVERY MONTH</div>
+<!-- how it works -->
+<div id="hiw" class="el" style="left:30px;top:24px"><div class="k" style="font-size:40px;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.8)">HOW IT <span style="color:#ffd400">WORKS</span></div></div>
+<div id="phone" class="el phone" style="left:30px;top:90px;width:330px;height:640px">
+ <div class="screen">
+  <div class="k" style="font-size:24px">Rate Check</div>
+  <div style="height:8px;background:#dde;border-radius:4px;margin-top:10px"><div id="pbar" style="height:8px;background:#1fbf5b;border-radius:4px;width:5%"></div></div>
+  <div id="pq1" class="q"><div style="font-weight:800;font-size:19px">Accidents in the last 5 years?</div>
+   <span id="optNone" class="opt">None</span><span class="opt">1+</span>
+   <div id="qual" style="color:#1fbf5b;font-weight:900;font-size:18px;margin-top:8px;opacity:0">✓ You could qualify</div></div>
+  <div id="pq2" class="q"><div style="font-weight:800;font-size:19px">Your car</div>
+   <div style="border:2px solid #ccd;border-radius:10px;padding:6px 10px;margin-top:6px;font-weight:700;font-size:19px;height:38px"><span id="typed"></span><span id="caret">|</span></div></div>
+  <div id="pq3" class="q" style="display:flex;align-items:center;gap:10px">
+   <svg width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="13" r="9" stroke="#1d6ff2" stroke-width="2.4" fill="none"/><line id="hand2" x1="12" y1="13" x2="12" y2="7" stroke="#1d6ff2" stroke-width="2.4" stroke-linecap="round"/><path d="M9 2h6" stroke="#1d6ff2" stroke-width="2.4"/></svg>
+   <div style="font-weight:900;font-size:22px">Takes ~2 minutes</div></div>
+  <div id="pres" class="q" style="background:#1fbf5b;color:#fff;text-align:center">
+   <div style="font-weight:900;font-size:24px">✓ Your results are ready</div>
+   <div style="font-weight:700;font-size:17px;margin-top:4px">See what you can get</div></div>
+ </div></div>
+<!-- lunch -->
+<div id="lunch" class="el pill" style="left:50%;top:110px;background:#ff8a00;font-size:40px;display:flex;align-items:center;gap:12px">
+ <svg width="42" height="42" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="2.6" fill="none"/><line x1="12" y1="12" x2="12" y2="5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><line x1="12" y1="12" x2="16" y2="14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+ ON MY LUNCH BREAK</div>
+<!-- price -->
+<div id="strike" class="el" style="left:110px;top:200px;height:22px;width:500px;background:#ffd400;border-radius:11px;transform-origin:left center;box-shadow:0 4px 12px rgba(0,0,0,.4)"></div>
+<div id="badge" class="el" style="left:548px;top:24px;width:150px;height:150px;border-radius:50%;background:#ffd400;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.4);border:6px solid #111">
+ <div class="k" style="font-size:44px;line-height:1">-83%</div><div class="k" style="font-size:16px">PER MONTH</div></div>
+<!-- approved / agent -->
+<div id="seal" class="el" style="left:24px;top:330px;width:180px;height:180px">
+ <svg width="180" height="180" viewBox="0 0 100 100"><g id="sealrot"><path d="M50 2 L56 10 L66 6 L69 16 L79 16 L79 26 L89 30 L85 40 L93 47 L86 55 L91 64 L82 69 L83 79 L73 80 L69 90 L60 86 L52 94 L45 87 L36 92 L31 83 L21 84 L20 74 L10 70 L14 61 L6 54 L13 46 L8 37 L17 32 L17 22 L27 21 L31 11 L41 14 Z" fill="#1d6ff2" stroke="#fff" stroke-width="2"/></g>
+ <circle cx="50" cy="48" r="30" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>
+ <text x="50" y="44" text-anchor="middle" font-family="Inter" font-weight="900" font-size="13" fill="#fff">STATE</text>
+ <text x="50" y="59" text-anchor="middle" font-family="Inter" font-weight="900" font-size="10.5" fill="#fff">APPROVED</text></svg></div>
+<div id="flow" class="el card" style="left:50%;top:60px;width:640px;padding:18px 20px">
+ <div style="display:flex;align-items:center;justify-content:space-between;position:relative;height:96px">
+  <div class="fnode" style="text-align:center;width:150px"><div style="width:62px;height:62px;border-radius:50%;background:#1d6ff2;margin:0 auto"></div><div class="k" style="font-size:22px;margin-top:4px">YOU</div></div>
+  <div id="fagent" style="text-align:center;width:150px;position:relative"><div style="width:62px;height:62px;border-radius:50%;background:#999;margin:0 auto"></div><div class="k" style="font-size:22px;margin-top:4px;color:#888">AGENT</div>
+   <svg id="fxx" width="110" height="110" viewBox="0 0 24 24" style="position:absolute;left:20px;top:-14px;opacity:0"><path d="M4 4L20 20M20 4L4 20" stroke="#e5303a" stroke-width="3.4" stroke-linecap="round"/></svg></div>
+  <div style="text-align:center;width:150px"><div style="width:62px;height:62px;border-radius:12px;background:#1fbf5b;margin:0 auto"></div><div class="k" style="font-size:22px;margin-top:4px">INSURER</div></div>
+  <svg id="direct" width="600" height="60" viewBox="0 0 600 60" style="position:absolute;left:0;top:-36px;opacity:0"><path d="M75 55 Q300 -20 525 55" stroke="#1fbf5b" stroke-width="5" fill="none" stroke-dasharray="12 8"/></svg>
+ </div></div>
+<div id="c1" class="el pill" style="left:40px;top:250px;background:#111;font-size:38px">0% COMMISSION</div>
+<div id="c2" class="el pill" style="left:250px;top:330px;background:#111;font-size:38px">$0 AGENT FEES</div>
+<div id="c3" class="el pill" style="left:120px;top:410px;background:#1fbf5b;font-size:38px">= SO MUCH LOWER</div>
+<!-- CTA -->
+<div id="dont" class="el pill" style="left:50%;top:18px;background:#e5303a;font-size:40px">DON'T SIT ON THIS</div>
+<div id="link" class="el pill" style="left:50%;top:1010px;background:#ffd400;color:#111;font-size:48px;display:flex;align-items:center;gap:14px">LINK BELOW
+ <svg id="larrow" width="48" height="48" viewBox="0 0 24 24"><path d="M12 3v15m0 0l-7-7m7 7l7-7" stroke="#111" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div id="flash" class="L" style="background:#fff;opacity:0"></div>
+<div id="cap"></div>
+
+<script>
+const STATES=["Massachusetts","New Jersey","Florida","Idaho","Virginia","Connecticut","Colorado","New Mexico","Pennsylvania","Washington"];
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOut=x=>1-Math.pow(1-x,3);
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function anim(el,t,t0,t1,{mode='pop',dur=.35,out=.25,rot=0,c=false}={}){
+  let o=0,s=1,dy=0,dx=0;
+  if(t>=t0&&t<=t1+out){const a=clamp((t-t0)/dur),b=clamp((t1+out-t)/out);o=Math.min(clamp(a*2.5),b);
+    if(mode==='pop')s=.4+.6*back(a);else if(mode==='up')dy=60*(1-easeOut(a));else if(mode==='down')dy=-60*(1-easeOut(a));
+    else if(mode==='left')dx=-300*(1-easeOut(a));else if(mode==='right')dx=300*(1-easeOut(a));else if(mode==='stamp')s=1+1.6*(1-easeOut(a));
+    if(b<1)s*=.85+.15*b;}
+  el.style.opacity=o;el.style.transform=`${c?'translateX(-50%) ':''}translate(${dx}px,${dy}px) scale(${s}) rotate(${rot}deg)`;return o;}
+// ---------- build static parts
+let STJ=[];
+function build(states){
+  STJ=states;const m=$('map');
+  m.innerHTML=states.map((s,i)=>`<path id="s${i}" class="mapst" d="${s.d}"/>`).join('');
+  $('stlist').innerHTML=STATES.map((s,i)=>`<span class="st" id="l${i}">${s}</span>`).join('');
+  if(0)$('desks').innerHTML=[...Array(10)].map((_,i)=>`<div class="desk" id="d${i}"><svg width="54" height="54" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="#9aa5bd"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="#9aa5bd"/></svg><div class="dchk" style="position:absolute;right:-8px;top:-8px;width:36px;height:36px;border-radius:50%;background:#1fbf5b;display:flex;align-items:center;justify-content:center;transform:scale(0)"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round"/></svg></div></div>`).join('');
+}
+// ---------- layout keyframes: t, s, ox, oy('B'=bottom anchored), vo, gray
+const B='B';
+const KF=[[0,.7,175,B,0,0],[8.75,.7,175,B,0,0],[9.05,1,0,0,1,0],[9.1,1,0,0,1,0],[9.22,1.24,0,30,1,0],[9.85,1.24,0,30,1,0],[10.15,1.03,0,0,1,0],[11.9,1.06,0,0,1,0],
+ [12.15,.88,0,B,0,0],[15.6,.88,0,B,0,0],[15.9,1.04,0,0,1,0],[17.2,1.07,0,0,1,0],[17.45,1.12,0,0,1,1],[19.55,1.16,0,0,1,1],[19.8,1.0,0,0,1,0],[20.3,1.0,0,0,1,0],
+ [20.6,.62,160,B,0,0],[28.1,.62,160,B,0,0],[28.35,1.05,0,0,1,0],[29.25,1.08,0,0,1,0],[29.5,.85,0,B,0,0],[32.7,.85,0,B,0,0],[32.95,1.0,0,0,1,0],
+ [35.5,1.04,0,0,1,0],[35.66,1.16,0,20,1,0],[36.3,1.16,0,20,1,0],[36.6,1.05,0,0,1,0],[38.45,1.09,0,0,1,0],[38.75,.7,175,B,0,0],[44,.7,175,B,0,0]];
+function layout(t){
+  let i=0;while(i<KF.length-2&&KF[i+1][0]<=t)i++;
+  const A=KF[i],Bk=KF[i+1],u=ease(clamp((t-A[0])/(Bk[0]-A[0])));
+  const lerp=(j)=>A[j]+(Bk[j]-A[j])*u;
+  const oyOf=(K)=>K[3]===B?(1282-450-832*K[1]):K[3];
+  return {s:lerp(1),ox:lerp(2),oy:oyOf(A)+(oyOf(Bk)-oyOf(A))*u,vo:lerp(4),gray:lerp(5)};
+}
+let BGW={};
+function bgs(t){
+  const w=(a,b)=>clamp(Math.min((t-a)/.3,(b-t)/.3));
+  BGW.navy=Math.max(w(-1,9.0),w(20.3,28.4),w(38.5,60));
+  BGW.red=w(11.9,13.6);
+  BGW.green=Math.max(w(13.4,15.9),w(29.25,33.0));
+  $('bgNavy').style.opacity=BGW.navy;$('bgRed').style.opacity=BGW.red;$('bgGreen').style.opacity=BGW.green;
+  document.querySelectorAll('.grid').forEach(g=>g.style.backgroundPosition=`${t*20}px ${t*30}px`);
+  drawFx(t);
+}
+// deterministic pseudo-random
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+function drawFx(t){
+  const c=$('fx').getContext('2d');c.clearRect(0,0,720,1282);
+  const cx0=360,cy0=560;
+  if(BGW.navy>0){ // rotating light rays + floating particles
+    c.save();c.globalAlpha=BGW.navy*.5;c.translate(cx0,cy0);c.rotate(t*.25);
+    for(let k=0;k<16;k++){c.rotate(Math.PI*2/16);c.beginPath();c.moveTo(0,0);c.lineTo(-90,-1400);c.lineTo(90,-1400);c.closePath();
+      const g=c.createLinearGradient(0,0,0,-1400);g.addColorStop(0,'rgba(90,150,255,.55)');g.addColorStop(1,'rgba(90,150,255,0)');c.fillStyle=g;c.fill();}
+    c.restore();
+    c.save();c.globalAlpha=BGW.navy;
+    for(let k=0;k<40;k++){const x=R(k)*720,sp=20+R(k+99)*40,y=(1282-((t*sp+R(k+7)*1282)%1382))+50,r=2+R(k+3)*4;
+      c.fillStyle=`rgba(255,212,0,${.25+.4*R(k+5)})`;c.beginPath();c.arc(x+Math.sin(t+k)*10,y,r,0,7);c.fill();}
+    c.restore();}
+  if(BGW.red>0){ // pulse rings
+    c.save();c.globalAlpha=BGW.red;
+    for(let k=0;k<5;k++){const p=((t*.9+k/5)%1);c.strokeStyle=`rgba(255,255,255,${.5*(1-p)})`;c.lineWidth=14*(1-p)+2;
+      c.beginPath();c.arc(cx0,cy0,60+p*700,0,7);c.stroke();}
+    c.restore();}
+  if(BGW.green>0){ // falling dollar signs + rays
+    c.save();c.globalAlpha=BGW.green*.35;c.translate(cx0,cy0);c.rotate(-t*.3);
+    for(let k=0;k<12;k++){c.rotate(Math.PI*2/12);c.beginPath();c.moveTo(0,0);c.lineTo(-120,-1400);c.lineTo(120,-1400);c.closePath();c.fillStyle='rgba(255,255,255,.35)';c.fill();}
+    c.restore();
+    c.save();c.globalAlpha=BGW.green;c.textAlign='center';c.font='900 60px Inter';
+    for(let k=0;k<26;k++){const sp=180+R(k+11)*220,y=((t*sp+R(k+1)*1500)%1500)-120,x=R(k+21)*720+Math.sin(t*2+k)*25,sz=.6+R(k+31)*.9;
+      c.save();c.translate(x,y);c.rotate(Math.sin(t*3+k)*.5);c.scale(sz,sz);c.fillStyle=k%3?'#ffd400':'#ffffff';c.globalAlpha=BGW.green*(.55+.45*R(k+41));c.fillText('$',0,0);c.restore();}
+    c.restore();}
+}
+// ---------- captions
+let WORDS=[],CH=[];
+function buildChunks(){let cur=[];WORDS.forEach((w,i)=>{const p=WORDS[i-1];
+  if(cur.length&&(cur.length>=3||cur.map(x=>x[0]).join(' ').length+w[0].length>15||(p&&w[1]-p[2]>0.3)||/[.,?!]$/.test(p[0]))){CH.push(cur);cur=[];}cur.push(w);});if(cur.length)CH.push(cur);}
+function caption(t,y){const cap=$('cap');cap.style.top=y+'px';
+  if(t>42.4){cap.innerHTML='';return;}
+  const c=CH.find((c,i)=>t>=c[0][1]-.05&&t<(CH[i+1]?Math.min(CH[i+1][0][1]-.05,c[c.length-1][2]+.5):c[c.length-1][2]+.5));
+  if(!c){cap.innerHTML='';return;}
+  const a=clamp((t-c[0][1]+.05)/.15);cap.style.transform=`scale(${.8+.2*back(a)})`;
+  cap.innerHTML=c.map(w=>`<span class="${t>=w[1]-.03&&t<w[2]+.05?'on':''}">${w[0].replace(/[.,]$/,'')}</span>`).join('');}
+// ---------- frame images
+const vid=$('vid'),cut=$('cut'),cx=cut.getContext('2d'),mc=document.createElement('canvas');mc.width=720;mc.height=1282;const mx=mc.getContext('2d');
+async function loadImg(src){const im=new Image();im.src=src;await im.decode();return im;}
+
+async function setFrame(n,t){
+  const id=String(n).padStart(5,'0');
+  const [f,m]=await Promise.all([loadImg('src/'+id+'.jpg'),loadImg('mask/'+id+'.png')]);
+  vid.src=f.src;await vid.decode();
+  cx.clearRect(0,0,720,1282);cx.drawImage(f,0,0,720,1282);mx.drawImage(m,0,0,720,1282);
+  const a=cx.getImageData(0,0,720,1282),b=mx.getImageData(0,0,720,1282);
+  for(let i=3;i<a.data.length;i+=4){let v=b.data[i-3];v=Math.min(255,Math.max(0,(v-40)*1.4));a.data[i]=v;}
+  cx.putImageData(a,0,0);
+}
+// ---------- render
+function render(t){
+  const l=layout(t);const tr=`translate(${l.ox}px,${l.oy}px) scale(${l.s})`;
+  vid.style.transform=tr;cut.style.transform=tr;vid.style.opacity=l.vo;
+  vid.style.filter=`grayscale(${l.gray}) brightness(${1-.5*l.gray})`;
+  cut.style.filter=l.vo<.99?'drop-shadow(0 0 18px rgba(0,0,0,.45))':'none';
+  bgs(t);
+  // MAP + list
+  const mapOn=(t<8.9)||(t>=38.7);
+  if(t<20){anim($('map'),t,-1,8.7,{mode:'down'});anim($('stlist'),t,-1,8.7,{mode:'left',dur:.01});anim($('hdr'),t,-1,2.3,{mode:'down'});}
+  else{anim($('map'),t,38.8,60,{mode:'down'});anim($('stlist'),t,38.8,60,{mode:'left',dur:.01});anim($('hdr'),t,38.85,40.1,{mode:'down'});}
+  $('hdr').querySelector('.k').innerHTML=t<20?'ONLY FOR <span style="color:#ffd400">THESE 10 STATES</span>':'IS YOUR STATE <span style="color:#ffd400">ON THIS LIST?</span>';
+  const sIdx=n=>STJ.findIndex(s=>s.n===n);
+  const start=t<20?-.3:39.0;
+  STATES.forEach((n,i)=>{const k=sIdx(n),a=clamp((t-(start+i*.12))/.25),p=$('s'+k);
+    p.setAttribute('class','mapst'+(a>0&&mapOn?' hl':''));
+    const li=$('l'+i);li.style.opacity=a;li.style.transform=`translateX(${-80*(1-easeOut(a))}px) scale(${.7+.3*back(a)})`;
+    const pulse=(t>39.18&&t<40.2&&Math.floor((t-39.18)/.1)%10===i)||(t>4.4&&t<5.4&&Math.floor((t-4.4)/.1)%10===i);
+    li.style.background=pulse?'#ffd400':'#e5303a';li.style.color=pulse?'#111':'#fff';});
+  anim($('scroll'),t,2.4,3.8,{mode:'pop',c:true});$('sarr').style.transform=`translateY(${-Math.abs(Math.sin(t*7))*8}px)`;
+  anim($('hdr2'),t,3.9,7.6,{mode:'down'});
+  anim($('deadline'),t,7.7,8.75,{mode:'pop',c:true});$('hand').setAttribute('transform',`rotate(${t*360} 12 12)`);
+  if(t>8.2&&t<8.8)$('deadline').style.transform+=` rotate(${Math.sin(t*40)*3}deg)`;
+  // serious / yesterday
+  anim($('serious'),t,9.05,9.85,{mode:'stamp',rot:-6,dur:.2});
+  anim($('yday'),t,10.3,11.9,{mode:'left'});
+  // price #1
+  const P1=t<20;const pa=P1?12.09:29.58,pc=P1?13.45:30.3,pe=P1?15.6:32.7;
+  anim($('bigOld'),t,pa,pe,{mode:'pop'});
+  const cnt=clamp((t-pc)/.7);$('bigN').textContent=Math.round(340-(340-59)*easeOut(cnt));
+  $('bigOld').style.color=t<pc?'#fff':'#ffd400';
+  const pz=P1?14.6:31.58;if(t>pz&&t<pz+.4)$('bigOld').style.transform+=` scale(${1+.15*Math.sin((t-pz)/.4*Math.PI)})`;
+  anim($('bigMo'),t,pa+.15,pe,{mode:'up'});
+  const ss=P1?13.1:30.0;const sk=$('strike');if(t>=ss&&t<pc){sk.style.opacity=1;sk.style.transform=`rotate(-8deg) scaleX(${easeOut(clamp((t-ss)/.2))})`;}else sk.style.opacity=0;
+  anim($('badge'),t,14.6,15.6,{mode:'stamp',rot:-12});
+  $('flash').style.opacity=(t>pc&&t<pc+.25)?.6*(1-(t-pc)/.25):0;
+  anim($('save'),t,31.0,32.7,{mode:'pop',c:true});
+  // coworker / fake
+  anim($('mgr'),t,15.93,17.3,{mode:'left'});
+  anim($('noway'),t,18.57,19.6,{mode:'pop'});
+  anim($('fake'),t,18.1,19.6,{mode:'stamp',rot:-10,dur:.2});
+  anim($('real'),t,19.7,20.4,{mode:'pop',c:true});
+  // how it works
+  anim($('hiw'),t,20.6,28.0,{mode:'down'});
+  anim($('phone'),t,20.75,28.0,{mode:'left'});
+  const q=(id,t0)=>{const a=clamp((t-t0)/.3);$(id).style.opacity=a;$(id).style.transform=`translateY(${30*(1-easeOut(a))}px)`;};
+  q('pq1',21.78);q('pq2',24.74);q('pq3',25.94);q('pres',27.14);
+  const sel=t>23.3;$('optNone').style.background=sel?'#1fbf5b':'#fff';$('optNone').style.color=sel?'#fff':'#333';$('optNone').style.borderColor=sel?'#1fbf5b':'#ccd';
+  $('qual').style.opacity=clamp((t-24.0)/.2);
+  const car='2021 Toyota Camry';$('typed').textContent=car.slice(0,Math.floor(clamp((t-24.95)/.9)*car.length));
+  $('caret').style.opacity=t>24.8&&t<26.0&&Math.floor(t*3)%2?1:0;
+  $('hand2').setAttribute('transform',`rotate(${t*200} 12 13)`);
+  $('pbar').style.width=(5+95*clamp((t-21.78)/6))+'%';
+  anim($('lunch'),t,28.3,29.3,{mode:'pop',c:true});
+  // approved / no agent
+  anim($('seal'),t,33.02,38.45,{mode:'stamp',rot:-8});$('sealrot').setAttribute('transform',`rotate(${t*30} 50 48)`);
+  anim($('flow'),t,34.14,35.45,{mode:'down',c:true});
+  $('fx').style.opacity=1;
+  const fxx=document.querySelector('#flow svg#fx2');
+  $('fxx').style.opacity=clamp((t-34.38)/.15);$('fxx').style.transform=`scale(${t>34.38?back(clamp((t-34.38)/.25)):0})`;
+  $('fagent').style.opacity=t>34.7?1-.6*clamp((t-34.7)/.3):1;$('direct').style.opacity=clamp((t-34.85)/.3);
+  anim($('c1'),t,35.66,38.45,{mode:'left',rot:-3});anim($('c2'),t,36.38,38.45,{mode:'right',rot:2});anim($('c3'),t,37.5,38.45,{mode:'pop',rot:-2});
+  // CTA
+  anim($('dont'),t,40.22,60,{mode:'pop',c:true,out:.01});
+  anim($('link'),t,42.45,60,{mode:'pop',c:true,out:.01});$('larrow').style.transform=`translateY(${Math.abs(Math.sin(t*8))*8}px)`;
+  let cy=930; if(t>=20.5&&t<28.2) cy=1000; if((t<8.9)||t>=38.6) cy=1010;
+  caption(t,cy);
+}
+window.API={build,setWords:w=>{WORDS=w;buildChunks();},setFrame,render};
+</script></body></html>

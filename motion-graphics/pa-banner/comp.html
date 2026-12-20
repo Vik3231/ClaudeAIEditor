@@ -1,0 +1,50 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;src:url(mont.woff2);font-weight:100 900}
+@font-face{font-family:Anton;src:url(anton.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+#cap{position:absolute;left:60px;width:880px;text-align:center}
+#cap span{display:inline-block;font:800 64px/1.2 Mont;color:#fff;margin:0 9px;text-shadow:0 0 3px #000,0 4px 14px rgba(0,0,0,.85),0 0 24px rgba(0,0,0,.45)}
+#cap span.on{color:#ffe14d}
+.el{position:absolute}
+/* V1 red alert */
+#v1{left:50%;top:220px;transform:translateX(-50%);text-align:center}
+#v1 .top{display:inline-flex;align-items:center;gap:14px;background:#fff;color:#d90f1f;font:900 40px Mont;letter-spacing:4px;padding:10px 30px;border-radius:12px 12px 0 0}
+#v1 .big{background:#d90f1f;color:#fff;font:400 92px/1 Anton;letter-spacing:2px;padding:18px 40px 20px;border-radius:16px;border:5px solid #fff;box-shadow:0 14px 34px rgba(0,0,0,.45);white-space:nowrap}
+/* V2 hazard tape */
+#v2{left:-40px;width:1160px;top:1110px;transform:rotate(-4deg)}
+.tape{height:34px;background:repeating-linear-gradient(-45deg,#111 0 34px,#ffd400 34px 68px)}
+#v2 .mid{background:#ffd400;text-align:center;padding:12px 0 14px;border-top:5px solid #111;border-bottom:5px solid #111}
+#v2 .s{font:900 38px Mont;letter-spacing:6px;color:#111}
+#v2 .b{font:400 96px/1 Anton;color:#111;letter-spacing:2px}
+/* V3 news bar */
+#v3{left:0;width:1080px;top:1190px}
+#v3 .tag{display:inline-block;margin-left:40px;background:#fff;color:#c8102e;font:900 36px Mont;letter-spacing:3px;padding:8px 22px}
+#v3 .bar{display:flex;align-items:stretch;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#v3 .bar .l{background:#c8102e;color:#fff;font:400 84px/1 Anton;letter-spacing:1px;padding:16px 40px 18px;flex:1;white-space:nowrap}
+#v3 .sub{background:#0d1b3d;color:#fff;font:700 32px Mont;padding:10px 40px;white-space:nowrap;overflow:hidden}
+</style></head><body>
+<div id="v1" class="el"><div class="top"><svg viewBox="0 0 24 24" width="40" height="40"><path d="M12 2 1 21h22L12 2z" fill="#d90f1f"/><rect x="11" y="9" width="2" height="6" fill="#fff"/><rect x="11" y="17" width="2" height="2" fill="#fff"/></svg>ONLY FOR</div><div class="big">PENNSYLVANIA DRIVERS</div></div>
+<div id="v2" class="el"><div class="tape"></div><div class="mid"><div class="s">⚠ ONLY FOR ⚠</div><div class="b">PENNSYLVANIA DRIVERS</div></div><div class="tape"></div></div>
+<div id="v3" class="el"><div class="tag">ONLY FOR</div><div class="bar"><div class="l">PENNSYLVANIA DRIVERS</div></div><div class="sub" id="sub">Insurance reduction program · Check before the week ends</div></div>
+<div id="cap"></div>
+<script>
+const Q=new URLSearchParams(location.search);const V=+Q.get('v')||1;const STN=(Q.get('state')||'PENNSYLVANIA').toUpperCase()+' DRIVERS';
+document.querySelectorAll('#v1 .big,#v2 .b,#v3 .bar .l').forEach(e=>e.textContent=STN);
+function fit(e,maxW){let fs=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>maxW&&fs>40){fs-=2;e.style.fontSize=fs+'px';}}
+fit(document.querySelector('#v1 .big'),1020);fit(document.querySelector('#v2 .b'),1000);fit(document.querySelector('#v3 .bar .l'),980);
+['v1','v2','v3'].forEach((id,i)=>document.getElementById(id).style.display=(i+1===V)?'block':'none');
+const CAPY={1:930,2:760,3:820}[V];document.getElementById('cap').style.top=CAPY+'px';
+let W=[],CH=[];
+function chunks(){CH=[];let c=[];W.forEach((w,i)=>{const p=W[i-1];if(c.length&&(c.length>=4||c.map(x=>x[0]).join(' ').length+w[0].length>22||(p&&w[1]-p[2]>.3)||/[.,?!:]$/.test(p[0]))){CH.push(c);c=[];}c.push(w);});if(c.length)CH.push(c);}
+const eo=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+function render(t){const cap=document.getElementById('cap');
+  const i=CH.findIndex((c,i)=>t>=c[0][1]-.05&&t<(CH[i+1]?Math.min(CH[i+1][0][1]-.05,c[c.length-1][2]+.5):c[c.length-1][2]+.5));
+  if(i<0)cap.innerHTML='';else{const c=CH[i];let last=-1;c.forEach((w,k)=>{if(t>=w[1]-.03)last=k;});cap.innerHTML=c.map((w,k)=>`<span class="${k===last?'on':''}">${w[0]}</span>`).join('');}
+  const a=eo(t/.45);
+  if(V===1)document.getElementById('v1').style.transform=`translateX(-50%) translateY(${-260*(1-a)}px)`;
+  if(V===2)document.getElementById('v2').style.transform=`rotate(-4deg) translateX(${-1200*(1-a)}px)`;
+  if(V===3)document.getElementById('v3').style.transform=`translateX(${-1100*(1-a)}px)`;
+  return cap.innerHTML+'|'+(t<.5?t:0);}
+window.API={setWords:w=>{W=w;chunks();},render};
+</script></body></html>
