@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:720px;height:1282px;background:transparent;overflow:hidden;font-family:Inter,sans-serif}
+.el{position:absolute;opacity:0;will-change:transform}
+.card{background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:18px 26px;color:#111}
+.pill{border-radius:999px;padding:12px 26px;font-weight:900;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.35);white-space:nowrap}
+.center{left:50%}
+.k{font-weight:900;letter-spacing:-.5px}
+#prog{position:absolute;left:0;top:0;height:9px;background:linear-gradient(90deg,#ffd400,#ff3b3b);opacity:1}
+#cap{position:absolute;left:0;width:720px;top:1150px;text-align:center;font-weight:900;font-size:50px;color:#fff;
+  -webkit-text-stroke:9px #000;paint-order:stroke fill;letter-spacing:-.5px;text-transform:uppercase}
+#cap span{display:inline-block;margin:0 7px}
+#cap span.on{color:#ffd400}
+.row{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800;height:50px;opacity:0}
+.chk{width:38px;height:38px;border-radius:50%;background:#1fbf5b;display:flex;align-items:center;justify-content:center;flex:none}
+.chk svg{width:24px;height:24px}
+.num{width:38px;height:38px;border-radius:50%;background:#eee;color:#555;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
+</style></head><body>
+<div id="prog"></div>
+
+<!-- 1 hook -->
+<div id="hook" class="el card center" style="top:56px;text-align:center;width:600px">
+  <div class="k" style="font-size:24px;color:#e5303a;letter-spacing:2px">CHECK THE LIST BELOW</div>
+  <div class="k" style="font-size:44px;line-height:1.05;margin-top:4px">IS YOUR STATE ON IT?</div>
+</div>
+<div id="arrow" class="el center" style="top:250px">
+  <svg width="70" height="70" viewBox="0 0 24 24"><path d="M12 3v15m0 0l-7-7m7 7l7-7" stroke="#ffd400" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 2px 3px #000)"/></svg>
+</div>
+<div id="deadline" class="el pill center" style="top:56px;background:#e5303a;font-size:38px;display:flex;align-items:center;gap:14px">
+  <svg width="44" height="44" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="2.6" fill="none"/><line id="hand" x1="12" y1="12" x2="12" y2="5.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="12" r="1.6" fill="#fff"/></svg>
+  ENDS THIS WEEK
+</div>
+
+<!-- 2 price drop -->
+<div id="price" class="el card center" style="top:50px;width:560px;text-align:center;padding:16px 20px">
+  <div class="k" style="font-size:22px;color:#777;letter-spacing:2px">MY CAR INSURANCE</div>
+  <div style="display:flex;align-items:center;justify-content:center;gap:22px;margin-top:2px">
+    <div id="old" class="k" style="font-size:58px;position:relative;color:#111">$340<span style="font-size:26px">/mo</span>
+      <div id="strike" style="position:absolute;left:-4px;top:50%;height:7px;background:#e5303a;border-radius:4px;width:0"></div></div>
+    <svg id="parrow" width="44" height="44" viewBox="0 0 24 24" style="opacity:0"><path d="M4 12h15m0 0l-6-6m6 6l-6 6" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div id="new" class="k" style="font-size:72px;color:#1fbf5b;opacity:0">$<span id="newn">340</span><span style="font-size:28px">/mo</span></div>
+  </div>
+</div>
+<div id="badge" class="el" style="left:540px;top:330px;width:150px;height:150px;border-radius:50%;background:#ffd400;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.4);border:5px solid #111">
+  <div class="k" style="font-size:50px;line-height:1">-83%</div><div class="k" style="font-size:18px">SAVED</div>
+</div>
+
+<!-- 3 fake / not -->
+<div id="quote" class="el card center" style="top:60px;text-align:center;width:560px">
+  <div style="font-size:24px;font-weight:700;color:#777">My coworker told me about it…</div>
+  <div class="k" style="font-size:44px;margin-top:2px">“There's no way.”</div>
+</div>
+<div id="fake" class="el" style="left:60px;top:330px;border:7px solid #e5303a;color:#e5303a;border-radius:12px;padding:4px 18px;font-weight:900;font-size:62px;background:rgba(255,255,255,.85)">FAKE?</div>
+<div id="real" class="el pill center" style="top:70px;background:#1fbf5b;font-size:46px;display:flex;align-items:center;gap:14px">
+  <svg width="46" height="46" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>BUT IT'S REAL</div>
+
+<!-- 4 steps -->
+<div id="steps" class="el card center" style="top:40px;width:520px;padding:16px 26px">
+  <div class="k" style="font-size:22px;color:#e5303a;letter-spacing:2px;margin-bottom:6px">HOW IT WORKS</div>
+  <div class="row" id="r0"><div class="chk"></div>Live in a listed state</div>
+  <div class="row" id="r1"><div class="chk"></div>Enter your car</div>
+  <div class="row" id="r2"><div class="chk"></div>Takes ~2 minutes</div>
+  <div class="row" id="r3"><div class="chk"></div>See what you can get</div>
+</div>
+
+<!-- 5 state approved / no agent -->
+<div id="seal" class="el" style="left:28px;top:340px;width:170px;height:170px">
+  <svg width="170" height="170" viewBox="0 0 100 100">
+    <g id="sealrot"><path d="M50 2 L56 10 L66 6 L69 16 L79 16 L79 26 L89 30 L85 40 L93 47 L86 55 L91 64 L82 69 L83 79 L73 80 L69 90 L60 86 L52 94 L45 87 L36 92 L31 83 L21 84 L20 74 L10 70 L14 61 L6 54 L13 46 L8 37 L17 32 L17 22 L27 21 L31 11 L41 14 Z" fill="#1d6ff2" stroke="#fff" stroke-width="2"/></g>
+    <circle cx="50" cy="48" r="30" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="50" y="44" text-anchor="middle" font-family="Inter" font-weight="900" font-size="13" fill="#fff">STATE</text>
+    <text x="50" y="59" text-anchor="middle" font-family="Inter" font-weight="900" font-size="10.5" fill="#fff">APPROVED</text>
+  </svg>
+</div>
+<div id="noagent" class="el card center" style="top:60px;display:flex;align-items:center;gap:18px;padding:14px 26px">
+  <svg width="60" height="60" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="#111"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="#111"/><line x1="3" y1="3" x2="21" y2="21" stroke="#e5303a" stroke-width="3" stroke-linecap="round"/></svg>
+  <div class="k" style="font-size:38px;line-height:1.05">NO AGENT<br><span style="color:#777;font-size:26px">in the middle</span></div>
+</div>
+<div id="c1" class="el pill" style="left:60px;top:60px;background:#111;font-size:36px">0% COMMISSION</div>
+<div id="c2" class="el pill" style="left:200px;top:140px;background:#111;font-size:36px">$0 AGENT FEES</div>
+<div id="c3" class="el pill" style="left:130px;top:222px;background:#1fbf5b;font-size:34px">= WAY LOWER PRICE</div>
+
+<!-- 6 nine years -->
+<div id="years" class="el card center" style="top:50px;text-align:center;width:420px;padding:10px 20px">
+  <div class="k" style="font-size:96px;line-height:1;color:#e5303a"><span id="yn">1</span> YRS</div>
+  <div class="k" style="font-size:28px;color:#555">of overpaying</div>
+</div>
+
+<!-- 7 CTA -->
+<div id="cta1" class="el pill center" style="top:60px;background:#111;font-size:40px">STATE ON THE LIST?</div>
+<div id="cta2" class="el pill center" style="top:150px;background:#e5303a;font-size:34px">CHECK BEFORE THE WEEK ENDS</div>
+<div id="link" class="el pill center" style="top:1150px;background:#ffd400;color:#111;font-size:44px;display:flex;align-items:center;gap:14px">
+  LINK BELOW
+  <svg id="larrow" width="44" height="44" viewBox="0 0 24 24"><path d="M12 3v15m0 0l-7-7m7 7l7-7" stroke="#111" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+
+<div id="cap"></div>
+
+<script>
+const DUR=43.14;
+const CHECK='<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+document.querySelectorAll('.chk').forEach(c=>c.innerHTML=CHECK);
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOut=x=>1-Math.pow(1-x,3);
+const back=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+// generic in/out: returns {o, s, dy, dx}
+function anim(el,t,t0,t1,{mode='pop',dur=.35,out=.25,rot=0,centered=false}={}){
+  let o=0,s=1,dy=0,dx=0,r=rot;
+  if(t>=t0&&t<=t1+out){
+    const a=clamp((t-t0)/dur), b=clamp((t1+out-t)/out);
+    o=Math.min(clamp(a*2.5),b);
+    if(mode==='pop'){s=.4+.6*back(a);}
+    else if(mode==='up'){dy=60*(1-easeOut(a));}
+    else if(mode==='left'){dx=-260*(1-easeOut(a));}
+    else if(mode==='right'){dx=260*(1-easeOut(a));}
+    else if(mode==='stamp'){s=1+1.6*(1-easeOut(a));r=rot;}
+    if(b<1) s*= .85+.15*b;
+  }
+  el.style.opacity=o;
+  el.style.transform=`${centered?'translateX(-50%) ':''}translate(${dx}px,${dy}px) scale(${s}) rotate(${r}deg)`;
+  return o;
+}
+// captions
+let WORDS=[];const CH=[];
+function buildChunks(){
+  let cur=[];
+  WORDS.forEach((w,i)=>{
+    const prev=WORDS[i-1];
+    if(cur.length&&(cur.length>=3||cur.map(x=>x[0]).join(' ').length+w[0].length>16||(prev&&w[1]-prev[2]>0.25)||/[.,?!]$/.test(prev[0]))){CH.push(cur);cur=[];}
+    cur.push(w);
+  });
+  if(cur.length)CH.push(cur);
+}
+function caption(t){
+  const cap=$('cap');
+  if(t>42.15){cap.innerHTML='';return;}
+  const c=CH.find((c,i)=>t>=c[0][1]-.05 && t< (CH[i+1]?Math.min(CH[i+1][0][1]-.05,c[c.length-1][2]+.6):c[c.length-1][2]+.6));
+  if(!c){cap.innerHTML='';return;}
+  const a=clamp((t-c[0][1]+.05)/.15);
+  cap.style.transform=`scale(${.8+.2*back(a)})`;
+  cap.innerHTML=c.map(w=>`<span class="${t>=w[1]&&t<w[2]+.05?'on':''}">${w[0].replace(/[.,]$/,'')}</span>`).join('');
+}
+function render(t){
+  $('prog').style.width=(720*t/DUR)+'px';
+  // hook
+  anim($('hook'),t,.2,3.4,{mode:'pop',centered:true});
+  const ao=anim($('arrow'),t,.6,3.4,{mode:'up',centered:true});
+  if(ao) $('arrow').style.transform+=` translateY(${Math.abs(Math.sin(t*6))*14}px)`;
+  anim($('deadline'),t,3.6,6.7,{mode:'pop',centered:true});
+  $('hand').setAttribute('transform',`rotate(${t*360} 12 12)`);
+  if(t>5.4&&t<6.9){ $('deadline').style.transform+=` rotate(${Math.sin(t*40)*3}deg)`; }
+  // price
+  anim($('price'),t,7.0,13.6,{mode:'up',centered:true});
+  $('old').style.opacity = t<8.7?clamp((t-7.6)/.3):1;
+  const st=clamp((t-10.75)/.3); $('strike').style.width=(st*100+4)+'%';
+  $('old').style.color= st>0?'#999':'#111';
+  $('parrow').style.opacity=clamp((t-10.9)/.2);
+  const na=clamp((t-10.95)/.25); $('new').style.opacity=na;
+  const cnt=clamp((t-10.95)/.7); $('newn').textContent=Math.round(340-(340-59)*easeOut(cnt));
+  const pulse= t>11.95&&t<12.5? 1+.18*Math.sin((t-11.95)/.55*Math.PI):1;
+  $('new').style.transform=`scale(${(.6+.4*back(na))*pulse})`;
+  anim($('badge'),t,12.0,13.6,{mode:'stamp',rot:-12});
+  // fake/real
+  anim($('quote'),t,14.0,18.4,{mode:'pop',centered:true});
+  anim($('fake'),t,16.6,18.4,{mode:'stamp',rot:-10,dur:.22});
+  anim($('real'),t,18.65,20.3,{mode:'pop',centered:true});
+  // steps
+  anim($('steps'),t,20.5,27.7,{mode:'up',centered:true});
+  [20.8,23.2,25.0,26.4].forEach((s,i)=>{const r=$('r'+i),a=clamp((t-s)/.3);r.style.opacity=a;r.style.transform=`translateX(${-40*(1-easeOut(a))}px)`;
+    const c=r.querySelector('.chk');c.style.transform=`scale(${a>0?back(a):0})`;});
+  // approved
+  anim($('seal'),t,28.0,34.6,{mode:'stamp',rot:-8});
+  $('sealrot').setAttribute('transform',`rotate(${t*30} 50 48)`);
+  anim($('noagent'),t,28.9,30.6,{mode:'pop',centered:true});
+  anim($('c1'),t,30.8,34.7,{mode:'left',rot:-3});
+  anim($('c2'),t,32.25,34.7,{mode:'right',rot:2});
+  anim($('c3'),t,33.4,34.7,{mode:'pop',rot:-2});
+  // years
+  anim($('years'),t,35.25,37.9,{mode:'pop',centered:true});
+  $('yn').textContent=Math.max(1,Math.round(1+8*easeOut(clamp((t-35.3)/1.1))));
+  if(t>37.1&&t<37.6) $('years').style.transform+=` translateX(${Math.sin(t*90)*8}px)`;
+  // cta
+  anim($('cta1'),t,38.1,43.2,{mode:'pop',centered:true,out:.01});
+  anim($('cta2'),t,39.7,43.2,{mode:'up',centered:true,out:.01});
+  const lo=anim($('link'),t,42.2,43.2,{mode:'pop',centered:true,out:.01});
+  $('larrow').style.transform=`translateY(${Math.abs(Math.sin(t*8))*8}px)`;
+  caption(t);
+}
+window.render=render;
+window.setWords=w=>{WORDS=w;buildChunks();};
+</script>
+</body></html>

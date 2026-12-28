@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:720px;height:1282px;overflow:hidden;background:#000;font-family:Inter,sans-serif}
+#vid{position:absolute;left:0;top:0;width:720px;height:1282px;transform-origin:360px 420px;filter:contrast(1.05) saturate(1.05) brightness(1.02)}
+#shade{position:absolute;left:0;top:640px;width:720px;height:642px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55) 45%,rgba(0,0,0,.7));opacity:0}
+.el{position:absolute;opacity:0}
+.top{left:30px;width:660px;top:70px;text-align:center}
+.top span{display:inline-block;background:#0b2a5b;color:#fff;font:800 46px/1.15 Inter;letter-spacing:-.5px;padding:14px 26px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.card{left:30px;width:660px;top:700px;background:#fff;border-radius:28px;padding:26px 30px;box-shadow:0 20px 50px rgba(0,0,0,.5);color:#111}
+.lab{font:800 28px Inter;color:#0a58d0;letter-spacing:1px;text-transform:uppercase}
+.big{font:800 54px/1.12 Inter;letter-spacing:-1px;margin-top:6px}
+.ok{font:800 46px Inter;color:#13803b;margin-top:14px}
+.pills{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.pill{display:flex;align-items:center;gap:12px;background:#eef4ff;border:3px solid #0a58d0;border-radius:18px;padding:12px 20px;font:800 40px Inter;color:#0b2a5b}
+.pill b{width:40px;height:40px;border-radius:50%;background:#0a58d0;color:#fff;font:900 26px Inter;display:flex;align-items:center;justify-content:center}
+.rowp{display:flex;justify-content:space-between;align-items:center;font:800 50px Inter;padding:10px 0}
+.rowp .k{color:#555;font-weight:700;font-size:40px}
+#cap{position:absolute;left:30px;width:660px;top:1010px;text-align:center}
+#cap .bx{display:inline-block;background:rgba(0,0,0,.8);border-radius:16px;padding:8px 20px}
+#cap .w{font:800 54px/1.25 Inter;letter-spacing:-.5px;color:#fff;margin:0 6px}
+#cap .w.on{color:#ffd60a}
+.btn{display:inline-flex;align-items:center;gap:14px;background:#0a58d0;color:#fff;border-radius:999px;padding:20px 40px;font:800 46px Inter;box-shadow:0 12px 30px rgba(10,88,208,.5)}
+</style></head><body>
+<img id="vid">
+<div id="shade"></div>
+<div id="layer"></div>
+<div id="cap"></div>
+<script src="cfg.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-x,3);
+let CFG=null,WORDS=[],CH=[];
+function buildChunks(){CH=[];let cur=[];WORDS.forEach((w,i)=>{const p=WORDS[i-1];
+  const len=cur.map(x=>x[0]).join(' ').length+w[0].length+1;
+  if(cur.length&&(cur.length>=4||len>19||(p&&w[1]-p[2]>0.35)||/[.,?!:]$/.test(p[0]))){CH.push(cur);cur=[];}cur.push(w);});if(cur.length)CH.push(cur);}
+function caption(t){const cap=$('cap');
+  const i=CH.findIndex((c,i)=>t>=c[0][1]-.05&&t<(CH[i+1]?Math.min(CH[i+1][0][1]-.05,c[c.length-1][2]+.6):c[c.length-1][2]+.6));
+  if(i<0||t>=CFG.capOff||(CFG.capHide||[]).some(r=>t>=r[0]&&t<r[1])){cap.innerHTML='';return;}const c=CH[i];
+  cap.innerHTML='<span class="bx">'+c.map(w=>`<span class="w${t>=w[1]-.03?' on':''}">${w[0]}</span>`).join('').replace(/ on"/g,' on"')+'</span>';
+  // only the word being spoken is yellow
+  const ws=cap.querySelectorAll('.w');let last=-1;c.forEach((w,k)=>{if(t>=w[1]-.03)last=k;});ws.forEach((e,k)=>e.classList.toggle('on',k===last));}
+// generic element: {id,t0,t1,html,cls}
+function build(cfg){CFG=cfg;if(cfg.capTop)document.getElementById("cap").style.top=cfg.capTop+"px";$('layer').innerHTML=cfg.els.map((e,i)=>`<div id="E${i}" class="el ${e.cls}" style="${e.cls==='card'&&cfg.cardTop?'top:'+cfg.cardTop+'px;':''}${e.st||''}">${e.html}</div>`).join('');}
+function show(el,t,t0,t1){const a=eo(clamp((t-t0)/.4)),z=clamp((t1-t)/.35);const o=(t>=t0&&t<=t1)?Math.min(a,z):0;
+  el.style.opacity=o;el.style.transform=`translateY(${(1-a)*24}px)`;return o;}
+async function setFrame(n){const id=String(n).padStart(5,'0');const v=$('vid');v.src='src/'+id+'.jpg';await v.decode();}
+function render(t){
+  // very slow, steady push-in (no jumps)
+  $('vid').style.transform=`scale(${1+.05*t/CFG.dur})`;
+  let anyCard=0;
+  CFG.els.forEach((e,i)=>{const el=$('E'+i);const o=show(el,t,e.t0,e.t1);if(e.cls.includes('card'))anyCard=Math.max(anyCard,o);
+    el.querySelectorAll('[data-t]').forEach(s=>{const a=eo(clamp((t-+s.dataset.t)/.35));s.style.opacity=a;s.style.transform=`scale(${.92+.08*a})`;});
+    el.querySelectorAll('[data-strike]').forEach(s=>{s.style.textDecoration=t>=+s.dataset.strike?'line-through':'none';s.style.color=t>=+s.dataset.strike?'#999':'';});
+    el.querySelectorAll('.bob').forEach(s=>{s.style.transform=`translateY(${Math.abs(Math.sin(t*2.2))*14}px)`;});});
+  $('shade').style.opacity=anyCard*.9;
+  if(CFG.glow){const g=CFG.glow.some(r=>t>=r[0]&&t<r[1]);const p=g?(.5+.5*Math.sin(t*6)):0;$('E0').style.boxShadow=`0 14px 40px rgba(0,0,0,.45), 0 0 0 ${Math.round(8*p)}px rgba(255,214,10,${.9*p})`;}
+  caption(t);}
+build(window.CFGDATA);
+window.API={build,setWords:w=>{WORDS=w;buildChunks();},setFrame,render};
+</script></body></html>

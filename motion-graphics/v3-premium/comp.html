@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IS;src:url(isr.woff2) format('woff2');font-style:normal}
+@font-face{font-family:IS;src:url(isi.woff2) format('woff2');font-style:italic}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#e6c37e;--gold2:#b8904a;--ink:#0c0b0a;--txt:#f4efe6}
+html,body{width:720px;height:1282px;overflow:hidden;background:#0c0b0a;font-family:Inter,sans-serif;color:var(--txt)}
+.L{position:absolute;left:0;top:0;width:720px;height:1282px}
+.S{font-family:IS,serif;font-weight:400;letter-spacing:-.5px}
+.I{font-family:IS,serif;font-style:italic}
+.el{position:absolute;opacity:0}
+.cap{font:600 14px Inter;letter-spacing:5px;text-transform:uppercase;color:var(--gold)}
+.glass{background:rgba(20,18,15,.55);backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(230,195,126,.35);border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.gtxt{background:linear-gradient(180deg,#fff3d6 0%,#e6c37e 45%,#a87e3c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#bg{background:radial-gradient(120% 80% at 50% 35%,#2a241b 0%,#14110d 55%,#0a0908 100%)}
+#vid,#cut{position:absolute;left:0;top:0;width:720px;height:1282px;transform-origin:360px 450px}
+#capb{position:absolute;left:40px;width:640px;text-align:center;font:650 44px/1.18 Inter;letter-spacing:-.6px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.6)}
+#capb span{display:inline-block;margin:0 6px}
+#capb span.on{color:var(--gold)}
+.mapst{fill:rgba(230,195,126,.06);stroke:rgba(230,195,126,.7);stroke-width:1.3}
+.row{display:flex;align-items:baseline;gap:16px;height:50px;border-bottom:1px solid rgba(230,195,126,.22);opacity:0}
+.row .n{font:500 15px Inter;color:var(--gold);letter-spacing:2px;width:26px}
+.row .nm{font-family:IS,serif;font-size:36px;color:#fff}
+.stp{position:absolute;left:46px;width:380px;opacity:0}
+.stp .n{font-family:IS,serif;font-style:italic;font-size:30px;color:var(--gold)}
+.stp .t{font:600 32px Inter;letter-spacing:-.6px;color:#fff}
+.stp .s{font:400 20px Inter;color:rgba(244,239,230,.6);margin-top:3px}
+</style></head><body>
+<div id="bg" class="L"></div>
+<canvas id="orbs" class="L" width="720" height="1282"></canvas>
+<svg id="map" class="el" style="left:330px;top:250px" width="370" height="230" viewBox="0 0 660 410"><defs>
+ <linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0cc"/><stop offset=".5" stop-color="#e6c37e"/><stop offset="1" stop-color="#a87e3c"/></linearGradient></defs><g id="mapg"></g></svg>
+
+<!-- behind-person typography -->
+<div id="bigP" class="el S" style="left:0;width:720px;top:110px;text-align:center;font-size:250px;line-height:1"><span id="bigN" class="gtxt">$340</span></div>
+<div id="bigPL" class="el cap" style="left:0;width:720px;top:92px;text-align:center;font-size:16px">your monthly premium</div>
+<div id="bigLine" class="el" style="left:150px;top:255px;height:3px;width:420px;background:var(--gold);transform-origin:left"></div>
+<!-- hook / CTA (behind her) -->
+<div id="hk" class="el" style="left:40px;top:56px;width:640px">
+  <div class="cap">Only if you live in</div>
+  <div class="S" style="font-size:86px;line-height:1;margin-top:8px">these <span class="I gtxt">ten</span> states.</div></div>
+<div id="ct" class="el" style="left:40px;top:56px;width:640px">
+  <div class="cap">One last thing</div>
+  <div class="S" style="font-size:86px;line-height:1;margin-top:8px">Is your state <span class="I gtxt">listed?</span></div></div>
+<div id="list" style="position:absolute;left:40px;top:300px;width:320px"></div>
+
+<img id="vid">
+<div id="fakeT" class="el I" style="left:0;width:720px;top:0px;text-align:center;font-size:200px;color:rgba(255,255,255,.5)">Fake?</div>
+<div id="realT" class="el I gtxt" style="left:0;width:720px;top:0px;text-align:center;font-size:190px">It's not.</div>
+
+<canvas id="cut" width="720" height="1282"></canvas>
+
+<!-- b-roll -->
+<div id="splitTop" class="el" style="left:0;top:0;width:720px;height:700px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%)"><img id="officeImg" style="width:720px;height:1282px;position:absolute;top:-300px;left:0"></div>
+<img id="mgrImg" class="L" style="object-fit:cover;opacity:0">
+<img id="lunchImg" class="L" style="object-fit:cover;opacity:0">
+<div id="topgrad" class="L" style="height:520px;background:linear-gradient(180deg,rgba(8,7,6,.82),rgba(8,7,6,0));opacity:0"></div>
+<div id="vig" class="L" style="background:radial-gradient(90% 70% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)"></div>
+
+<!-- lower thirds -->
+<div id="lt1" class="el" style="left:40px;top:80px">
+  <div style="width:0;height:2px;background:var(--gold)" id="lt1l"></div>
+  <div class="I" style="font-size:54px;margin-top:10px;text-shadow:0 2px 16px rgba(0,0,0,.6)">My manager.</div>
+  <div class="cap" style="margin-top:4px">pulled me aside today</div></div>
+<div id="lt2" class="el" style="left:40px;top:80px">
+  <div style="width:0;height:2px;background:var(--gold)" id="lt2l"></div>
+  <div class="S" style="font-size:56px;margin-top:10px;text-shadow:0 2px 16px rgba(0,0,0,.6)">Half the office, <span class="I gtxt">already done.</span></div></div>
+<div id="lt3" class="el" style="left:40px;top:80px">
+  <div style="width:0;height:2px;background:var(--gold)" id="lt3l"></div>
+  <div class="I" style="font-size:54px;margin-top:10px;text-shadow:0 2px 16px rgba(0,0,0,.6)">On my lunch break.</div>
+  <div class="cap" style="margin-top:4px">12:40 PM · two minutes</div></div>
+<div id="bubble" class="el" style="left:400px;top:600px;width:280px;height:280px;border-radius:50%;overflow:hidden;border:3px solid var(--gold);box-shadow:0 0 0 8px rgba(230,195,126,.15),0 20px 40px rgba(0,0,0,.5)"><img id="bubImg" style="position:absolute;width:500px;height:890px;left:-110px;top:-150px"></div>
+
+<!-- story cards -->
+<div id="q1" class="el glass" style="left:40px;top:90px;width:560px;padding:26px 30px">
+  <div class="cap">He asked me</div>
+  <div class="I" style="font-size:56px;line-height:1.02;margin-top:8px">“What do you pay for car insurance?”</div></div>
+<div id="stmt" class="el glass" style="left:40px;top:90px;width:400px;padding:22px 28px">
+  <div class="cap">I was paying</div>
+  <div class="S" style="font-size:96px;line-height:1;margin-top:6px"><span class="gtxt">$340</span><span style="font:500 24px Inter;color:rgba(244,239,230,.7)"> / month</span></div></div>
+<div id="kin" style="position:absolute;left:40px;top:120px;width:640px;opacity:0"></div>
+
+<!-- how it works -->
+<div id="hw" class="el" style="left:40px;top:60px"><div class="cap">The process</div><div class="S" style="font-size:74px;line-height:1;margin-top:6px">How it <span class="I gtxt">works.</span></div></div>
+<div id="tl" class="el" style="left:24px;top:240px;width:2px;height:520px;background:rgba(230,195,126,.2)"><div id="tlf" style="width:2px;height:0;background:var(--gold)"></div></div>
+<div id="s0" class="stp" style="top:236px"><div class="n">i.</div><div class="t">No accidents in 5 years</div><div class="s">You could qualify.</div></div>
+<div id="s1" class="stp" style="top:370px"><div class="n">ii.</div><div class="t">Enter your car</div>
+  <div class="glass" style="margin-top:10px;border-radius:12px;padding:10px 16px;font:500 24px Inter;width:340px;height:52px"><span id="typed"></span><span id="caret" style="color:var(--gold)">|</span></div></div>
+<div id="s2" class="stp" style="top:530px"><div class="n">iii.</div><div class="t">About two minutes</div><div class="s">No calls. No paperwork.</div></div>
+<div id="s3" class="stp" style="top:650px"><div class="n">iv.</div><div class="t">See what you <span class="I gtxt" style="font-weight:400;font-size:38px">can get.</span></div></div>
+<div id="carCard" class="el" style="left:450px;top:150px;width:230px;height:300px;border-radius:18px;overflow:hidden;border:1px solid rgba(230,195,126,.5);box-shadow:0 20px 50px rgba(0,0,0,.5)"><img id="carImg" style="width:230px;height:410px;position:absolute;top:-60px;left:0"></div>
+
+<!-- price -->
+<div id="save" class="el" style="left:50%;top:330px;border:1px solid var(--gold);border-radius:999px;padding:12px 30px;background:rgba(12,11,10,.6);backdrop-filter:blur(10px);white-space:nowrap">
+  <span class="I gtxt" style="font-size:44px">83% less</span><span style="font:500 20px Inter;color:rgba(244,239,230,.75);letter-spacing:3px;margin-left:12px">EVERY MONTH</span></div>
+<!-- approved / agent -->
+<div id="ap" class="el glass" style="left:40px;top:80px;width:640px;padding:22px 28px;display:flex;align-items:center;gap:22px">
+  <svg width="78" height="78" viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" stroke="#e6c37e" stroke-width="2" fill="none"/><circle cx="40" cy="40" r="29" stroke="#e6c37e" stroke-width="1" fill="none" stroke-dasharray="2 3"/><path id="apck" d="M27 41l9 9 18-20" stroke="#e6c37e" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40"/></svg>
+  <div><div class="cap">Verified</div><div class="S" style="font-size:58px;line-height:1">State <span class="I gtxt">approved.</span></div></div></div>
+<div id="ag" class="el glass" style="left:40px;top:80px;width:640px;padding:24px 30px">
+  <div class="cap">No agent in the middle</div>
+  <svg width="580" height="110" viewBox="0 0 580 110" style="margin-top:8px">
+   <circle cx="40" cy="55" r="26" fill="none" stroke="#f4efe6" stroke-width="2"/><text x="40" y="104" text-anchor="middle" font-family="Inter" font-size="15" fill="#f4efe6" letter-spacing="2">YOU</text>
+   <g id="agN"><circle cx="290" cy="55" r="26" fill="none" stroke="#888" stroke-width="2" stroke-dasharray="4 4"/><text x="290" y="104" text-anchor="middle" font-family="Inter" font-size="15" fill="#888" letter-spacing="2">AGENT</text></g>
+   <circle cx="540" cy="55" r="26" fill="none" stroke="#e6c37e" stroke-width="2"/><text x="540" y="104" text-anchor="middle" font-family="Inter" font-size="15" fill="#e6c37e" letter-spacing="2">INSURER</text>
+   <line id="agL" x1="66" y1="55" x2="514" y2="55" stroke="#e6c37e" stroke-width="3" stroke-dasharray="448" stroke-dashoffset="448"/></svg></div>
+<div id="fees" class="el glass" style="left:40px;top:80px;width:640px;padding:20px 30px">
+  <div id="f1" style="display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(230,195,126,.25);opacity:0"><span style="font:500 26px Inter">Commission</span><span class="S gtxt" style="font-size:64px;line-height:1">0%</span></div>
+  <div id="f2" style="display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(230,195,126,.25);opacity:0"><span style="font:500 26px Inter">Agent fees</span><span class="S gtxt" style="font-size:64px;line-height:1">$0</span></div>
+  <div id="f3" class="I" style="font-size:46px;margin-top:12px;opacity:0">That's why it's <span class="gtxt">so much lower.</span></div></div>
+<!-- CTA -->
+<div id="dont" class="el" style="left:40px;top:175px"><div class="I" style="font-size:48px">Don't sit on this.</div></div>
+<div id="wk" class="el" style="left:40px;top:175px"><div class="I" style="font-size:48px">Check before the <span class="gtxt">week's over.</span></div></div>
+<div id="link" class="el" style="left:50%;top:1030px;background:linear-gradient(180deg,#f6dfa8,#d6ad62 60%,#b58a46);color:#16120c;border-radius:999px;padding:20px 44px;font:700 30px Inter;letter-spacing:4px;display:flex;align-items:center;gap:16px;white-space:nowrap;box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.6)">LINK BELOW
+  <svg id="larrow" width="34" height="34" viewBox="0 0 24 24"><path d="M12 4v15m0 0l-6-6m6 6l6-6" stroke="#16120c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div id="shine" style="position:absolute;inset:0;border-radius:999px;overflow:hidden"><div id="shineB" style="position:absolute;top:-20px;width:60px;height:140px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:rotate(20deg)"></div></div></div>
+
+<div id="capb"></div>
+<canvas id="leak" class="L" width="360" height="641" style="width:720px;height:1282px;mix-blend-mode:screen"></canvas>
+<div id="grain" class="L" style="background-image:url(grain.png);opacity:.06;mix-blend-mode:overlay"></div>
+<div id="flash" class="L" style="background:#fff4dd;opacity:0"></div>
+
+<script>
+const STATES=["Massachusetts","New Jersey","Florida","Idaho","Virginia","Connecticut","Colorado","New Mexico","Pennsylvania","Washington"];
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-x,4);
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+// smooth fade-up with blur (no bounce)
+function fx(el,t,t0,t1,{dy=26,dx=0,dur=.5,out=.35,c=false,sc=0}={}){
+  let o=0,y=0,x=0,b=0,s=1;
+  if(t>=t0&&t<=t1+out){const a=eo(clamp((t-t0)/dur)),z=clamp((t1+out-t)/out);o=Math.min(a,z);y=dy*(1-a);x=dx*(1-a);b=8*(1-Math.min(a,z));s=1+sc*(1-a);}
+  el.style.opacity=o;el.style.filter=b>.2?`blur(${b}px)`:'none';
+  el.style.transform=`${c?'translateX(-50%) ':''}translate(${x}px,${y}px) scale(${s})`;return o;}
+let STJ=[];
+function build(states){STJ=states;
+  const hl=new Set(STATES);
+  $('mapg').innerHTML=states.map((s,i)=>`<path class="mapst" d="${s.d}" ${hl.has(s.n)?`id="hs${STATES.indexOf(s.n)}"`:''}/>`).join('');
+  $('list').innerHTML=STATES.map((s,i)=>`<div class="row" id="r${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="nm">${s}</span></div>`).join('');
+  const K=[["You","haven't",17.88,18.04],["heard","about",18.36,18.6],["this","yet?",18.76,19.0]];
+  $('kin').innerHTML=K.map((r,j)=>`<div class="${j==2?'I':'S'}" style="font-size:${j==2?120:104}px;line-height:1.02;text-shadow:0 4px 30px rgba(0,0,0,.5)">${r.slice(0,2).map((w,k)=>`<span id="kw${j*2+k}" style="display:inline-block;margin-right:22px" class="${w==='yet?'?'gtxt':''}">${w}</span>`).join('')}</div>`).join('');
+  window.KT=K.flatMap(r=>[r[2],r[3]]);
+}
+// t, s, ox, oy, vo, gray, co
+const B='B';
+const KF=[[0,.7,175,B,0,0,1],[7.25,.7,175,B,0,0,1],[7.55,1.0,0,0,1,0,1],[12.85,1.07,0,0,1,0,1],[13.9,1.2,0,25,1,0,1],[14.3,1.1,0,10,1,0,1],[15.9,1.12,0,10,1,0,1],
+ [16.2,1.04,0,0,1,.85,1],[19.35,1.12,0,0,1,.85,1],[19.6,.95,0,520,1,0,1],[22.05,.95,0,520,1,0,1],[22.3,1.06,0,0,1,1,1],[24.6,1.12,0,0,1,1,1],[24.95,1.04,0,0,1,0,1],[25.7,1.05,0,0,1,0,1],
+ [26.0,.66,215,B,0,0,1],[35.05,.66,215,B,0,0,1],[35.3,.66,215,B,0,0,0],[37.15,.86,0,B,0,0,0],[37.4,.86,0,B,0,0,1],[42.05,.86,0,B,0,0,1],
+ [42.3,1.0,0,0,1,0,1],[45.5,1.04,0,0,1,0,1],[46.2,1.1,0,12,1,0,1],[49.3,1.13,0,15,1,0,1],[49.6,.7,175,B,0,0,1],[56,.7,175,B,0,0,1]];
+function layout(t){let i=0;while(i<KF.length-2&&KF[i+1][0]<=t)i++;
+  const A=KF[i],Bk=KF[i+1],u=ease(clamp((t-A[0])/(Bk[0]-A[0])));const lp=j=>A[j]+(Bk[j]-A[j])*u;
+  const oyOf=K=>K[3]===B?(1282-450-832*K[1]):K[3];return {s:lp(1),ox:lp(2),oy:oyOf(A)+(oyOf(Bk)-oyOf(A))*u,vo:lp(4),gray:lp(5),co:lp(6)};}
+const TR=[7.4,14.0,16.05,19.48,22.18,25.85,35.18,37.28,42.18,49.45];
+// light orbs behind her
+function orbs(t,alpha){const c=$('orbs').getContext('2d');c.clearRect(0,0,720,1282);if(alpha<=0)return;c.save();c.globalAlpha=alpha;
+  for(let k=0;k<6;k++){const x=360+Math.sin(t*.25+k*1.7)*300,y=640+Math.cos(t*.2+k*2.3)*520,r=180+R(k)*200;
+    const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(230,180,100,${.16+.08*R(k+3)})`);g.addColorStop(1,'rgba(230,180,100,0)');c.fillStyle=g;c.fillRect(0,0,720,1282);}
+  c.globalCompositeOperation='lighter';
+  for(let k=0;k<50;k++){const sp=8+R(k+9)*18,x=R(k)*720+Math.sin(t*.5+k)*20,y=1282-((t*sp+R(k+7)*1400)%1400),r=.8+R(k+3)*2.2;
+    c.fillStyle=`rgba(255,225,160,${(.15+.45*R(k+5))*(.6+.4*Math.sin(t*2+k))})`;c.beginPath();c.arc(x,y,r,0,7);c.fill();}
+  c.restore();}
+function leak(t){const c=$('leak').getContext('2d');c.clearRect(0,0,360,641);
+  for(const w of TR){const p=(t-(w-.35))/.7;if(p>0&&p<1){const a=Math.sin(p*Math.PI);const x=-100+p*560,y=200+Math.sin(w)*120;
+    const g=c.createRadialGradient(x,y,0,x,y,330);g.addColorStop(0,`rgba(255,190,110,${.85*a})`);g.addColorStop(.4,`rgba(255,120,60,${.35*a})`);g.addColorStop(1,'rgba(255,120,60,0)');c.fillStyle=g;c.fillRect(0,0,360,641);}}
+  return TR.reduce((m,w)=>Math.max(m,1-Math.abs(t-w)/.18),0);}
+// captions
+let WORDS=[],CH=[];
+const KEY=/^(\$|\d)|states|week|manager|weird|fake|not|accident|qualify|car|minutes|lunch|approved|agent|commission|fees|lower|list|below|office|half|literally|yet/i;
+function buildChunks(){let cur=[];WORDS.forEach((w,i)=>{const p=WORDS[i-1];
+  if(cur.length&&(cur.length>=4||cur.map(x=>x[0]).join(' ').length+w[0].length>22||(p&&w[1]-p[2]>0.3)||/[.,?!]$/.test(p[0]))){CH.push(cur);cur=[];}cur.push(w);});if(cur.length)CH.push(cur);}
+function caption(t,y,hide){const cap=$('capb');cap.style.top=y+'px';
+  if(hide||t>54.1){cap.innerHTML='';return;}
+  const i=CH.findIndex((c,i)=>t>=c[0][1]-.05&&t<(CH[i+1]?Math.min(CH[i+1][0][1]-.05,c[c.length-1][2]+.5):c[c.length-1][2]+.5));
+  if(i<0){cap.innerHTML='';return;}const c=CH[i];const a=eo(clamp((t-c[0][1]+.05)/.25));
+  cap.style.opacity=a;cap.style.transform=`translateY(${12*(1-a)}px)`;
+  cap.innerHTML=c.map(w=>{const on=t>=w[1]-.03&&t<w[2]+.08;return `<span class="${on?'on':''}" style="opacity:${t>=w[1]-.05?1:.45}">${w[0]}</span>`}).join('');}
+// frames
+const vid=$('vid'),cut=$('cut'),cx=cut.getContext('2d'),mc=document.createElement('canvas');mc.width=720;mc.height=1282;const mx=mc.getContext('2d');
+async function loadImg(src){const im=new Image();im.src=src;await im.decode();return im;}
+async function setImg(el,src){el.src=src;await el.decode();}
+const BRL={office:[19.45,22.2,.5],lunch:[35.15,37.35,.6],mgr:[7.35,10.1,.3],car:[30.8,32.45,.6]};
+const BRE={office:'officeImg',lunch:'lunchImg',mgr:'mgrImg',car:'carImg'};
+async function setFrame(n,t){
+  const id=String(n).padStart(5,'0');
+  const [f,m]=await Promise.all([loadImg('src/'+id+'.jpg'),loadImg('mask/'+id+'.png')]);
+  const jobs=[setImg(vid,f.src)];
+  if(t>35&&t<37.5)jobs.push(setImg($('bubImg'),f.src));
+  for(const k in BRL){const [a,b,off]=BRL[k];if(t>=a-.05&&t<=b){const bn=Math.min(180,Math.max(1,Math.floor((t-a+off)*30)+1));jobs.push(setImg($(BRE[k]),'broll/'+k+'/'+String(bn).padStart(5,'0')+'.jpg'));}}
+  await Promise.all(jobs);
+  cx.clearRect(0,0,720,1282);cx.drawImage(f,0,0);mx.drawImage(m,0,0);
+  const a=cx.getImageData(0,0,720,1282),b=mx.getImageData(0,0,720,1282);
+  for(let i=3;i<a.data.length;i+=4){let v=b.data[i-3];v=Math.min(255,Math.max(0,(v-40)*1.4));a.data[i]=v;}
+  cx.putImageData(a,0,0);
+}
+function render(t){
+  const l=layout(t);const tr=`translate(${l.ox}px,${l.oy}px) scale(${l.s})`;
+  const fl=leak(t);
+  vid.style.transform=tr;cut.style.transform=tr;vid.style.opacity=l.vo;
+  const g=l.gray;const blur=fl>0?fl*6:0;
+  vid.style.filter=`contrast(1.06) saturate(${.9-.9*g}) brightness(${1-.4*g}) sepia(${.08}) ${blur>.3?`blur(${blur}px)`:''}`;
+  cut.style.opacity=l.co;
+  cut.style.filter=`contrast(1.06) saturate(.92) sepia(.06) ${l.vo<.99?'drop-shadow(0 0 22px rgba(230,180,100,.35)) drop-shadow(0 30px 40px rgba(0,0,0,.6))':''} ${blur>.3?`blur(${blur}px)`:''}`;
+  $('flash').style.opacity=fl*.35;
+  $('grain').style.backgroundPosition=`${Math.floor(R(Math.floor(t*30))*300)}px ${Math.floor(R(Math.floor(t*30)+1)*300)}px`;
+  orbs(t,1-l.vo);
+  // brolls
+  const bw=(a,b)=>clamp(Math.min((t-a)/.25,(b-t)/.25));
+  $('mgrImg').style.opacity=bw(7.45,10.0);$('mgrImg').style.transform=`scale(${1.04+.05*clamp((t-7.45)/2.6)})`;
+  $('lunchImg').style.opacity=bw(35.2,37.3);$('lunchImg').style.transform=`scale(${1.04+.05*clamp((t-35.2)/2.1)})`;
+  $('splitTop').style.opacity=bw(19.5,22.15);$('topgrad').style.opacity=Math.max(bw(7.45,10.0),bw(35.2,37.3),bw(19.5,22.15));
+  // map + list
+  const cta=t>40;const mapA=cta?fx($('map'),t,49.7,60,{dy:0,out:.01}):fx($('map'),t,-1,7.25,{dy:0});
+  $('map').style.opacity=mapA*.9;
+  STATES.forEach((s,i)=>{const t0=cta?49.95+i*.09:.15+i*.13;const r=$('r'+i);const a=eo(clamp((t-t0)/.45));
+    const vis=cta?(t>=49.9):(t<7.5);const out=cta?1:clamp((7.5-t)/.3);
+    r.style.opacity=vis?a*out:0;r.style.transform=`translateY(${18*(1-a)}px)`;r.style.filter=a<1?`blur(${6*(1-a)}px)`:'none';
+    const hs=$('hs'+i);if(hs){const on=t>=t0;hs.setAttribute('style',on?`fill:url(#gg);fill-opacity:${.85};stroke:#fff3d6;stroke-width:.8`:'');}
+    const pulse=(t>1.36&&t<2.5&&!cta)||(t>50.18&&t<51.3&&cta);r.querySelector('.nm').style.color=pulse&&Math.floor((t-(cta?50.18:1.36))/.11)%10===i?'#e6c37e':'#fff';});
+  fx($('hk'),t,-.5,7.25,{dy:30,dur:.7});fx($('ct'),t,49.7,51.3,{dy:30,dur:.7});
+  fx($('dont'),t,51.45,52.5,{dy:20});fx($('wk'),t,52.66,60,{dy:20,out:.01});
+  fx($('link'),t,54.15,60,{dy:30,c:true,out:.01,dur:.6});$('larrow').style.transform=`translateY(${Math.sin(t*5)*4}px)`;
+  $('shineB').style.left=(-80+((t-54.3)%1.6)/1.6*560)+'px';
+  // story
+  fx($('lt1'),t,7.75,9.85,{dy:20});$('lt1l').style.width=(260*eo(clamp((t-7.75)/.7)))+'px';
+  fx($('q1'),t,10.15,12.75,{dy:30,dur:.6});
+  fx($('stmt'),t,14.55,15.9,{dy:30,dur:.6});
+  const kOn=t>=17.8&&t<19.5;$('kin').style.opacity=kOn?clamp((19.5-t)/.2):0;
+  (window.KT||[]).forEach((kt,i)=>{const a=eo(clamp((t-kt+.02)/.35));const e=$('kw'+i);e.style.opacity=a;e.style.filter=a<1?`blur(${10*(1-a)}px)`:'none';e.style.transform=`translateY(${20*(1-a)}px)`;});
+  fx($('lt2'),t,20.3,22.0,{dy:20});$('lt2l').style.width=(260*eo(clamp((t-20.3)/.7)))+'px';
+  fx($('fakeT'),t,23.4,24.75,{dy:0,sc:.12,dur:.6});fx($('realT'),t,24.9,25.75,{dy:0,sc:-.08,dur:.5});
+  // how it works
+  fx($('hw'),t,26.05,34.95,{dy:30,dur:.7});const hwOn=t>=26.1&&t<35.3;$('tl').style.opacity=hwOn?clamp((t-26.2)/.4)*clamp((35.3-t)/.3):0;
+  $('tlf').style.height=(520*clamp((t-27.2)/(34.0-27.2)))+'px';
+  [27.2,30.88,32.16,33.76].forEach((s,i)=>fx($('s'+i),t,s,34.95,{dy:24,dur:.55}));
+  const car='2021 Toyota Camry';$('typed').textContent=car.slice(0,Math.floor(clamp((t-31.15)/.9)*car.length));
+  $('caret').style.opacity=Math.floor(t*2.5)%2?1:0;
+  fx($('carCard'),t,30.95,32.35,{dy:30,dur:.5});
+  fx($('lt3'),t,35.6,37.15,{dy:20});$('lt3l').style.width=(260*eo(clamp((t-35.6)/.7)))+'px';
+  fx($('bubble'),t,35.45,37.15,{dy:30,dur:.5});
+  // price
+  const po=fx($('bigP'),t,37.45,42.0,{dy:0,sc:.06,dur:.7});
+  const cn=clamp((t-39.0)/.9);const v=Math.round(340-(340-59)*eo(cn));$('bigN').textContent='$'+v;
+  fx($('bigPL'),t,37.6,42.0,{dy:10});$('bigPL').textContent=t<39?'your monthly premium':'your new monthly premium';
+  const ln=$('bigLine');ln.style.opacity=t>=38.6&&t<39.0?1:0;ln.style.transform=`scaleX(${eo(clamp((t-38.6)/.25))})`;
+  fx($('save'),t,40.3,42.0,{dy:20,c:true});
+  // approved / agent / fees
+  fx($('ap'),t,42.4,43.75,{dy:30,dur:.6});$('apck').setAttribute('stroke-dashoffset',40*(1-eo(clamp((t-42.7)/.4))));
+  fx($('ag'),t,43.9,45.45,{dy:30,dur:.5});$('agN').style.opacity=1-.85*clamp((t-44.2)/.4);
+  $('agL').setAttribute('stroke-dashoffset',448*(1-eo(clamp((t-44.5)/.6))));
+  fx($('fees'),t,45.6,49.25,{dy:30,dur:.5});
+  [[45.62,'f1'],[46.58,'f2'],[47.86,'f3']].forEach(([s,id])=>{const a=eo(clamp((t-s)/.45));$(id).style.opacity=a;$(id).style.transform=`translateY(${14*(1-a)}px)`;});
+  // captions
+  let cy=930,hide=(t>17.8&&t<19.45);
+  if(t<7.4||t>=49.5)cy=1060;if(t>=26&&t<35.1)cy=1040;if(t>=19.5&&t<22.2)cy=1130;if(t>=37.4&&t<42.15)cy=1000;if(t>=35.2&&t<37.3)cy=960;
+  if(t>=7.45&&t<10)cy=960;
+  caption(t,cy,hide);
+}
+window.API={build,setWords:w=>{WORDS=w;buildChunks();},setFrame,render};
+</script></body></html>

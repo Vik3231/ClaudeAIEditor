@@ -1,0 +1,62 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;src:url(mont.woff2);font-weight:100 900}
+@font-face{font-family:Anton;src:url(anton.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+.L{position:absolute;inset:0;display:none}
+#cap{position:absolute;left:40px;width:900px;text-align:center;white-space:nowrap}
+/* A */
+#A .panel{position:absolute;left:0;top:0;width:1080px;height:440px;background:linear-gradient(180deg,#0b1a3a,#132a5c);border-bottom:8px solid #e8b100}
+#A .in{position:absolute;left:70px;top:160px;display:flex;align-items:center;gap:34px}
+#A .s{display:inline-block;background:#d90f1f;color:#fff;font:900 34px Mont;letter-spacing:5px;padding:6px 18px;border-radius:8px}
+#A .b{font:400 100px/1.04 Anton;color:#fff;letter-spacing:2px;margin-top:8px}
+.cA span{display:inline-block;font:800 62px/1.25 Mont;color:#fff;background:rgba(0,0,0,.78);padding:4px 14px;margin:0 -3px}
+.cA span:first-child{border-radius:10px 0 0 10px;padding-left:20px}.cA span:last-child{border-radius:0 10px 10px 0;padding-right:20px}
+.cA span.on{color:#ffd23f}
+/* B */
+#B .stk{position:absolute;left:150px;top:560px;background:#fff;border-radius:28px;padding:26px 40px 26px 30px;display:flex;align-items:center;gap:26px;box-shadow:0 18px 40px rgba(0,0,0,.5);border:6px solid #d90f1f;transform-origin:50% 50%}
+#B .s{font:900 36px Mont;color:#d90f1f;letter-spacing:4px}
+#B .b{font:400 96px/1 Anton;color:#111;white-space:nowrap}
+#B .u{font:700 30px Mont;color:#333;margin-top:6px}
+.cB span{display:inline-block;margin:0 10px;font:900 66px/1.2 Mont;color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 6px 0 #000;text-transform:uppercase}
+.cB span.on{color:#ff3b3b}
+/* C */
+#C .card{position:absolute;left:40px;top:1110px;width:890px;height:290px;border-radius:30px;background:rgba(10,14,28,.78);border:2px solid rgba(255,255,255,.25);display:flex;align-items:center;gap:24px;padding:0 30px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#C .s{font:900 32px Mont;color:#ffd23f;letter-spacing:5px}
+#C .b{font:400 90px/1.02 Anton;color:#fff;white-space:nowrap}
+#C .u{font:700 30px Mont;color:#cfd6e6;margin-top:4px}
+.cC span{display:inline-block;font:800 60px/1.25 Mont;color:#111;background:#fff;padding:2px 14px;border-radius:8px;margin:0 5px}
+.cC span.on{background:#ffd23f}
+</style></head><body>
+<div id="A" class="L"><div class="panel" id="pA"><div class="in">
+<svg width="170" height="196" viewBox="128 205 84 98"><path d="M131.854,268.269L132.149,267.925L133.159,268.295L134.31,268.185L134.322,267.667L135.259,267.033L135.496,266.052L135.182,264.222L134.509,263.985L134.174,264.088L133.673,263.663L133.501,263.85L133.065,262.878L133.535,262.1L133.975,260.34L133.43,259.698L133.981,258.962L133.763,258.255L134.604,258.305L136.152,256.816L136.598,256.592L136.54,255.982L136.984,254.638L137.357,254.555L137.454,253.611L137.312,252.75L137.481,252.12L137.753,252.095L137.803,251.389L137.553,251.079L139.037,249.861L139.207,248.997L139.618,248.713L140.671,248.541L141.196,248.123L141.973,248.001L142.062,247.771L143.286,247.162L143.362,246.539L143.025,245.771L142.475,245.417L141.4,243.905L140.864,243.709L141.092,242.999L140.577,239.784L139.759,238.802L139.634,237.878L139.099,237.029L139.507,235.194L139.997,234.053L139.63,233.693L140.622,233.329L140.801,232.426L140.865,230.118L140.775,229.253L140.43,228.571L140.407,227.81L140.749,227.409L141.006,226.116L140.724,225.565L140.947,225.1L140.732,224.653L140.985,224.038L140.923,223.256L141.23,222.587L141.666,222.361L141.326,221.889L141.069,220.572L141.343,220.065L141.253,219.003L142.37,218.822L142.816,218.532L142.989,218.749L143.55,218.534L144.255,218.686L144.276,219.017L145.321,218.974L145.854,219.118L146.429,220.156L146.277,220.491L147.027,221.302L148.054,221.358L149.497,219.251L149.741,219.103L150.338,216.22L150.912,212.786L151.968,207.293L160.203,208.844L169.357,210.492L182.288,212.674L186.302,213.31L192.928,214.323L193.163,214.449L202.902,215.899L209.625,216.836L206.664,238.272L206.207,241.269L206.197,241.655L204.579,253.37L203.473,261.06L203.262,262.9L203.022,264.324L198.054,300.279L195.2,299.856L186.231,298.573L180.523,297.724L172.863,296.525L157.938,287.891L149.191,282.853L145.022,280.324L130.068,271.319L130.451,270.537L130.276,270.281L130.47,269.54L130.858,269.41Z" fill="#e8b100" stroke="#fff" stroke-width="1.6"/></svg>
+<div><div class="s">ONLY FOR</div><div class="b" id="nA">ARIZONA<br>DRIVERS</div></div></div></div></div>
+<div id="B" class="L"><div class="stk" id="pB">
+<svg width="120" height="140" viewBox="128 205 84 98"><path d="M131.854,268.269L132.149,267.925L133.159,268.295L134.31,268.185L134.322,267.667L135.259,267.033L135.496,266.052L135.182,264.222L134.509,263.985L134.174,264.088L133.673,263.663L133.501,263.85L133.065,262.878L133.535,262.1L133.975,260.34L133.43,259.698L133.981,258.962L133.763,258.255L134.604,258.305L136.152,256.816L136.598,256.592L136.54,255.982L136.984,254.638L137.357,254.555L137.454,253.611L137.312,252.75L137.481,252.12L137.753,252.095L137.803,251.389L137.553,251.079L139.037,249.861L139.207,248.997L139.618,248.713L140.671,248.541L141.196,248.123L141.973,248.001L142.062,247.771L143.286,247.162L143.362,246.539L143.025,245.771L142.475,245.417L141.4,243.905L140.864,243.709L141.092,242.999L140.577,239.784L139.759,238.802L139.634,237.878L139.099,237.029L139.507,235.194L139.997,234.053L139.63,233.693L140.622,233.329L140.801,232.426L140.865,230.118L140.775,229.253L140.43,228.571L140.407,227.81L140.749,227.409L141.006,226.116L140.724,225.565L140.947,225.1L140.732,224.653L140.985,224.038L140.923,223.256L141.23,222.587L141.666,222.361L141.326,221.889L141.069,220.572L141.343,220.065L141.253,219.003L142.37,218.822L142.816,218.532L142.989,218.749L143.55,218.534L144.255,218.686L144.276,219.017L145.321,218.974L145.854,219.118L146.429,220.156L146.277,220.491L147.027,221.302L148.054,221.358L149.497,219.251L149.741,219.103L150.338,216.22L150.912,212.786L151.968,207.293L160.203,208.844L169.357,210.492L182.288,212.674L186.302,213.31L192.928,214.323L193.163,214.449L202.902,215.899L209.625,216.836L206.664,238.272L206.207,241.269L206.197,241.655L204.579,253.37L203.473,261.06L203.262,262.9L203.022,264.324L198.054,300.279L195.2,299.856L186.231,298.573L180.523,297.724L172.863,296.525L157.938,287.891L149.191,282.853L145.022,280.324L130.068,271.319L130.451,270.537L130.276,270.281L130.47,269.54L130.858,269.41Z" fill="#d90f1f"/></svg>
+<div><div class="s">ONLY FOR</div><div class="b" id="nB">ARIZONA DRIVERS</div><div class="u">Apply before the week ends</div></div></div></div>
+<div id="C" class="L"><div class="card" id="pC">
+<svg width="160" height="186" viewBox="128 205 84 98"><path d="M131.854,268.269L132.149,267.925L133.159,268.295L134.31,268.185L134.322,267.667L135.259,267.033L135.496,266.052L135.182,264.222L134.509,263.985L134.174,264.088L133.673,263.663L133.501,263.85L133.065,262.878L133.535,262.1L133.975,260.34L133.43,259.698L133.981,258.962L133.763,258.255L134.604,258.305L136.152,256.816L136.598,256.592L136.54,255.982L136.984,254.638L137.357,254.555L137.454,253.611L137.312,252.75L137.481,252.12L137.753,252.095L137.803,251.389L137.553,251.079L139.037,249.861L139.207,248.997L139.618,248.713L140.671,248.541L141.196,248.123L141.973,248.001L142.062,247.771L143.286,247.162L143.362,246.539L143.025,245.771L142.475,245.417L141.4,243.905L140.864,243.709L141.092,242.999L140.577,239.784L139.759,238.802L139.634,237.878L139.099,237.029L139.507,235.194L139.997,234.053L139.63,233.693L140.622,233.329L140.801,232.426L140.865,230.118L140.775,229.253L140.43,228.571L140.407,227.81L140.749,227.409L141.006,226.116L140.724,225.565L140.947,225.1L140.732,224.653L140.985,224.038L140.923,223.256L141.23,222.587L141.666,222.361L141.326,221.889L141.069,220.572L141.343,220.065L141.253,219.003L142.37,218.822L142.816,218.532L142.989,218.749L143.55,218.534L144.255,218.686L144.276,219.017L145.321,218.974L145.854,219.118L146.429,220.156L146.277,220.491L147.027,221.302L148.054,221.358L149.497,219.251L149.741,219.103L150.338,216.22L150.912,212.786L151.968,207.293L160.203,208.844L169.357,210.492L182.288,212.674L186.302,213.31L192.928,214.323L193.163,214.449L202.902,215.899L209.625,216.836L206.664,238.272L206.207,241.269L206.197,241.655L204.579,253.37L203.473,261.06L203.262,262.9L203.022,264.324L198.054,300.279L195.2,299.856L186.231,298.573L180.523,297.724L172.863,296.525L157.938,287.891L149.191,282.853L145.022,280.324L130.068,271.319L130.451,270.537L130.276,270.281L130.47,269.54L130.858,269.41Z" fill="#d90f1f" stroke="#fff" stroke-width="1.4"/><g id="pin"><path d="M170 245c-5 0-9 4-9 9 0 7 9 17 9 17s9-10 9-17c0-5-4-9-9-9z" fill="#ffd23f" stroke="#111" stroke-width="1.2"/><circle cx="170" cy="254" r="3.4" fill="#111"/></g></svg>
+<div><div class="s">ONLY FOR</div><div class="b" id="nC">ARIZONA DRIVERS</div><div class="u">Check before the week ends</div></div></div></div>
+<div id="cap"></div>
+<script>
+const Q=new URLSearchParams(location.search);const V=+Q.get('v')||1;const ST=(Q.get('state')||'Arizona').toUpperCase();
+const K='ABC'[V-1];document.getElementById(K).style.display='block';
+document.getElementById('nA').innerHTML=ST+'<br>DRIVERS';document.getElementById('nB').textContent=ST+' DRIVERS';document.getElementById('nC').textContent=ST+' DRIVERS';
+function fit(e,maxW){let fs=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>maxW&&fs>40){fs-=2;e.style.fontSize=fs+'px';}}
+fit(document.getElementById('nA'),700);fit(document.getElementById('nB'),640);fit(document.getElementById('nC'),620);
+const cap=document.getElementById('cap');cap.className='c'+K;cap.style.top={A:1240,B:1150,C:880}[K]+'px';
+let W=[],CH=[];
+function chunks(){CH=[];let c=[];W.forEach((w,i)=>{const p=W[i-1];if(c.length&&(c.length>=4||c.map(x=>x[0]).join(' ').length+w[0].length>22||(p&&w[1]-p[2]>.3)||/[.,?!:]$/.test(p[0]))){CH.push(c);c=[];}c.push(w);});if(c.length)CH.push(c);}
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+function render(t){
+  const i=CH.findIndex((c,i)=>t>=c[0][1]-.05&&t<(CH[i+1]?Math.min(CH[i+1][0][1]-.05,c[c.length-1][2]+.5):c[c.length-1][2]+.5));
+  if(i<0)cap.innerHTML='';else{const c=CH[i];let last=-1;c.forEach((w,k)=>{if(t>=w[1]-.03)last=k;});cap.innerHTML=c.map((w,k)=>'<span class="'+(k===last?'on':'')+'">'+w[0]+'</span>').join('');}
+  let anim='';
+  if(K==='A'){document.getElementById('pA').style.transform='translateY('+(-440*(1-eo(t/.5)))+'px)';anim=t<.6?t:0;}
+  if(K==='B'){const s=back(t/.5);const sway=t>.5?Math.sin((t-.5)*1.6)*1.2:0;document.getElementById('pB').style.transform='rotate('+(-5+sway)+'deg) scale('+s+')';anim=t.toFixed(2);}
+  if(K==='C'){const a=eo(t/.5);const pc=document.getElementById('pC');pc.style.transform='translateY('+(160*(1-a))+'px)';pc.style.opacity=a;
+    const ph=(t%3)<.6?Math.abs(Math.sin((t%3)/.6*Math.PI))*-6:0;document.getElementById('pin').setAttribute('transform','translate(0 '+ph.toFixed(2)+')');anim=t<.6?t:ph.toFixed(1);}
+  return cap.innerHTML+'|'+anim;}
+window.API={setWords:w=>{W=w;chunks();},render};
+</script></body></html>

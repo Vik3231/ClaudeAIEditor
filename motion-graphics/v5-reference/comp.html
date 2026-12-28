@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:720px;height:1282px;overflow:hidden;background:#000;font-family:Inter,-apple-system,sans-serif}
+.L{position:absolute;left:0;top:0;width:720px;height:1282px}
+.el{position:absolute;opacity:0}
+.E{font-family:'Noto Color Emoji';line-height:1}
+#cam{position:absolute;left:0;top:0;width:720px;height:1282px;overflow:hidden}
+#vid,#cut{position:absolute;left:0;top:0;width:720px;height:1282px;transform-origin:360px 430px}
+#vig{background:radial-gradient(85% 65% at 50% 42%,transparent 50%,rgba(0,0,0,.55) 100%)}
+#light{background:radial-gradient(90% 70% at 50% 35%,#fbfbfd 0%,#e4e4e9 60%,#cfcfd6 100%)}
+#dark{background-color:#161618;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px}
+#stage{position:absolute;left:0;top:0;width:720px;height:1282px;perspective:1500px}
+.c3{position:absolute;transform-style:preserve-3d;opacity:0}
+.ph{background:#fff;border-radius:24px;padding:7px;box-shadow:0 30px 60px rgba(0,0,0,.45),0 6px 14px rgba(0,0,0,.25)}
+.ph .in{border-radius:18px;overflow:hidden;position:relative;width:100%;height:100%}
+.ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.chip{position:absolute;left:16px;top:14px;font:600 17px Inter;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.bub{display:inline-block;max-width:470px;padding:14px 22px;border-radius:28px;font:500 30px/1.22 Inter;letter-spacing:-.3px;position:relative}
+.blue{background:#0a84ff;color:#fff}
+.gray{background:#e9e9eb;color:#111}
+.av{width:64px;height:64px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 6px 16px rgba(0,0,0,.3);flex:none}
+.dots span{display:inline-block;width:12px;height:12px;border-radius:50%;background:#8e8e93;margin:0 3px}
+.row{display:flex;gap:12px;align-items:flex-end;margin-bottom:14px}
+.lst{background:rgba(255,255,255,.97);border-radius:26px;box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden}
+.lst .hd{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 10px;font:700 24px Inter;color:#111}
+.lst .r{display:flex;justify-content:space-between;align-items:center;padding:0 20px;height:42px;border-top:1px solid #ececf0;font:500 22px Inter;color:#111}
+.ck{width:26px;height:26px;border-radius:50%;background:#0a84ff;color:#fff;font:800 15px Inter;display:flex;align-items:center;justify-content:center;transform:scale(0)}
+.pillb{display:inline-flex;align-items:center;gap:10px;background:#0a84ff;color:#fff;border-radius:999px;padding:10px 22px;font:600 24px Inter;box-shadow:0 10px 26px rgba(10,132,255,.45)}
+.redbox{position:absolute;border:4px solid #ff3b30;border-radius:18px;box-shadow:0 0 0 4px rgba(255,59,48,.15);opacity:0}
+.tl{position:absolute;left:0;width:720px;text-align:center;pointer-events:none}
+.tl .ln{display:block;white-space:nowrap;position:relative}
+.ts{font:700 36px Inter;letter-spacing:-.8px;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.6)}
+.tb{font:900 104px/0.98 Inter;letter-spacing:-4px;color:#fff;text-transform:uppercase;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+.dk .ts,.dk .tb{color:#111;text-shadow:0 4px 20px rgba(0,0,0,.08)}
+.gh{position:absolute;left:0;top:0;width:100%;opacity:.25;filter:blur(3px)}
+#cap{position:absolute;left:40px;width:640px;text-align:center}
+#cap .w{display:inline-block;font:700 40px/1.2 Inter;letter-spacing:-.8px;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.7);margin:0 5px}
+#cap.pill{background:rgba(18,18,20,.82);backdrop-filter:blur(10px);border-radius:22px;padding:10px 14px;left:60px;width:600px}
+#face{position:absolute;width:180px;height:180px;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.4);opacity:0}
+#face img{position:absolute;width:302px;height:538px}
+.mapst{fill:#d9d9df;stroke:#fff;stroke-width:1}
+</style></head><body>
+<div id="light" class="L"></div><div id="dark" class="L" style="opacity:0"></div>
+<div id="cam">
+  <img id="vid">
+  <div id="titB"></div>
+  <canvas id="cut" width="720" height="1282"></canvas>
+  <div id="vig" class="L"></div>
+  <div id="topShade" class="L" style="height:640px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);opacity:0"></div>
+</div>
+<div id="stage">
+ <!-- state list card -->
+ <div id="stCard" class="c3" style="left:30px;top:370px;width:330px"><div class="lst">
+   <div class="hd"><span>Eligible states</span><span style="color:#0a84ff">10</span></div><div id="stRows"></div></div></div>
+ <div id="mapCard" class="c3" style="left:380px;top:700px;width:310px;height:210px"><div class="ph" style="width:100%;height:100%"><div class="in" style="background:#fff">
+   <svg viewBox="0 0 660 410" width="296" height="196" style="position:absolute;left:0;top:0"><g id="mapg"></g></svg></div></div></div>
+ <!-- manager card -->
+ <div id="mgrCard" class="c3" style="left:370px;top:140px;width:310px;height:420px"><div class="ph" style="width:100%;height:100%"><div class="in"><img id="mgrImg"><div class="chip">@my_manager</div></div></div></div>
+ <!-- chat thread -->
+ <div id="thread" style="position:absolute;left:30px;top:110px;width:660px">
+   <div id="m1" class="row" style="opacity:0"><div class="av E">👔</div><div><div style="font:600 18px Inter;color:#ddd;margin:0 0 4px 10px">Manager</div><div class="bub gray" id="m1b"><span class="dots"><span></span><span></span><span></span></span></div></div></div>
+   <div id="m2" class="row" style="opacity:0;justify-content:flex-end"><div class="bub blue" id="m2b">$340 a month 😩</div><div class="av E">🙋‍♀️</div></div>
+   <div id="m3" class="row" style="opacity:0"><div class="av E">👔</div><div class="bub gray" id="m3b"><span class="dots"><span></span><span></span><span></span></span></div></div>
+ </div>
+ <!-- office -->
+ <div id="offCard" class="c3" style="left:36px;top:250px;width:340px;height:470px"><div class="ph" style="width:100%;height:100%"><div class="in"><img id="officeImg"><div class="chip">📍 the office</div></div></div></div>
+ <div id="grp" class="c3" style="left:300px;top:560px;width:390px"><div class="lst" style="background:rgba(255,255,255,.98);padding-bottom:10px">
+   <div class="hd"><span>Office 🏢</span><span style="font:500 18px Inter;color:#8e8e93">12 people</span></div>
+   <div id="gm" style="padding:4px 14px"></div></div></div>
+ <!-- how it works app -->
+ <div id="app" class="c3" style="left:50px;top:300px;width:620px"><div class="lst" style="padding-bottom:18px">
+   <div class="hd" style="padding:20px 24px 14px"><span style="font:800 28px Inter">Rate Check</span><span class="pillb" style="font-size:18px;padding:6px 14px;box-shadow:none">2 min</span></div>
+   <div style="padding:0 24px">
+    <div id="a1" style="padding:14px 0;border-top:1px solid #ececf0"><div style="font:600 22px Inter;color:#8e8e93">Accidents in the last 5 years</div>
+      <div style="display:flex;background:#eeeef0;border-radius:12px;padding:4px;margin-top:10px;width:300px"><div id="segN" style="flex:1;text-align:center;padding:8px;border-radius:9px;font:700 22px Inter">None</div><div style="flex:1;text-align:center;padding:8px;font:600 22px Inter;color:#8e8e93">1 or more</div></div>
+      <div id="qual" style="font:700 22px Inter;color:#30d158;margin-top:10px;opacity:0">✓ You could qualify</div></div>
+    <div id="a2" style="padding:14px 0;border-top:1px solid #ececf0"><div style="font:600 22px Inter;color:#8e8e93">Your car</div>
+      <div style="margin-top:10px;background:#f2f2f5;border-radius:12px;padding:12px 16px;font:600 26px Inter;color:#111;height:56px"><span id="typed"></span><span id="caret" style="color:#0a84ff">|</span></div></div>
+    <div id="a3" style="padding:14px 0;border-top:1px solid #ececf0"><div style="display:flex;justify-content:space-between;font:600 22px Inter;color:#8e8e93"><span>Takes about</span><span id="tmr" style="color:#111">0:00</span></div>
+      <div style="height:8px;background:#e5e5ea;border-radius:4px;margin-top:14px;position:relative"><div id="sl1" style="height:8px;background:#0a84ff;border-radius:4px;width:0"></div><div id="kn1" style="position:absolute;top:-10px;left:0;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3)"></div></div></div>
+    <div id="a4" style="padding:18px 0 0;border-top:1px solid #ececf0;text-align:center"><span class="pillb" id="seeBtn" style="font-size:26px;padding:14px 34px">See what you can get →</span></div>
+   </div></div>
+   <div id="rb" class="redbox"></div></div>
+ <div id="carCard" class="c3" style="left:430px;top:170px;width:250px;height:330px"><div class="ph" style="width:100%;height:100%"><div class="in"><img id="carImg"><div class="chip">2021 Camry</div></div></div></div>
+ <!-- lunch -->
+ <div id="lunchCard" class="c3" style="left:34px;top:440px;width:320px;height:430px"><div class="ph" style="width:100%;height:100%"><div class="in"><img id="lunchImg"><div class="chip">🕧 12:40 PM · lunch</div></div></div></div>
+ <!-- price -->
+ <div id="notif" class="el" style="left:22px;top:22px;width:676px;background:rgba(245,245,247,.97);border-radius:30px;padding:16px 20px;display:flex;gap:16px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.45)">
+  <div style="width:64px;height:64px;border-radius:15px;background:#0a84ff;display:flex;align-items:center;justify-content:center;color:#fff;font:900 30px Inter">✓</div>
+  <div style="flex:1"><div style="display:flex;justify-content:space-between;font:600 18px Inter;color:#6e6e73"><span>RATE CHECK</span><span>now</span></div>
+  <div style="font:700 25px Inter;color:#111;margin-top:2px">Your new quote is ready</div><div style="font:500 22px Inter;color:#333">$59/month · was $340/month</div></div></div>
+ <div id="prCard" class="c3" style="left:60px;top:330px;width:600px"><div class="lst" style="padding:26px 30px 30px;background:rgba(36,36,40,.92);border:1px solid rgba(255,255,255,.08)">
+   <div style="font:600 22px Inter;color:#8e8e93">Monthly premium</div>
+   <div id="prN" style="font:900 150px/1 Inter;letter-spacing:-6px;color:#fff;margin-top:6px;display:inline-block;position:relative">$340</div>
+   <div style="height:10px;background:#3a3a3f;border-radius:5px;margin-top:26px;position:relative"><div id="sl2" style="height:10px;background:#30d158;border-radius:5px;width:100%"></div><div id="kn2" style="position:absolute;top:-12px;left:560px;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.5)"></div></div>
+   <div style="display:flex;justify-content:space-between;font:600 18px Inter;color:#8e8e93;margin-top:14px"><span>$0</span><span>$400</span></div></div>
+   <div id="rb2" class="redbox" style="left:14px;top:62px;width:360px;height:170px"></div></div>
+ <!-- approved / agent -->
+ <div id="ver" class="el" style="left:50%;top:150px"><span class="pillb" style="font-size:30px;padding:14px 28px"><span style="width:34px;height:34px;border-radius:50%;background:#fff;color:#0a84ff;display:inline-flex;align-items:center;justify-content:center;font:900 20px Inter">✓</span>State approved</span></div>
+ <div id="agCard" class="c3" style="left:40px;top:120px;width:640px"><div class="lst" style="padding:22px 26px">
+   <div style="font:600 20px Inter;color:#8e8e93;margin-bottom:14px">How you buy it</div>
+   <div style="display:flex;align-items:center;justify-content:space-between">
+     <div style="text-align:center"><div class="av E" style="margin:0 auto">🙋‍♀️</div><div style="font:600 18px Inter;margin-top:6px">You</div></div>
+     <div style="flex:1;height:4px;background:#0a84ff;margin:0 10px 26px"></div>
+     <div id="agN" style="text-align:center;position:relative"><div class="av E" style="margin:0 auto">🧑‍💼</div><div style="font:600 18px Inter;margin-top:6px">Agent</div><div id="agRb" class="redbox" style="left:-14px;top:-12px;width:96px;height:120px"></div></div>
+     <div style="flex:1;height:4px;background:#0a84ff;margin:0 10px 26px"></div>
+     <div style="text-align:center"><div class="av E" style="margin:0 auto">🏛️</div><div style="font:600 18px Inter;margin-top:6px">Insurer</div></div></div></div></div>
+ <!-- CTA comment bar -->
+ <div id="cbar" class="el" style="left:50%;top:800px;width:600px;background:rgba(28,28,30,.92);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:10px 10px 10px 14px;display:flex;align-items:center;gap:14px;box-shadow:0 16px 40px rgba(0,0,0,.5)">
+   <div class="av E" style="width:50px;height:50px;font-size:28px">🙋‍♀️</div><div style="flex:1;font:500 24px Inter;color:#ddd"><span id="cbt"></span></div>
+   <div id="send" style="background:#0a84ff;border-radius:999px;width:84px;height:50px;display:flex;align-items:center;justify-content:center;color:#fff;font:800 26px Inter">↑</div></div>
+</div>
+<div id="face"><img id="faceImg"></div>
+<div id="titF"></div>
+<div id="cap"></div>
+<div id="flash" class="L" style="background:#fff;opacity:0"></div>
+
+<script src="face.js"></script>
+<script>
+const STATES=["Massachusetts","New Jersey","Florida","Idaho","Virginia","Connecticut","Colorado","New Mexico","Pennsylvania","Washington"];
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-x,3);
+const eo5=x=>1-Math.pow(1-x,5);
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c1=1.6,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+// floating 3D card in/out
+function card(el,t,t0,t1,{ry=14,rx=4,rz=-3,from='left',out=.25,dur=.45}={}){
+  let o=0,tx=0,ty=0,s=1,b=0;const vis=t>=t0&&t<=t1+out;
+  if(vis){const a=eo5(clamp((t-t0)/dur)),z=clamp((t1+out-t)/out);o=Math.min(clamp(a*1.6),z);
+    const d=(1-a);tx=from==='left'?-520*d:from==='right'?520*d:0;ty=from==='up'?-500*d:from==='down'?600*d:0;s=1-.15*d+(z<1?(1-z)*.12:0);b=10*Math.max(d,1-z);}
+  const bob=Math.sin(t*1.3+t0)*5,sw=Math.sin(t*.9+t0)*2;
+  el.style.opacity=o;el.style.filter=b>.3?`blur(${b}px)`:'none';
+  el.style.transform=`translate(${tx}px,${ty+bob}px) rotateY(${ry+sw}deg) rotateX(${rx}deg) rotateZ(${rz}deg) scale(${s})`;return o;}
+function fade(el,t,t0,t1,{dy=24,out=.25,dur=.35,c=false,sc=.9}={}){let o=0,y=0,b=0,s=1;
+  if(t>=t0&&t<=t1+out){const a=eo(clamp((t-t0)/dur)),z=clamp((t1+out-t)/out);o=Math.min(a,z);y=dy*(1-a);b=8*(1-Math.min(a,z));s=sc+(1-sc)*back(a);}
+  el.style.opacity=o;el.style.filter=b>.3?`blur(${b}px)`:'none';el.style.transform=`${c?'translateX(-50%) ':''}translateY(${y}px) scale(${s})`;return o;}
+// ---------- titles (small lead + BIG)
+const TT=[
+ {t0:-.5,t1:2.0,y:96,l:[["if you live in any of",'s',-60],["THESE 10",'b',-20],["STATES",'b',70]]},
+ {t0:6.08,t1:7.3,y:96,l:[["before the end of",'s',-40],["THIS WEEK",'b',30]]},
+ {t0:13.0,t1:13.95,y:760,l:[["which was",'s',-60],["WEIRD.",'b',40]]},
+ {t0:22.28,t1:24.55,y:30,l:[["I honestly thought it was",'s',0]]},
+ {t0:23.4,t1:24.55,y:80,behind:1,l:[["FAKE?",'g',0]]},
+ {t0:24.6,t1:25.7,y:110,l:[["but it's",'s',-60],["NOT.",'b',40]]},
+ {t0:26.08,t1:27.0,y:70,dk:1,l:[["so here's how it",'s',-40],["WORKS.",'b',40]]},
+ {t0:40.32,t1:42.1,y:860,l:[["that's",'s',-80],["83% LESS",'b',20]]},
+ {t0:45.62,t1:46.5,y:600,l:[["zero",'s',-90],["COMMISSION.",'b',0]]},
+ {t0:46.58,t1:47.75,y:600,l:[["zero",'s',-90],["AGENT FEES.",'b',0]]},
+ {t0:47.86,t1:49.3,y:600,l:[["that's why it's so much",'s',-20],["LOWER.",'b',60]]},
+ {t0:49.78,t1:51.35,y:90,l:[["if your state's on",'s',-60],["THAT LIST",'b',30]]},
+ {t0:51.46,t1:52.55,y:90,l:[["don't",'s',-110],["SIT ON THIS.",'b',20]]},
+ {t0:52.66,t1:54.1,y:90,l:[["check it before the",'s',-40],["WEEK'S OVER.",'b',20]]},
+ {t0:54.18,t1:56,y:900,l:[["I'll leave it",'s',-60],["BELOW!",'b',50]]}];
+function buildTitles(){$('titF').innerHTML='';$('titB').innerHTML='';
+  TT.forEach((T,i)=>{const d=document.createElement('div');d.className='tl'+(T.dk?' dk':'');d.id='T'+i;d.style.top=T.y+'px';
+    d.innerHTML=T.l.map(([tx,k,dx],j)=>{const cls=k==='s'?'ts':'tb';const st=k==='g'?'font-size:230px;letter-spacing:-8px;color:rgba(255,255,255,.92)':(k==='b'&&tx.length>9?`font-size:${Math.round(104*9.5/tx.length)}px`:'');
+      return `<span class="ln" id="T${i}_${j}" style="transform:translateX(${dx}px)"><span class="${cls}" style="${st}">${tx}</span>${k!=='s'?`<span class="gh ${cls}" style="${st}">${tx}</span>`:''}</span>`}).join('');
+    (T.behind?$('titB'):$('titF')).appendChild(d);});}
+function titles(t){let any=false;TT.forEach((T,i)=>{const on=t>=T.t0-.02&&t<=T.t1+.25;if(on&&!T.behind&&T.l.length>1)any=true;
+  T.l.forEach((L,j)=>{const e=$('T'+i+'_'+j);const st=T.t0+j*.07;const a=eo5(clamp((t-st)/.35)),z=clamp((T.t1+.25-t)/.25);const o=on?Math.min(a,z):0;
+    e.style.opacity=o;e.style.filter=o<.98?`blur(${14*(1-o)}px)`:'none';e.style.transform=`translateX(${L[2]+(1-a)*(j%2?40:-40)}px) translateY(${(1-a)*10}px) scale(${1+.04*(1-z)})`;
+    const g=e.querySelector('.gh');if(g){const gp=clamp((t-st)/.6);g.style.transform=`translate(${22*(1-gp)+10}px,${14*(1-gp)+6}px)`;g.style.opacity=.28*(1-gp*.5);}});});return any;}
+// ---------- small captions
+let WORDS=[],CH=[];
+function buildChunks(){let cur=[];WORDS.forEach((w,i)=>{const p=WORDS[i-1];
+  if(cur.length&&(cur.length>=5||cur.map(x=>x[0]).join(' ').length+w[0].length>24||(p&&w[1]-p[2]>0.3)||/[.,?!]$/.test(p[0]))){CH.push(cur);cur=[];}cur.push(w);});if(cur.length)CH.push(cur);}
+function caption(t,y,hide,pill){const cap=$('cap');cap.style.top=y+'px';cap.className=pill?'pill':'';
+  const i=CH.findIndex((c,i)=>t>=c[0][1]-.05&&t<(CH[i+1]?Math.min(CH[i+1][0][1]-.05,c[c.length-1][2]+.4):c[c.length-1][2]+.4));
+  if(hide||i<0){cap.innerHTML='';cap.style.opacity=0;return;}const c=CH[i];cap.style.opacity=1;
+  cap.innerHTML=c.map(w=>{const a=eo(clamp((t-w[1]+.04)/.18));return `<span class="w" style="opacity:${a};filter:${a<1?`blur(${6*(1-a)}px)`:'none'}">${w[0]}</span>`}).join('');}
+// ---------- scenes
+const SC=[[0,19.55,'cam'],[19.55,22.2,'dark'],[22.2,25.8,'cam'],[25.8,35.3,'light'],[35.3,37.35,'cam'],[37.35,42.2,'dark'],[42.2,56,'cam']];
+const BOUNDS=SC.slice(1).map(s=>s[0]);
+function scene(t){return SC.find(s=>t>=s[0]&&t<s[1])||SC[SC.length-1];}
+// ---------- build
+function build(states){const hl=new Set(STATES);
+  $('mapg').innerHTML=states.map(s=>`<path class="mapst" d="${s.d}" ${hl.has(s.n)?`id="hs${STATES.indexOf(s.n)}"`:''}/>`).join('');
+  $('stRows').innerHTML=STATES.map((s,i)=>`<div class="r" id="sr${i}"><span>${s}</span><span class="ck" id="ck${i}">✓</span></div>`).join('');
+  const G=[["Jess","just did it ✅",20.28],["Mike","same lol 🙌",20.68],["Ana","saved SO much 😭",21.16],["Tom","wait you haven't?? 👀",21.6]];
+  $('gm').innerHTML=G.map((g,i)=>`<div id="g${i}" style="opacity:0;margin:6px 0"><div style="font:600 15px Inter;color:#8e8e93;margin-left:12px">${g[0]}</div><div class="bub gray" style="font-size:24px;padding:10px 18px">${g[1]}</div></div>`).join('');
+  window.GT=G.map(g=>g[2]);buildTitles();}
+const vid=$('vid'),cut=$('cut'),cx=cut.getContext('2d'),mc=document.createElement('canvas');mc.width=720;mc.height=1282;const mx=mc.getContext('2d');
+async function loadImg(src){const im=new Image();im.src=src;await im.decode();return im;}
+async function setImg(el,src){el.src=src;await el.decode();}
+const BRL={mgr:[7.6,10.3,.3],office:[19.55,22.4,.5],car:[30.9,32.7,.4],lunch:[35.3,37.6,.6]};
+async function setFrame(n,t){
+  const id=String(n).padStart(5,'0');
+  const [f,m]=await Promise.all([loadImg('src/'+id+'.jpg'),loadImg('mask/'+id+'.png')]);
+  const jobs=[setImg(vid,f.src),setImg($('faceImg'),f.src)];
+  for(const k in BRL){const [a,b,off]=BRL[k];if(t>=a-.1&&t<=b){const bn=Math.min(180,Math.max(1,Math.floor((t-a+off)*30)+1));jobs.push(setImg($(k+'Img'),'broll/'+k+'/'+String(bn).padStart(5,'0')+'.jpg'));}}
+  await Promise.all(jobs);
+  if(t>23&&t<25){cx.clearRect(0,0,720,1282);cx.drawImage(f,0,0);mx.drawImage(m,0,0);
+  const a=cx.getImageData(0,0,720,1282),b=mx.getImageData(0,0,720,1282);
+  for(let i=3;i<a.data.length;i+=4){let v=b.data[i-3];v=Math.min(255,Math.max(0,(v-40)*1.4));a.data[i]=v;}
+  cx.putImageData(a,0,0);}
+}
+const ZC=[1.0,1.07,1.03,1.1];
+function render(t){
+  const S=scene(t);
+  // transition amount
+  let tb=0;for(const b of BOUNDS){const d=Math.abs(t-b);if(d<.2)tb=Math.max(tb,1-d/.2);}
+  const camOn=S[2]==='cam';
+  // cam zoom per chunk
+  const ci=CH.findIndex((c,i)=>t>=c[0][1]-.05&&(!CH[i+1]||t<CH[i+1][0][1]-.05));const c0=ci>=0?CH[ci][0][1]:0;
+  const k=Math.max(0,ci);const za=eo(clamp((t-c0+.05)/.3));let z=ZC[(k+3)%4]+(ZC[k%4]-ZC[(k+3)%4])*za+.012*Math.max(0,t-c0);
+  if(t>=13.0&&t<14.0)z=1.0+.25*eo(clamp((t-13)/.25));
+  const camA=camOn?1:0;
+  $('cam').style.opacity=camA;$('cam').style.filter=tb>.05?`blur(${tb*10}px)`:'none';
+  const tr=`scale(${z*(1+.08*tb)})`;vid.style.transform=tr;cut.style.transform=tr;$('titB').style.transform=tr;$('titB').style.transformOrigin='360px 430px';
+  const fake=t>=22.25&&t<24.62;
+  vid.style.filter=`contrast(1.12) saturate(${fake?.1:1.18}) sepia(${fake?0:.1}) brightness(${fake?.7:.95})`;
+  cut.style.opacity=(t>=23.35&&t<24.85)?1:0;cut.style.filter='contrast(1.12) saturate(1.18) sepia(.1) brightness(.95)';
+  $('dark').style.opacity=S[2]==='dark'?1:0;$('light').style.opacity=S[2]==='light'?1:0;
+  $('stage').style.filter=tb>.05&&!camOn?`blur(${tb*8}px)`:'none';
+  $('flash').style.opacity=tb>.85?.25:0;
+  $('topShade').style.opacity=clamp(Math.min((t-9.9)/.3,(19.6-t)/.3));
+  // face bubble in screen scenes
+  const fo=camOn?0:1;const fs=$('face');fs.style.opacity=fo;
+  if(S[2]==='light'){fs.style.left='510px';fs.style.top='1040px';}else{fs.style.left='40px';fs.style.top='1040px';}
+  fs.style.transform=`scale(${fo?1+.03*Math.sin(t*3):0})`;
+  {const F=FACE[Math.min(FACE.length-1,Math.max(0,Math.round(t*30)))],fi=$('faceImg');const k=175/(F[2]*1.3);fi.style.width=(720*k)+'px';fi.style.height=(1282*k)+'px';fi.style.left=(85-F[0]*k)+'px';fi.style.top=(85-(F[1]+F[2]*.05)*k)+'px';}
+  // ---- hook / CTA
+  const cta=t>=49.5;
+  card($('stCard'),t,cta?49.65:-.5,cta?56:7.3,{ry:16,rz:-3,from:'left'});
+  card($('mapCard'),t,cta?49.85:-.3,cta?56:7.3,{ry:-16,rz:4,from:'right'});
+  STATES.forEach((s,i)=>{const t0=cta?50.0+i*.08:.1+i*.15;const a=clamp((t-t0)/.18);$('ck'+i).style.transform=`scale(${a>0?back(a):0})`;
+    const hs=$('hs'+i);if(hs)hs.setAttribute('style',t>=t0?'fill:#0a84ff':'');
+    const pulse=(t>50.18&&t<51.3&&Math.floor((t-50.18)/.1)%10===i);$('sr'+i).style.background=pulse?'#e8f2ff':'transparent';});
+  // ---- story
+  card($('mgrCard'),t,7.6,9.95,{ry:-16,rz:4,from:'right'});
+  const msg=(id,t0)=>{const a=eo5(clamp((t-t0)/.3));const e=$(id);e.style.opacity=(t>=t0&&t<19.5)?a*clamp((19.5-t)/.25):0;e.style.transform=`translateY(${(1-a)*30}px) scale(${.85+.15*back(a)})`;e.style.transformOrigin=id==='m2'?'right bottom':'left bottom';};
+  msg('m1',10.05);msg('m2',14.25);msg('m3',16.9);
+  $('m1b').innerHTML=t<10.75?'<span class="dots"><span></span><span></span><span></span></span>':'What do you pay for car insurance?';
+  $('m3b').innerHTML=t<17.85?'<span class="dots"><span></span><span></span><span></span></span>':'You haven\'t heard about this yet? 😳';
+  document.querySelectorAll('.dots span').forEach((d,k)=>d.style.opacity=.35+.65*Math.max(0,Math.sin(t*9-k)));
+  // ---- office
+  card($('offCard'),t,19.6,22.15,{ry:14,rz:-4,from:'left'});card($('grp'),t,19.8,22.15,{ry:-14,rz:3,from:'right'});
+  (window.GT||[]).forEach((g,i)=>{const a=eo5(clamp((t-g)/.25));$('g'+i).style.opacity=a;$('g'+i).style.transform=`translateY(${(1-a)*16}px) scale(${.9+.1*back(a)})`;});
+  // ---- how it works
+  card($('app'),t,26.3,35.2,{ry:0,rx:10,rz:0,from:'down',dur:.55});
+  const sel=t>28.4;$('segN').style.background=sel?'#fff':'transparent';$('segN').style.boxShadow=sel?'0 2px 6px rgba(0,0,0,.15)':'none';
+  $('qual').style.opacity=clamp((t-29.95)/.2);
+  const car='2021 Toyota Camry';$('typed').textContent=car.slice(0,Math.floor(clamp((t-31.2)/.85)*car.length));$('caret').style.opacity=Math.floor(t*3)%2?1:0;
+  const tp=clamp((t-32.3)/1.1);$('sl1').style.width=(tp*100)+'%';$('kn1').style.left=(tp*520)+'px';$('tmr').textContent=tp<1?('0:'+String(Math.floor(tp*119)%60).padStart(2,'0')).replace('0:1','1:').slice(0,4):'~2:00';
+  if(tp>0&&tp<1)$('tmr').textContent=(tp*2).toFixed(1)+' min';
+  const press=t>33.9&&t<34.1;$('seeBtn').style.transform=`scale(${press?.94:1})`;
+  // red box moves between rows
+  const rows=[['a1',27.2],['a2',30.88],['a3',32.16],['a4',33.76]];let cur=null;rows.forEach(r=>{if(t>=r[1])cur=r[0];});
+  const rb=$('rb');if(cur&&t<35.2){const e=$(cur);const tgt={x:e.offsetLeft-12,y:e.offsetTop-4,w:e.offsetWidth+24,h:e.offsetHeight+8};rb.style.opacity=1;
+    rb.style.left=(tgt.x)+'px';rb.style.top=(tgt.y)+'px';rb.style.width=tgt.w+'px';rb.style.height=tgt.h+'px';
+    const st=rows.find(r=>r[0]===cur)[1];const a=eo5(clamp((t-st)/.25));rb.style.transform=`scale(${1.08-.08*a})`;rb.style.opacity=a;}else rb.style.opacity=0;
+  card($('carCard'),t,30.95,32.55,{ry:-18,rz:6,from:'right'});
+  // ---- lunch
+  card($('lunchCard'),t,35.5,37.2,{ry:16,rz:-4,from:'left'});
+  // ---- price
+  card($('prCard'),t,37.5,42.1,{ry:0,rx:8,rz:0,from:'down',dur:.5});
+  const pp=eo(clamp((t-38.64)/.9));const v=Math.round(340-281*pp);$('prN').textContent='$'+v;$('prN').style.color=pp>0.98?'#30d158':'#fff';
+  $('sl2').style.width=(v/400*100)+'%';$('kn2').style.left=(v/400*540-17)+'px';
+  const r2=$('rb2');const ra=eo5(clamp((t-39.6)/.25));r2.style.opacity=t>=39.6&&t<42.2?ra:0;r2.style.transform=`scale(${1.1-.1*ra})`;
+  fade($('notif'),t,39.15,42.1,{dy:-120,sc:1});
+  // ---- approved / agent
+  fade($('ver'),t,42.32,43.75,{c:true,sc:.6});
+  card($('agCard'),t,43.86,45.5,{ry:0,rx:8,rz:0,from:'up'});
+  const ag=$('agRb');const aa=eo5(clamp((t-44.18)/.25));ag.style.opacity=t>44.18?aa:0;$('agN').style.opacity=t>44.6?1-.6*clamp((t-44.6)/.3):1;
+  // ---- CTA bar
+  fade($('cbar'),t,54.15,60,{c:true,sc:.8,out:.01});const msgT='Check if your state qualifies';$('cbt').textContent=msgT.slice(0,Math.floor(clamp((t-54.3)/.6)*msgT.length));
+  $('send').style.transform=`scale(${t>54.95&&t<55.05?.85:1})`;
+  // titles & captions
+  const tOn=titles(t);
+  let cy=1010,pill=false;if(!camOn){cy=1080;pill=false;}if(S[2]==='light'){pill=true;cy=1090;}
+  if(S[2]!=='cam'&&S[2]!=='light'){pill=false;}
+  const hide=tOn||(t>=10.7&&t<12.4)||(t>=14.5&&t<15.9)||(t>=17.85&&t<19.45)||(t>=54.1);
+  caption(t,cy,hide,pill);
+  if(S[2]==='light'||S[2]==='dark'){$('cap').style.left=(S[2]==='light'?40:230)+'px';$('cap').style.width=(S[2]==='light'?450:450)+'px';}else{$('cap').style.left='40px';$('cap').style.width='640px';}
+}
+window.API={build,setWords:w=>{WORDS=w;buildChunks();},setFrame,render};
+</script></body></html>
