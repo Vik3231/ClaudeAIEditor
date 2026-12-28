@@ -1,0 +1,84 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;src:url(mont.woff2);font-weight:100 900}
+@font-face{font-family:Anton;src:url(anton.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Mont}
+#cap{position:absolute;left:40px;width:900px;top:1215px;text-align:center;white-space:nowrap;transform-origin:50% 50%;z-index:5}
+#cap span{display:inline-block;font:900 76px/1.15 Mont;text-transform:uppercase;color:#fff;margin:0 20px;-webkit-text-stroke:11px #000;paint-order:stroke fill;text-shadow:0 8px 18px rgba(0,0,0,.55);transform-origin:50% 60%}
+#cap span.on{color:#ffd23f}
+.g{position:absolute;display:none}
+.card{background:rgba(255,255,255,.97);border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.45);color:#111}
+.lbl{font:900 30px Mont;letter-spacing:4px;color:#666}
+/* seam bar for split */
+#seam{position:absolute;left:0;top:952px;width:1080px;height:16px;background:#ffd23f;display:none;box-shadow:0 0 20px rgba(0,0,0,.5)}
+/* broll labels */
+.tag{background:#111;color:#fff;font:900 54px Mont;padding:14px 30px;border-radius:16px;border:4px solid #ffd23f;white-space:nowrap}
+.big{font:400 150px/1 Anton;color:#ffd23f;-webkit-text-stroke:8px #111;paint-order:stroke fill;text-shadow:0 10px 30px rgba(0,0,0,.6);white-space:nowrap;text-align:center}
+.sub{font:900 44px Mont;color:#fff;-webkit-text-stroke:8px #111;paint-order:stroke fill;text-align:center;white-space:nowrap;letter-spacing:2px}
+/* bill card */
+#bill{left:90px;top:840px;width:900px;padding:30px 40px}
+.row{display:flex;justify-content:space-between;align-items:center;font:900 44px Mont;padding:16px 0;border-bottom:3px dashed #ddd}
+.row:last-child{border:none}
+.row .r{font:900 40px Mont}
+#flow{left:60px;top:860px;width:960px;padding:34px 30px;display:none;align-items:center;justify-content:space-between}
+.node{font:900 46px Mont;padding:18px 26px;border-radius:18px;background:#f1f3f7;position:relative}
+.arrow{font:900 60px Mont;color:#999}
+#x{position:absolute;left:-10px;right:-10px;top:50%;height:10px;background:#e53935;border-radius:6px;transform-origin:0 50%}
+#zero{left:50%;top:860px;transform:translateX(-50%);padding:26px 60px;text-align:center;background:#1fbf63;color:#fff;border-radius:30px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+#zero .n{font:400 150px/1 Anton}
+#zero .t{font:900 44px Mont;letter-spacing:4px}
+#chk{left:120px;top:830px;width:840px;padding:26px 40px}
+.ck{display:flex;align-items:center;gap:24px;font:900 52px Mont;padding:10px 0}
+.ck b{display:inline-flex;width:62px;height:62px;border-radius:50%;background:#1fbf63;color:#fff;align-items:center;justify-content:center;font-size:40px}
+#chart{left:90px;top:840px;width:900px;padding:26px 34px}
+#cta{position:absolute;left:50%;top:1010px;transform:translateX(-50%);display:none;align-items:center;gap:18px;background:#ffd23f;color:#111;font:900 60px Mont;padding:22px 44px;border-radius:22px;border:5px solid #111;box-shadow:0 14px 34px rgba(0,0,0,.5);white-space:nowrap;z-index:6}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:9}
+</style></head><body>
+<div id="seam"></div>
+<div id="gCity" class="g" style="left:0;width:1080px;top:1150px"><div class="big" id="cityN">$104.2 BILLION</div><div class="sub">MADE LAST YEAR</div></div>
+<div id="gCash" class="g" style="left:50%;top:1180px;transform:translateX(-50%)"><div class="tag">AGENT COMMISSIONS</div></div>
+<div id="gTool" class="g" style="left:50%;top:1180px;transform:translateX(-50%)"><div class="tag">CUTS OUT THE MIDDLEMAN</div></div>
+<div id="gTip" class="g" style="left:50%;top:330px;transform:translateX(-50%)"><div class="tag">A "TIP" EVERY MONTH</div></div>
+<div id="gFam" class="g" style="left:0;width:1080px;top:880px"><div class="big" id="famN" style="color:#4be38a">$2,000 / YEAR</div><div class="sub">BACK IN FAMILIES' POCKETS</div></div>
+<div id="bill" class="g card"><div class="lbl">WHERE YOUR MONTHLY PAYMENT GOES</div>
+ <div class="row" id="r1"><span>Agent commissions</span><span class="r" style="color:#e53935">$$$</span></div>
+ <div class="row" id="r2"><span>Actual insurance</span><span class="r" style="color:#1fbf63">$</span></div></div>
+<div id="chart" class="g card"><div class="lbl">BIG INSURANCE PROFITS</div><svg width="832" height="230" viewBox="0 0 832 230"><path id="cl" d="M10 210 L140 180 L260 190 L380 140 L500 150 L620 90 L740 70 L820 20" fill="none" stroke="#1fbf63" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="font:900 44px Mont;color:#1fbf63;text-align:right;margin-top:-10px">RECORD-BREAKING ↑</div></div>
+<div id="flow" class="g card"><div class="node">YOU</div><div class="arrow">→</div><div class="node" id="agent">AGENT<div id="x"></div></div><div class="arrow">→</div><div class="node">INSURANCE</div></div>
+<div id="zero" class="g"><div class="n">0%</div><div class="t">COMMISSIONS</div></div>
+<div id="chk" class="g card"><div class="ck" id="k1"><b>✓</b>ANYONE IN AMERICA</div><div class="ck" id="k2"><b>✓</b>PUBLIC</div><div class="ck" id="k3"><b>✓</b>FREE TO USE</div></div>
+<div id="cta">TAP THE LINK BELOW ↓</div><div id="cap"></div><div id="flash"></div>
+<script>
+const SPLIT=[[1.9,5.1],[21.0,23.4],[38.2,40.85]],FULL=[[6.6,9.5],[13.9,16.5],[30.4,33.4],[57.33,60.95]];
+let W=[],CH=[];const $=id=>document.getElementById(id);const cap=$('cap');
+function chunks(){CH=[];let c=[];W.forEach((w,i)=>{const p=W[i-1];if(c.length&&(c.length>=3||c.map(x=>x[0]).join(" ").length+w[0].length>14||(p&&w[1]-p[2]>.3)||/[.,?!:]$/.test(p[0]))){CH.push(c);c=[];}c.push(w);});if(c.length)CH.push(c);}
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const inw=(t,a)=>t>=a[0]&&t<a[1];
+function show(id,t,a,b,base){const e=$(id);if(t<a||t>=b){e.style.display='none';return -1;}e.style.display=(id==='flow')?'flex':'block';const p=back((t-a)/.35),o=cl((b-t)/.15);e.style.opacity=Math.min(cl((t-a)/.15),o);e.style.transform=(base||'')+' scale('+(.7+.3*p).toFixed(3)+')';return t-a;}
+const fmt=n=>n.toLocaleString('en-US');
+function render(t){
+  const sp=SPLIT.some(a=>inw(t,a)),fu=FULL.some(a=>inw(t,a));
+  $('seam').style.display=sp?'block':'none';
+  cap.style.top=(sp?1000:1215)+'px';
+  // broll labels
+  let d=show('gCity',t,99,99);if(d>=0){const v=104.2*eo(d/1.2);$('cityN').textContent='$'+v.toFixed(1)+' BILLION';}
+  show('gCash',t,21.2,23.4,'translateX(-50%)');show('gTool',t,38.4,40.85,'translateX(-50%)');show('gTip',t,6.8,9.5,'translateX(-50%)');
+  d=show('gFam',t,57.6,60.95);if(d>=0){$('famN').textContent='$'+fmt(Math.round(2000*eo(d/1.2)/10)*10)+' / YEAR';}
+  // cards
+  d=show('bill',t,16.75,20.95);if(d>=0){$('r1').style.opacity=cl((d-.35)/.2);$('r2').style.opacity=cl((d-1.6)/.2);}
+  d=show('chart',t,24.4,28.7);if(d>=0){const L=1000;const p=eo((d-.2)/1.6);$('cl').style.strokeDasharray=L;$('cl').style.strokeDashoffset=L*(1-p);}
+  d=show('flow',t,40.9,43.1);if(d>=0){$('x').style.transform='rotate(-12deg) scaleX('+eo((d-.6)/.3)+')';$('agent').style.opacity=1-.5*cl((d-.6)/.3);}
+  show('zero',t,43.15,46.3,'translateX(-50%)');
+  d=show('chk',t,51.5,57.25);if(d>=0){$('k1').style.opacity=cl(d/.2);$('k2').style.opacity=cl((t-55.81)/.2);$('k3').style.opacity=cl((t-56.45)/.2);}
+  // captions
+  const i=CH.findIndex((c,i)=>t>=c[0][1]-.05&&t<(CH[i+1]?Math.min(CH[i+1][0][1]-.05,c[c.length-1][2]+.5):c[c.length-1][2]+.5));
+  let key=(sp?'S':'')+(fu?'F':'');
+  if(i<0||t>=61.0)cap.innerHTML='';else{const c=CH[i];let last=-1;c.forEach((w,k)=>{if(t>=w[1]-.03)last=k;});
+    cap.innerHTML=c.map((w,k)=>{let s=1;if(k===last)s=Math.max(1.06,1+.12*(1-eo((t-w[1]+.03)/.12)));return '<span class="'+(k===last?'on':'')+'" style="transform:scale('+s.toFixed(3)+')">'+w[0]+'</span>';}).join('');
+    const a=eo((t-c[0][1]+.05)/.12);cap.style.transform='scale('+(.85+.15*a).toFixed(3)+')';key+=cap.innerHTML+a.toFixed(2);}
+  const FL=[34.70,40.86];let f=0;FL.forEach(x=>{if(t>=x&&t<x+.2)f=Math.max(f,.5*(1-(t-x)/.2));});$('flash').style.opacity=f;
+  const T0=61.0;if(t>=T0){const p=cl((t-T0)/.3);const s=.6+.4*eo(p)+(p>=1?Math.sin((t-T0)*5)*.025:0);$('cta').style.display='flex';$('cta').style.opacity=p;$('cta').style.transform='translateX(-50%) scale('+s+')';}else $('cta').style.display='none';
+  return 'x'+t.toFixed(2);}
+window.API={setWords:w=>{W=w;chunks();},render};
+</script></body></html>
