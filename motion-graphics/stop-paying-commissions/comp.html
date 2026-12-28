@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;src:url(mont.woff2);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+#cap{position:absolute;left:40px;width:900px;top:1130px;text-align:center;white-space:nowrap}
+#cap span{display:inline-block;font:800 66px/1.25 Mont;color:#fff;background:rgba(0,0,0,.8);padding:6px 14px;margin:0 -3px}
+#cap span:first-child{border-radius:12px 0 0 12px;padding-left:22px}#cap span:last-child{border-radius:0 12px 12px 0;padding-right:22px}
+#cap span.on{color:#ffd23f}
+#cta{position:absolute;left:50%;top:960px;transform:translateX(-50%);background:#ffd23f;color:#111;font:900 56px Mont;padding:18px 40px;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.45);white-space:nowrap;display:none}
+</style></head><body><div id="cta">Tap the link below ↓</div><div id="cap"></div>
+<script>
+let W=[],CH=[];const cap=document.getElementById('cap'),cta=document.getElementById('cta');
+function chunks(){CH=[];let c=[];W.forEach((w,i)=>{const p=W[i-1];if(c.length&&(c.length>=4||c.map(x=>x[0]).join(' ').length+w[0].length>20||(p&&w[1]-p[2]>.3)||/[.,?!:]$/.test(p[0]))){CH.push(c);c=[];}c.push(w);});if(c.length)CH.push(c);}
+const cl=x=>Math.max(0,Math.min(1,x));
+function render(t){
+  const i=CH.findIndex((c,i)=>t>=c[0][1]-.05&&t<(CH[i+1]?Math.min(CH[i+1][0][1]-.05,c[c.length-1][2]+.5):c[c.length-1][2]+.5));
+  if(i<0||t>=61.0)cap.innerHTML='';else{const c=CH[i];let last=-1;c.forEach((w,k)=>{if(t>=w[1]-.03)last=k;});cap.innerHTML=c.map((w,k)=>'<span class="'+(k===last?'on':'')+'">'+w[0]+'</span>').join('');}
+  const T0=61.0;let a='';if(t>=T0){const p=cl((t-T0)/.3);const s=.6+.4*(1-Math.pow(1-p,3))+(p>=1?Math.sin((t-T0)*5)*.02:0);cta.style.display='block';cta.style.opacity=p;cta.style.transform='translateX(-50%) scale('+s+')';a=t.toFixed(2);}else cta.style.display='none';
+  return cap.innerHTML+'|'+a;}
+window.API={setWords:w=>{W=w;chunks();},render};
+</script></body></html>
