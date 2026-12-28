@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;src:url(mont.woff2);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+#cap{position:absolute;left:40px;width:900px;top:1215px;text-align:center;white-space:nowrap;transform-origin:50% 50%}
+#cap span{display:inline-block;font:900 76px/1.15 Mont;text-transform:uppercase;color:#fff;margin:0 20px;-webkit-text-stroke:11px #000;paint-order:stroke fill;text-shadow:0 8px 18px rgba(0,0,0,.55);transform-origin:50% 60%}
+#cap span.on{color:#ffd23f}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#cta{position:absolute;left:50%;top:1010px;transform:translateX(-50%);display:none;align-items:center;gap:18px;background:#ffd23f;color:#111;font:900 60px Mont;padding:22px 44px;border-radius:22px;border:5px solid #111;box-shadow:0 14px 34px rgba(0,0,0,.5);white-space:nowrap}
+</style></head><body><div id="flash"></div><div id="cta">TAP THE LINK BELOW ↓</div><div id="cap"></div>
+<script>
+let W=[],CH=[];const cap=document.getElementById('cap'),cta=document.getElementById('cta'),fl=document.getElementById('flash');
+function chunks(){CH=[];let c=[];W.forEach((w,i)=>{const p=W[i-1];if(c.length&&(c.length>=3||c.map(x=>x[0]).join(" ").length+w[0].length>14||(p&&w[1]-p[2]>.3)||/[.,?!:]$/.test(p[0]))){CH.push(c);c=[];}c.push(w);});if(c.length)CH.push(c);}
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3);
+const FL=[34.70,35.98,40.86,57.28,61.04];
+function render(t){
+  let key='';
+  const i=CH.findIndex((c,i)=>t>=c[0][1]-.05&&t<(CH[i+1]?Math.min(CH[i+1][0][1]-.05,c[c.length-1][2]+.5):c[c.length-1][2]+.5));
+  if(i<0||t>=61.0)cap.innerHTML='';else{const c=CH[i];let last=-1;c.forEach((w,k)=>{if(t>=w[1]-.03)last=k;});
+    cap.innerHTML=c.map((w,k)=>{let s=1;if(k===last){s=1+.12*(1-eo((t-w[1]+.03)/.12));s=Math.max(1,s);s=k===last?Math.max(1.06,s):1;}return '<span class="'+(k===last?'on':'')+'" style="transform:scale('+s.toFixed(3)+')">'+w[0]+'</span>';}).join('');
+    const a=eo((t-c[0][1]+.05)/.12);cap.style.transform='scale('+(.85+.15*a).toFixed(3)+')';key=cap.innerHTML+a.toFixed(2);}
+  let f=0;FL.forEach(x=>{if(t>=x&&t<x+.2)f=Math.max(f,.55*(1-(t-x)/.2));});fl.style.opacity=f;key+='|'+f.toFixed(2);
+  const T0=61.0;if(t>=T0){const p=cl((t-T0)/.3);const s=.6+.4*eo(p)+(p>=1?Math.sin((t-T0)*5)*.025:0);cta.style.display='flex';cta.style.opacity=p;cta.style.transform='translateX(-50%) scale('+s+')';key+=t.toFixed(2);}else cta.style.display='none';
+  return key;}
+window.API={setWords:w=>{W=w;chunks();},render};
+</script></body></html>
