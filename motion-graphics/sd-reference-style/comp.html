@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:720px;height:1280px;overflow:hidden;background:#000;font-family:Inter,-apple-system,sans-serif}
+.L{position:absolute;left:0;top:0;width:720px;height:1280px}
+.el{position:absolute;opacity:0}
+.E{font-family:'Noto Color Emoji';line-height:1}
+#cam{position:absolute;left:0;top:0;width:720px;height:1280px;overflow:hidden}
+#vid,#cut,#titB{position:absolute;left:0;top:0;width:720px;height:1280px;transform-origin:300px 415px}
+#vig{background:radial-gradient(85% 65% at 50% 40%,transparent 50%,rgba(0,0,0,.55) 100%)}
+#light{background:radial-gradient(90% 70% at 50% 35%,#fbfbfd 0%,#e4e4e9 60%,#cfcfd6 100%)}
+#dark{background-color:#161618;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px}
+#stage{position:absolute;left:0;top:0;width:720px;height:1280px;perspective:1500px}
+.c3{position:absolute;transform-style:preserve-3d;opacity:0}
+.ph{background:#fff;border-radius:24px;padding:7px;box-shadow:0 30px 60px rgba(0,0,0,.45),0 6px 14px rgba(0,0,0,.25)}
+.ph .in{border-radius:18px;overflow:hidden;position:relative;width:100%;height:100%}
+.ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.chip{position:absolute;left:14px;top:12px;font:600 17px Inter;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.7);background:rgba(0,0,0,.35);padding:5px 10px;border-radius:10px}
+.av{width:64px;height:64px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 6px 16px rgba(0,0,0,.3);flex:none}
+.lst{background:rgba(255,255,255,.97);border-radius:26px;box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden}
+.lst .hd{display:flex;justify-content:space-between;align-items:center;padding:18px 22px 12px;font:700 26px Inter;color:#111}
+.lst .r{display:flex;justify-content:space-between;align-items:center;padding:0 22px;height:58px;border-top:1px solid #ececf0;font:600 24px Inter;color:#111}
+.pillb{display:inline-flex;align-items:center;gap:10px;background:#0a84ff;color:#fff;border-radius:999px;padding:10px 22px;font:600 24px Inter;box-shadow:0 10px 26px rgba(10,132,255,.45)}
+.redbox{position:absolute;border:4px solid #ff3b30;border-radius:18px;box-shadow:0 0 0 4px rgba(255,59,48,.15);opacity:0}
+.tl{position:absolute;left:0;width:720px;text-align:center;pointer-events:none}
+.tl .ln{display:block;white-space:nowrap;position:relative}
+.ts{font:700 36px Inter;letter-spacing:-.8px;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.6)}
+.tb{font:900 104px/0.98 Inter;letter-spacing:-4px;color:#fff;text-transform:uppercase;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+.dk .ts,.dk .tb{color:#111;text-shadow:0 4px 20px rgba(0,0,0,.08)}
+.gh{position:absolute;left:0;top:0;width:100%;opacity:.25;filter:blur(3px)}
+#cap{position:absolute;left:40px;width:640px;text-align:center}
+#cap .w{display:inline-block;font:700 40px/1.2 Inter;letter-spacing:-.8px;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.7);margin:0 5px}
+#cap.pill{background:rgba(18,18,20,.82);border-radius:22px;padding:10px 14px}
+#face{position:absolute;width:180px;height:180px;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.4);opacity:0}
+#face img{position:absolute}
+.mapst{fill:#d9d9df;stroke:#fff;stroke-width:1}
+.mon{display:inline-flex;flex-direction:column;align-items:center;width:62px;font:600 16px Inter;color:#8e8e93}
+.mon b{width:34px;height:34px;border-radius:50%;background:#ff3b30;color:#fff;display:flex;align-items:center;justify-content:center;font:800 16px Inter;margin-top:6px;transform:scale(0)}
+</style></head><body>
+<div id="light" class="L" style="opacity:0"></div><div id="dark" class="L" style="opacity:0"></div>
+<div id="cam">
+  <img id="vid">
+  <div id="titB"></div>
+  <canvas id="cut" width="720" height="1280"></canvas>
+  <div id="vig" class="L"></div>
+</div>
+<div id="stage">
+ <!-- b-roll cards -->
+ <div id="sitterCard" class="c3" style="left:400px;top:470px;width:290px;height:400px"><div class="ph" style="width:100%;height:100%"><div class="in"><img id="sitterImg"><div class="chip">💵 tipping the babysitter</div></div></div></div>
+ <div id="tvCard" class="c3" style="left:400px;top:470px;width:290px;height:400px"><div class="ph" style="width:100%;height:100%"><div class="in"><img id="tvImg"><div class="chip">📺 50 years of ads</div></div></div></div>
+ <div id="laptopCard" class="c3" style="left:400px;top:470px;width:290px;height:400px"><div class="ph" style="width:100%;height:100%"><div class="in"><img id="laptopImg"><div class="chip">🧑‍🔧 ex-insurance adjuster</div></div></div></div>
+ <div id="coupleCard" class="c3" style="left:400px;top:470px;width:290px;height:400px"><div class="ph" style="width:100%;height:100%"><div class="in"><img id="coupleImg"><div class="chip">🏡 families saving</div></div></div></div>
+ <!-- bill (dark) -->
+ <div id="bill" class="c3" style="left:60px;top:300px;width:600px"><div class="lst">
+   <div class="hd"><span>Your monthly bill</span><span style="font:500 20px Inter;color:#8e8e93">auto-pay</span></div>
+   <div class="r"><span>Car insurance</span><span>$$</span></div>
+   <div class="r" id="comRow" style="position:relative"><span>Agent commission</span><span style="color:#ff3b30">$$$</span></div>
+   <div style="padding:16px 22px 20px;border-top:1px solid #ececf0"><div style="font:600 18px Inter;color:#8e8e93;margin-bottom:6px">Commission paid</div><div id="mons"></div></div></div>
+   <div id="rbBill" class="redbox"></div></div>
+ <!-- chart (light) -->
+ <div id="chart" class="c3" style="left:60px;top:300px;width:600px"><div class="lst" style="padding:22px 24px 18px">
+   <div style="font:600 20px Inter;color:#8e8e93">Big insurance profits</div>
+   <div style="font:900 44px Inter;letter-spacing:-1.5px;color:#111;margin-top:2px">Record-breaking <span style="color:#30d158">↑</span></div>
+   <div id="bars" style="display:flex;align-items:flex-end;gap:14px;height:230px;margin-top:18px"></div>
+   <div id="yrs" style="display:flex;gap:14px;margin-top:8px"></div></div></div>
+ <!-- agent diagram (light) -->
+ <div id="agCard" class="c3" style="left:40px;top:330px;width:640px"><div class="lst" style="padding:24px 26px">
+   <div style="font:600 20px Inter;color:#8e8e93;margin-bottom:16px">How you buy it</div>
+   <div style="display:flex;align-items:center;justify-content:space-between">
+     <div style="text-align:center"><div class="av E" style="margin:0 auto">🙋‍♂️</div><div style="font:600 18px Inter;margin-top:6px">You</div></div>
+     <div style="flex:1;height:4px;background:#0a84ff;margin:0 10px 26px"></div>
+     <div id="agN" style="text-align:center;position:relative"><div class="av E" style="margin:0 auto">🧑‍💼</div><div style="font:600 18px Inter;margin-top:6px">Agent</div><div id="agRb" class="redbox" style="left:-14px;top:-12px;width:96px;height:120px"></div>
+       <div id="agX" style="position:absolute;left:-6px;top:28px;width:80px;height:8px;background:#ff3b30;border-radius:4px;transform:rotate(-30deg) scaleX(0)"></div></div>
+     <div style="flex:1;height:4px;background:#0a84ff;margin:0 10px 26px"></div>
+     <div style="text-align:center"><div class="av E" style="margin:0 auto">🏛️</div><div style="font:600 18px Inter;margin-top:6px">Insurer</div></div></div></div></div>
+ <!-- payment breakdown (light) -->
+ <div id="pay" class="c3" style="left:60px;top:330px;width:600px"><div class="lst" style="padding:24px 26px 26px">
+   <div style="font:600 20px Inter;color:#8e8e93">Your monthly payment</div>
+   <div style="display:flex;height:70px;border-radius:16px;overflow:hidden;margin-top:16px;background:#eeeef0">
+     <div id="pIns" style="background:#0a84ff;width:40%;display:flex;align-items:center;justify-content:center;color:#fff;font:800 20px Inter;white-space:nowrap">Insurance</div>
+     <div id="pCom" style="background:#ff3b30;width:60%;display:flex;align-items:center;justify-content:center;color:#fff;font:800 20px Inter;white-space:nowrap;overflow:hidden">Commission</div></div>
+   <div style="display:flex;justify-content:space-between;margin-top:20px;font:600 24px Inter;color:#111"><span>Agent commission</span><span id="pComV" style="color:#ff3b30">$$$</span></div>
+   <div style="display:flex;justify-content:space-between;margin-top:10px;font:600 24px Inter;color:#111"><span>Actual insurance</span><span style="color:#0a84ff">✓</span></div>
+   <div id="rbPay" class="redbox" style="left:14px;top:146px;width:572px;height:46px"></div></div></div>
+ <!-- map (cam) -->
+ <div id="mapCard" class="c3" style="left:380px;top:520px;width:320px;height:220px"><div class="ph" style="width:100%;height:100%"><div class="in" style="background:#fff">
+   <svg viewBox="0 0 660 410" width="306" height="206" style="position:absolute;left:0;top:0"><g id="mapg"></g></svg></div></div></div>
+ <div id="ver" class="el" style="left:50%;top:170px;white-space:nowrap"><span class="pillb" style="font-size:30px;padding:14px 28px"><span style="width:34px;height:34px;border-radius:50%;background:#fff;color:#0a84ff;display:inline-flex;align-items:center;justify-content:center;font:900 20px Inter">✓</span>Public &amp; free</span></div>
+ <!-- CTA -->
+ <div id="cbar" class="el" style="left:50%;top:820px;width:600px;background:rgba(28,28,30,.92);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:10px 10px 10px 14px;display:flex;align-items:center;gap:14px;box-shadow:0 16px 40px rgba(0,0,0,.5)">
+   <div class="av E" style="width:50px;height:50px;font-size:28px">🙋‍♂️</div><div style="flex:1;font:500 24px Inter;color:#ddd"><span id="cbt"></span></div>
+   <div id="send" style="background:#0a84ff;border-radius:999px;width:84px;height:50px;display:flex;align-items:center;justify-content:center;color:#fff;font:800 26px Inter">↑</div></div>
+</div>
+<div id="face"><img id="faceImg"></div>
+<div id="titF"></div>
+<div id="cap"></div>
+<div id="flash" class="L" style="background:#fff;opacity:0"></div>
+<script src="face.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-x,3),eo5=x=>1-Math.pow(1-x,5);
+const back=x=>{const c1=1.6,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function card(el,t,t0,t1,{ry=14,rx=4,rz=-3,from='left',out=.25,dur=.45}={}){
+  let o=0,tx=0,ty=0,s=1,b=0;const vis=t>=t0&&t<=t1+out;
+  if(vis){const a=eo5(clamp((t-t0)/dur)),z=clamp((t1+out-t)/out);o=Math.min(clamp(a*1.6),z);
+    const d=(1-a);tx=from==='left'?-520*d:from==='right'?520*d:0;ty=from==='up'?-500*d:from==='down'?600*d:0;s=1-.15*d+(z<1?(1-z)*.12:0);b=10*Math.max(d,1-z);}
+  const bob=Math.sin(t*1.3+t0)*5,sw=Math.sin(t*.9+t0)*2;
+  el.style.opacity=o;el.style.filter=b>.3?`blur(${b}px)`:'none';
+  el.style.transform=`translate(${tx}px,${ty+bob}px) rotateY(${ry+sw}deg) rotateX(${rx}deg) rotateZ(${rz}deg) scale(${s})`;return o;}
+function fade(el,t,t0,t1,{dy=24,out=.25,dur=.35,c=false,sc=.9}={}){let o=0,y=0,b=0,s=1;
+  if(t>=t0&&t<=t1+out){const a=eo(clamp((t-t0)/dur)),z=clamp((t1+out-t)/out);o=Math.min(a,z);y=dy*(1-a);b=8*(1-Math.min(a,z));s=sc+(1-sc)*back(a);}
+  el.style.opacity=o;el.style.filter=b>.3?`blur(${b}px)`:'none';el.style.transform=`${c?'translateX(-50%) ':''}translateY(${y}px) scale(${s})`;return o;}
+// titles
+const TT=[
+ {t0:-.5,t1:2.9,y:50,l:[["State Farm made",'s',0]]},
+ {t0:.75,t1:2.9,y:105,behind:1,l:[["$104.2B",'g',0,150]]},
+ {t0:4.85,t1:6.3,y:60,l:[["like tipping the",'s',-40],["BABYSITTER",'b',0]]},
+ {t0:6.4,t1:7.75,y:60,l:[["even though your kid's",'s',-20],["IN COLLEGE.",'b',0]]},
+ {t0:7.9,t1:9.4,y:60,l:[["you trusted them",'s',-50],["ONCE.",'b',40]]},
+ {t0:12.06,t1:13.9,y:60,l:[["that's what most",'s',-40],["AMERICANS",'b',0]]},
+ {t0:14.22,t1:15.7,y:60,l:[["why you're",'s',-60],["OVERPAYING",'b',0]]},
+ {t0:15.74,t1:17.45,y:60,l:[["the",'s',-120],["MAJORITY",'b',0]]},
+ {t0:17.5,t1:19.25,y:60,l:[["goes to",'s',-90],["COMMISSIONS.",'b',0]]},
+ {t0:25.18,t1:26.4,y:60,l:[["they spent",'s',-60],["BILLIONS",'b',20]]},
+ {t0:26.46,t1:27.35,y:60,l:[["the only",'s',-60],["OPTION?",'b',20]]},
+ {t0:27.42,t1:28.5,y:28,l:[["and that's just",'s',0]]},
+ {t0:27.6,t1:28.5,y:110,behind:1,l:[["NOT TRUE.",'g',0,100]]},
+ {t0:32.3,t1:33.5,y:60,l:[["cuts out the",'s',-40],["MIDDLEMAN.",'b',0]]},
+ {t0:35.42,t1:36.45,y:60,dk:1,l:[["zero",'s',-120],["COMMISSIONS.",'b',0]]},
+ {t0:38.38,t1:40.2,y:60,dk:1,l:[["you're only paying for",'s',-20],["INSURANCE.",'b',0]]},
+ {t0:40.8,t1:42.3,y:60,dk:1,l:[["not those hefty",'s',-40],["COMMISSIONS.",'b',0]]},
+ {t0:43.66,t1:45.3,y:60,l:[["anyone in",'s',-60],["AMERICA",'b',20]]},
+ {t0:45.82,t1:47.2,y:60,l:[["you just won't hear it",'s',-20],["ADVERTISED.",'b',0]]},
+ {t0:50.0,t1:51.6,y:60,l:[["helping families put",'s',-20],["$2,000 A YEAR",'b',0]]},
+ {t0:51.66,t1:53.0,y:60,l:[["back in their",'s',-40],["POCKETS.",'b',20]]}];
+function buildTitles(){$('titF').innerHTML='';$('titB').innerHTML='';
+  TT.forEach((T,i)=>{const d=document.createElement('div');d.className='tl'+(T.dk?' dk':'');d.id='T'+i;d.style.top=T.y+'px';
+    d.innerHTML=T.l.map(([tx,k,dx,fs],j)=>{const cls=k==='s'?'ts':'tb';const st=k==='g'?`font-size:${fs}px;letter-spacing:-5px;color:rgba(255,255,255,.95)`:(k==='b'&&tx.length>9?`font-size:${Math.round(104*9.5/tx.length)}px`:'');
+      return `<span class="ln" id="T${i}_${j}" style="transform:translateX(${dx}px)"><span class="${cls}" style="${st}">${tx}</span>${k!=='s'?`<span class="gh ${cls}" style="${st}">${tx}</span>`:''}</span>`}).join('');
+    (T.behind?$('titB'):$('titF')).appendChild(d);});}
+function titles(t){let any=false;TT.forEach((T,i)=>{const on=t>=T.t0-.02&&t<=T.t1+.25;if(on&&!T.behind&&T.l.length>1)any=true;
+  T.l.forEach((L,j)=>{const e=$('T'+i+'_'+j);const st=T.t0+j*.07;const a=eo5(clamp((t-st)/.35)),z=clamp((T.t1+.25-t)/.25);const o=on?Math.min(a,z):0;
+    e.style.opacity=o;e.style.filter=o<.98?`blur(${14*(1-o)}px)`:'none';e.style.transform=`translateX(${L[2]+(1-a)*(j%2?40:-40)}px) translateY(${(1-a)*10}px) scale(${1+.04*(1-z)})`;
+    const g=e.querySelector('.gh');if(g){const gp=clamp((t-st)/.6);g.style.transform=`translate(${22*(1-gp)+10}px,${14*(1-gp)+6}px)`;g.style.opacity=.28*(1-gp*.5);}});});
+  // $2,000 count
+  if(t>=50&&t<53){const e=$('T19_1').children;const v=Math.round(2000*eo(clamp((t-50.1)/.9))/10)*10;for(const c of e)c.textContent='$'+v.toLocaleString('en-US')+' A YEAR';}
+  return any;}
+// captions
+let WORDS=[],CH=[];
+function buildChunks(){let cur=[];WORDS.forEach((w,i)=>{const p=WORDS[i-1];
+  if(cur.length&&(cur.length>=5||cur.map(x=>x[0]).join(' ').length+w[0].length>24||(p&&w[1]-p[2]>0.3)||/[.,?!]$/.test(p[0]))){CH.push(cur);cur=[];}cur.push(w);});if(cur.length)CH.push(cur);}
+function caption(t,y,hide,pill){const cap=$('cap');cap.style.top=y+'px';cap.className=pill?'pill':'';
+  const i=CH.findIndex((c,i)=>t>=c[0][1]-.05&&t<(CH[i+1]?Math.min(CH[i+1][0][1]-.05,c[c.length-1][2]+.4):c[c.length-1][2]+.4));
+  if(hide||i<0){cap.innerHTML='';cap.style.opacity=0;return;}const c=CH[i];cap.style.opacity=1;
+  cap.innerHTML=c.map(w=>{const a=eo(clamp((t-w[1]+.04)/.18));return `<span class="w" style="opacity:${a};filter:${a<1?`blur(${6*(1-a)}px)`:'none'}">${w[0]}</span>`}).join('');}
+// scenes
+const SC=[[0,9.75,'cam'],[9.75,14.1,'dark'],[14.1,19.32,'cam'],[19.32,23.0,'light'],[23.0,33.5,'cam'],[33.5,42.4,'light'],[42.4,99,'cam']];
+const BOUNDS=SC.slice(1).map(s=>s[0]);
+const scene=t=>SC.find(s=>t>=s[0]&&t<s[1])||SC[SC.length-1];
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug'];
+function build(states){
+  $('mapg').innerHTML=states.map(s=>`<path class="mapst" id="ms_${s.n.replace(/\W/g,'')}" d="${s.d}"/>`).join('');window.NS=states.map(s=>s.n.replace(/\W/g,''));
+  $('mons').innerHTML=MON.map((m,i)=>`<span class="mon">${m}<b id="mo${i}">$</b></span>`).join('');
+  const P=[38,46,44,58,63,74,88],Y=['2019','2020','2021','2022','2023','2024','2025'];
+  $('bars').innerHTML=P.map((p,i)=>`<div id="bar${i}" style="flex:1;border-radius:10px 10px 4px 4px;background:${i===P.length-1?'#30d158':'#c7ecd3'};height:${p}%;transform-origin:50% 100%;transform:scaleY(0)"></div>`).join('');
+  $('yrs').innerHTML=Y.map(y=>`<div style="flex:1;text-align:center;font:600 16px Inter;color:#8e8e93">${y}</div>`).join('');
+  buildTitles();}
+const vid=$('vid'),cut=$('cut'),cx=cut.getContext('2d'),mc=document.createElement('canvas');mc.width=720;mc.height=1280;const mx=mc.getContext('2d');
+async function loadImg(src){const im=new Image();im.src=src;await im.decode();return im;}
+async function setImg(el,src){el.src=src;await el.decode();}
+const BRL={sitter:[3.9,7.3],tv:[23.25,27.35],laptop:[28.95,32.95],couple:[49.3,52.6]};
+const BEH=[[.7,2.95],[27.55,28.55]];
+async function setFrame(n,t){
+  const id=String(n).padStart(5,'0');const needM=BEH.some(b=>t>=b[0]&&t<b[1]);
+  const [f,m]=await Promise.all([loadImg('src/'+id+'.jpg'),needM?loadImg('raw/'+id+'.png'):null]);
+  const jobs=[setImg(vid,f.src),setImg($('faceImg'),f.src)];
+  for(const k in BRL){const [a,b]=BRL[k];if(t>=a-.1&&t<=b+.3){const bn=Math.min(150,Math.max(1,Math.floor((t-a)*25)+1));jobs.push(setImg($(k+'Img'),'broll/'+k+'/'+String(bn).padStart(5,'0')+'.jpg'));}}
+  await Promise.all(jobs);
+  if(needM){cx.clearRect(0,0,720,1280);cx.drawImage(f,0,0);mx.drawImage(m,0,0,720,1280);
+    const a=cx.getImageData(0,0,720,1280),b=mx.getImageData(0,0,720,1280);
+    for(let i=3;i<a.data.length;i+=4){let v=b.data[i-3];v=Math.min(255,Math.max(0,(v-60)*1.6));a.data[i]=v;}
+    cx.putImageData(a,0,0);}
+}
+const ZC=[1.0,1.07,1.03,1.1];
+function render(t){
+  const S=scene(t);let tb=0;for(const b of BOUNDS){const d=Math.abs(t-b);if(d<.2)tb=Math.max(tb,1-d/.2);}
+  const camOn=S[2]==='cam';
+  const ci=CH.findIndex((c,i)=>t>=c[0][1]-.05&&(!CH[i+1]||t<CH[i+1][0][1]-.05));const c0=ci>=0?CH[ci][0][1]:0;
+  const k=Math.max(0,ci);const za=eo(clamp((t-c0+.05)/.3));let z=ZC[(k+3)%4]+(ZC[k%4]-ZC[(k+3)%4])*za+.012*Math.max(0,t-c0);
+  if(t>=27.42&&t<28.6)z=1.0+.18*eo(clamp((t-27.42)/.25));
+  $('cam').style.opacity=camOn?1:0;$('cam').style.filter=tb>.05?`blur(${tb*10}px)`:'none';
+  const tr=`scale(${z*(1+.08*tb)})`;vid.style.transform=tr;cut.style.transform=tr;$('titB').style.transform=tr;
+  const bw=t>=27.42&&t<28.55;
+  vid.style.filter=`contrast(1.1) saturate(${bw?.08:1.15}) sepia(${bw?0:.08}) brightness(${bw?.68:.97})`;
+  const beh=BEH.some(b=>t>=b[0]&&t<b[1]);cut.style.opacity=beh?1:0;cut.style.filter=bw?'contrast(1.1) saturate(1.15) sepia(.08) brightness(.97)':vid.style.filter;
+  $('dark').style.opacity=S[2]==='dark'?1:0;$('light').style.opacity=S[2]==='light'?1:0;
+  $('stage').style.filter=tb>.05&&!camOn?`blur(${tb*8}px)`:'none';
+  $('flash').style.opacity=tb>.85?.25:0;
+  // face bubble
+  const fo=camOn?0:1,fs=$('face');fs.style.opacity=fo;
+  fs.style.left=(S[2]==='light'?500:40)+'px';fs.style.top='1040px';fs.style.transform=`scale(${fo?1+.03*Math.sin(t*3):0})`;
+  {const F=FACE[Math.min(FACE.length-1,Math.max(0,Math.round(t*25)))],fi=$('faceImg');const kk=175/(F[2]*1.15);fi.style.width=(720*kk)+'px';fi.style.height=(1280*kk)+'px';fi.style.left=(85-F[0]*kk)+'px';fi.style.top=(85-F[1]*kk)+'px';}
+  // b-roll cards
+  card($('sitterCard'),t,3.9,7.3,{ry:-16,rz:4,from:'right'});
+  card($('tvCard'),t,23.25,27.35,{ry:-16,rz:4,from:'right'});
+  card($('laptopCard'),t,28.95,32.95,{ry:-16,rz:4,from:'right'});
+  card($('coupleCard'),t,49.3,52.6,{ry:-16,rz:4,from:'right'});
+  // bill
+  card($('bill'),t,9.85,14.0,{ry:0,rx:8,rz:0,from:'down',dur:.5});
+  MON.forEach((m,i)=>{const a=clamp((t-(10.3+i*.18))/.18);$('mo'+i).style.transform=`scale(${a>0?back(a):0})`;});
+  {const r=$('rbBill'),e=$('comRow');r.style.left=(e.offsetLeft-8)+'px';r.style.top=(e.offsetTop-4)+'px';r.style.width=(e.offsetWidth+16)+'px';r.style.height=(e.offsetHeight+8)+'px';
+   const a=eo5(clamp((t-11.0)/.25));r.style.opacity=t>=11.0&&t<14.1?a:0;r.style.transform=`scale(${1.08-.08*a})`;}
+  // chart
+  card($('chart'),t,19.42,22.95,{ry:0,rx:8,rz:0,from:'down',dur:.5});
+  for(let i=0;i<7;i++){const a=eo(clamp((t-(19.9+i*.14))/.35));$('bar'+i).style.transform=`scaleY(${a})`;}
+  // agent diagram
+  card($('agCard'),t,33.55,35.35,{ry:0,rx:8,rz:0,from:'up'});
+  {const aa=eo5(clamp((t-34.0)/.25));$('agRb').style.opacity=t>34.0?aa:0;const x=eo5(clamp((t-34.55)/.25));$('agX').style.transform=`rotate(-30deg) scaleX(${x})`;$('agN').style.opacity=1-.55*x;}
+  // payment
+  card($('pay'),t,35.4,42.3,{ry:0,rx:8,rz:0,from:'down',dur:.5});
+  {const c=eo(clamp((t-36.9)/.6));$('pCom').style.width=(60*(1-c))+'%';$('pIns').style.width=(40+60*c)+'%';$('pIns').textContent=c>.5?'Just insurance ✓':'Insurance';$('pComV').textContent=c>.95?'$0':'$$$';$('pComV').style.color=c>.95?'#30d158':'#ff3b30';
+   const ra=eo5(clamp((t-36.95)/.25));$('rbPay').style.opacity=t>36.95&&t<38.3?ra:0;}
+  // map
+  card($('mapCard'),t,43.6,45.7,{ry:-16,rz:4,from:'right'});
+  if(window.NS)NS.forEach((n,i)=>{const e=$('ms_'+n);if(e)e.style.fill=t>=43.75+(i%25)*.03?'#0a84ff':'#d9d9df';});
+  fade($('ver'),t,47.35,48.8,{c:true,sc:.6});
+  // CTA
+  fade($('cbar'),t,52.45,60,{c:true,sc:.8,out:.01});const msgT='Check what you could save';$('cbt').textContent=msgT.slice(0,Math.floor(clamp((t-52.55)/.45)*msgT.length));
+  $('send').style.transform=`scale(${t>53.15&&t<53.27?.85:1})`;
+  // titles & captions
+  const tOn=titles(t);
+  let cy=1010,pill=false;if(!camOn){cy=1060;pill=true;}
+  caption(t,cy,tOn||t>=52.45||(t>=27.4&&t<28.56),pill);
+  if(!camOn){$('cap').style.left=(S[2]==='light'?30:230)+'px';$('cap').style.width='460px';}else{$('cap').style.left='40px';$('cap').style.width='640px';}
+}
+window.API={build,setWords:w=>{WORDS=w;buildChunks();},setFrame,render};
+</script></body></html>
