@@ -25,7 +25,7 @@ for j,(a,b,nm) in enumerate(SPLIT):
   st+=1;fc.append(f"[{cur}][bb{j}]overlay=x={sl(a)}:y=960:eof_action=pass:enable='between(t,{a},{b})'[x{st}]");cur=f"x{st}"
   st+=1;fc.append(f"[{cur}]drawbox=x=0:y=952:w=1080:h=16:color=0xffd23f@1:t=fill:enable='between(t,{a},{b})'[x{st}]");cur=f"x{st}"
   idx+=1
-inputs+=["-framerate","25","-start_number","0","-i","cap/fo/%05d.png","-i","clicks.wav"]
+inputs+=["-framerate","25","-start_number","0","-i","gfx/fo/%05d.png","-i","clicks.wav"]
 fc.append(f"[{cur}][{idx}:v]overlay=0:0:eof_action=pass,format=yuv420p[v]")
 fc.append(f"[{idx+1}:a]volume=0.6[c];[0:a][c]amix=inputs=2:normalize=0:duration=first[a]")
 subprocess.run(["ffmpeg","-v","error","-y"]+inputs+["-filter_complex",";".join(fc),"-map","[v]","-map","[a]","-c:v","libx264","-crf","18","-preset","medium","-c:a","aac","-b:a","192k","-movflags","+faststart","-t",str(D),OUT],check=True);print('done')
