@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;src:url(mont.woff2);font-weight:100 900}
+@font-face{font-family:Anton;src:url(anton.woff2)}
+@font-face{font-family:Ser;src:url(isi.woff2);font-style:italic}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Mont}
+.L{position:absolute;inset:0;display:none}
+#cap{position:absolute;left:40px;width:1000px;top:1250px;text-align:center;white-space:nowrap;z-index:5}
+#cap span{display:inline-block;font:800 68px/1.2 Mont;color:#fff;margin:0 12px;text-shadow:0 4px 24px rgba(0,0,0,.85),0 2px 4px rgba(0,0,0,.6);vertical-align:baseline}
+#cap span.em{font:italic 400 112px/1 Ser;color:#f0cf8a;letter-spacing:0;text-shadow:0 4px 28px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.8)}
+.g{position:absolute;display:none}
+.glass{background:rgba(14,14,16,.8);border:1.5px solid rgba(255,255,255,.16);border-radius:30px;box-shadow:0 30px 70px rgba(0,0,0,.6);color:#fff}
+.lab{font:600 26px Mont;letter-spacing:6px;color:#a9a9ad;text-transform:uppercase}
+.gold{color:#e8c37a}
+svg{overflow:visible}.d{fill:none;stroke-dasharray:1;stroke-linecap:round;stroke-linejoin:round}
+.bw{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}
+#prog{position:absolute;left:0;top:0;height:6px;background:#e8c37a}
+.tile{height:112px;border-radius:12px;background:#26262a;position:relative;overflow:hidden}
+.tile:before{content:'';position:absolute;left:50%;top:18px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#3a3a40}
+.tile:after{content:'';position:absolute;left:50%;top:64px;width:84px;height:70px;margin-left:-42px;border-radius:42px 42px 0 0;background:#3a3a40}
+.ai{position:absolute;right:8px;top:8px;border:1.5px solid #e8c37a;color:#e8c37a;font:700 20px Mont;padding:2px 8px;border-radius:6px;letter-spacing:2px}
+.ck{display:flex;align-items:center;gap:26px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.1);font:700 50px Mont}
+.ck:last-child{border:none}
+</style></head><body>
+<!-- ============ BEHIND LAYER (v=2) ============ -->
+<div id="BH" class="L">
+  <div id="w1" class="bw" style="top:250px;font:400 330px/1 Anton;color:#f2f2f2;letter-spacing:6px">BANNED</div>
+  <div id="w2" class="bw" style="top:120px;font:italic 400 360px/1 Ser;color:#e8c37a">real.</div>
+  <div id="w3" class="bw" style="top:250px;font:400 360px/1 Anton;color:#f2f2f2;letter-spacing:8px">FREE</div>
+  <div id="w4" class="bw" style="top:120px;font:italic 400 280px/1 Ser;color:#e8c37a">only one.</div>
+</div>
+<!-- ============ FRONT LAYER (v=1) ============ -->
+<div id="FR" class="L">
+<div id="prog"></div>
+<!-- banned card -->
+<div id="gB" class="g glass" style="left:120px;width:840px;top:800px;padding:26px 30px 22px">
+  <div style="display:flex;align-items:center;gap:22px"><div style="width:96px;height:96px;border-radius:50%;background:#3a3a40;position:relative;overflow:hidden"><div style="position:absolute;left:30px;top:16px;width:36px;height:36px;border-radius:50%;background:#55555c"></div><div style="position:absolute;left:14px;top:58px;width:68px;height:60px;border-radius:34px 34px 0 0;background:#55555c"></div></div>
+   <div><div style="font:800 42px Mont">Alex Puth <span style="font:500 28px Mont;color:#8e8e93">@alexputh</span></div><div class="lab" style="margin-top:6px;font-size:20px" id="bSt">ACTIVE</div></div></div>
+  <div id="grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;position:relative"></div>
+  <div id="scan" style="position:absolute;left:20px;right:20px;height:3px;background:#e8c37a;box-shadow:0 0 24px 6px rgba(232,195,122,.6);display:none"></div>
+  <div id="stamp" style="position:absolute;left:50%;top:58%;border:3px solid #ff5a5f;color:#ff5a5f;background:rgba(14,14,16,.85);font:800 52px Mont;letter-spacing:10px;padding:16px 34px;border-radius:10px;white-space:nowrap">ACCOUNT BANNED</div>
+  <div style="position:absolute;right:22px;bottom:10px;font:600 16px Mont;letter-spacing:4px;color:#6e6e73">ILLUSTRATION</div></div>
+<!-- checklist -->
+<div id="gK" class="g glass" style="left:150px;width:780px;top:800px;padding:14px 44px">
+  <div class="ck" id="k0"><svg width="64" height="64" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#e8c37a" stroke-width="5"/><path id="kc0" class="d" pathLength="1" d="M30 52 L45 66 L72 36" stroke="#e8c37a" stroke-width="9"/></svg>It's free</div>
+  <div class="ck" id="k1"><svg width="64" height="64" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#e8c37a" stroke-width="5"/><path id="kc1" class="d" pathLength="1" d="M30 52 L45 66 L72 36" stroke="#e8c37a" stroke-width="9"/></svg>No agent calls</div>
+  <div class="ck" id="k2"><svg width="64" height="64" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#e8c37a" stroke-width="5"/><path id="kc2" class="d" pathLength="1" d="M30 52 L45 66 L72 36" stroke="#e8c37a" stroke-width="9"/></svg>Nothing to buy</div></div>
+<!-- bars -->
+<div id="gE" class="g glass" style="left:190px;width:700px;top:790px;height:400px">
+  <div class="lab" style="position:absolute;left:0;right:0;top:28px;text-align:center">Same car · same coverage</div>
+  <div id="e1" style="position:absolute;left:170px;bottom:90px;width:120px;background:linear-gradient(#fff,#cfcfd4);border-radius:8px 8px 0 0"></div>
+  <div id="e2" style="position:absolute;left:410px;bottom:90px;width:120px;background:linear-gradient(#f0d49a,#c9a35e);border-radius:8px 8px 0 0"></div>
+  <div style="position:absolute;left:60px;right:60px;bottom:88px;height:2px;background:rgba(255,255,255,.4)"></div>
+  <div style="position:absolute;left:130px;width:200px;bottom:34px;text-align:center;font:700 32px Mont">You</div>
+  <div style="position:absolute;left:350px;width:240px;bottom:34px;text-align:center;font:700 32px Mont" class="gold">Someone else</div>
+  <div id="eQ" style="position:absolute;left:540px;top:120px;font:italic 400 76px Ser" class="gold">less?</div></div>
+<!-- agent diagram -->
+<div id="gF" class="g glass" style="left:110px;width:860px;top:800px;height:380px">
+  <div class="lab" style="position:absolute;left:0;right:0;top:26px;text-align:center">Your agent</div>
+  <div style="position:absolute;left:60px;top:150px;width:150px;height:150px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font:700 30px Mont">AGENT</div>
+  <svg style="position:absolute;left:0;top:0" width="860" height="380"><path id="l0" class="d" pathLength="1" d="M212 225 C420 225 440 125 600 125" stroke="#fff" stroke-width="2.5"/><path id="l1" class="d" pathLength="1" d="M212 225 L600 225" stroke="#e8c37a" stroke-width="3.5"/><path id="l2" class="d" pathLength="1" d="M212 225 C420 225 440 325 600 325" stroke="#fff" stroke-width="2.5"/></svg>
+  <div id="c0" style="position:absolute;left:610px;top:95px;width:200px;height:60px;border-radius:30px;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font:600 26px Mont;letter-spacing:3px">INSURER A</div>
+  <div id="c1" style="position:absolute;left:610px;top:195px;width:200px;height:60px;border-radius:30px;border:2px solid #e8c37a;display:flex;align-items:center;justify-content:center;font:600 26px Mont;letter-spacing:3px;color:#e8c37a">INSURER B</div>
+  <div id="c2" style="position:absolute;left:610px;top:295px;width:200px;height:60px;border-radius:30px;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font:600 26px Mont;letter-spacing:3px">INSURER C</div></div>
+<!-- timeline -->
+<div id="gH" class="g glass" style="left:110px;width:860px;top:820px;height:300px">
+  <div class="lab" style="position:absolute;left:0;right:0;top:28px;text-align:center">Next payment</div>
+  <div id="hL" style="position:absolute;left:60px;top:150px;height:2px;background:rgba(255,255,255,.35)"></div>
+  <div id="hG" style="position:absolute;left:60px;top:148px;height:6px;background:#e8c37a;border-radius:3px"></div>
+  <div id="hR" style="position:absolute;left:470px;top:148px;height:6px;background:#ff5a5f;border-radius:3px"></div>
+  <div id="hPin" style="position:absolute;left:466px;top:100px;width:8px;height:100px;background:#fff;border-radius:4px;transform-origin:50% 100%"></div>
+  <div id="hB" style="position:absolute;left:120px;top:190px;font:italic 400 76px Ser" class="gold">before</div>
+  <div id="hA" style="position:absolute;left:560px;top:190px;font:italic 400 76px Ser;color:#ff5a5f">not after</div></div>
+<!-- CTA -->
+<div id="cta" class="g" style="left:50%;top:860px;background:#fff;color:#111;font:800 60px Mont;padding:30px 60px;border-radius:70px;white-space:nowrap;box-shadow:0 20px 60px rgba(0,0,0,.6)">Check your rate ↓</div>
+<div id="ring" class="g" style="border:2px solid #e8c37a;border-radius:90px"></div>
+<div id="tap" class="g" style="border:5px solid #fff;border-radius:50%"></div>
+<div id="cap"></div>
+</div>
+<script>
+const V=+new URLSearchParams(location.search).get('v')||1;
+const D=56.44;let W=[],CH=[];const $=id=>document.getElementById(id);const cap=$('cap');
+const EM=/^(banned|AI\.?|gone\.?|real\.?|free\.?|agent|less|company\.?|month|know\.?|before|after\.?|rate\.?|friend|celebrity|website\??|Maybe\.?|No\.)$/i;
+function chunks(){CH=[];let c=[];W.forEach((w,i)=>{const p=W[i-1];if(c.length&&(c.length>=3||c.map(x=>x[0]).join(" ").length+w[0].length>16||(p&&w[1]-p[2]>.3)||/[.,?!:]$/.test(p[0]))){CH.push(c);c=[];}c.push(w);});if(c.length)CH.push(c);}
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),e5=x=>1-Math.pow(1-cl(x),5),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
+const dr=(id,p)=>{$(id).style.strokeDashoffset=(1-cl(p)).toFixed(4);};
+function win(id,a,b,t){const e=$(id);if(t<a||t>=b){e.style.display='none';return false;}e.style.display='block';const i=e5((t-a)/.5),o=eio((t-(b-.28))/.28);
+  e.style.opacity=Math.min(cl((t-a)/.2),1-o);e.style.filter='blur('+((1-i)*14+o*10).toFixed(1)+'px)';e.style.transform='translateY('+((1-i)*50).toFixed(1)+'px) scale('+(1.06-.06*i).toFixed(3)+')';return true;}
+function bword(id,a,b,t){const e=$(id);if(t<a||t>=b){e.style.display='none';return false;}e.style.display='block';const i=e5((t-a)/.45),o=eio((t-(b-.25))/.25);
+  e.style.opacity=Math.min(cl((t-a)/.15),1-o);e.style.filter='blur('+((1-i)*20).toFixed(1)+'px)';e.style.transform='scale('+(1.25-.25*i+(t-a)*.025).toFixed(3)+')';return true;}
+$('grid').innerHTML=Array.from({length:6},(_,i)=>'<div class="tile" id="tl'+i+'"><span class="ai" id="ai'+i+'">AI</span></div>').join('');
+function render(t){
+ if(V===2){$('BH').style.display='block';let b=false;b=bword('w1',6.9,8.7,t)||b;b=bword('w2',15.6,17.4,t)||b;b=bword('w3',19.2,20.6,t)||b;b=bword('w4',34.2,35.5,t)||b;return b?'x'+t.toFixed(2):'e';}
+ $('FR').style.display='block';let busy=false;$('prog').style.width=(1080*t/D)+'px';
+ if(win('gB',8.8,13.45,t)){busy=true;
+   for(let i=0;i<6;i++){const e=$('tl'+i);const p=eo((t-(8.9+i*.05))/.35);let ty=(1-p)*40,rot=0,op=p;const f=t-(12.35+[.0,.08,.03,.12,.05,.1][i]);if(f>0){ty+=1600*f*f;rot=[-1,1,-1,1,1,-1][i]*f*120;op*=1-cl(f/.55);}
+     e.style.transform='translateY('+ty.toFixed(1)+'px) rotate('+rot.toFixed(1)+'deg)';e.style.opacity=op;const rt=9.45+Math.floor(i/3)*.22;$('ai'+i).style.opacity=t>=rt?cl((t-rt)/.15):0;}
+   const sc=$('scan');const q=(t-9.3)/.6;sc.style.display=(q>0&&q<1)?'block':'none';sc.style.top=(150+q*250)+'px';
+   const k=eo((t-9.0)/.3);$('stamp').style.opacity=k;$('stamp').style.transform='translate(-50%,-50%) rotate(-6deg) scale('+(1.4-.4*k).toFixed(3)+')';
+   $('bSt').textContent=t>9.0?'SUSPENDED':'ACTIVE';$('bSt').style.color=t>9.0?'#ff5a5f':'#a9a9ad';
+   const z=eio((t-12.85)/.5);if(z>0){$('gB').style.opacity=1-z;$('gB').style.transform+=' scale('+(1-.15*z)+')';$('gB').style.filter='blur('+(z*12)+'px)';}}
+ if(win('gK',20.55,23.25,t)){busy=true;[[20.56,20.62],[20.75,20.9],[22.16,22.2]].forEach(([s,c],i)=>{const e=$('k'+i);const p=e5((t-s)/.4);e.style.opacity=i===0?1:cl((t-s)/.2);e.style.transform='translateX('+((i===0?0:(1-p)*60)).toFixed(0)+'px)';dr('kc'+i,(t-c)/.3);});}
+ if(win('gE',26.4,28.8,t)){busy=true;$('e1').style.height=(210*e5((t-26.6)/.7))+'px';$('e2').style.height=(120*e5((t-27.2)/.7))+'px';$('eQ').style.opacity=cl((t-27.4)/.3);$('eQ').style.filter='blur('+(8*(1-cl((t-27.4)/.3)))+'px)';}
+ if(win('gF',33.35,36.95,t)){busy=true;[0,1,2].forEach(i=>{dr('l'+i,(t-33.55-i*.1)/.5);const cut=i!==1&&t>34.4;const f=cl((t-34.4)/.35);$('l'+i).style.opacity=cut?1-f*.85:1;$('c'+i).style.opacity=cut?1-f*.75:cl((t-33.8-i*.1)/.25);});}
+ if(win('gH',43.85,46.9,t)){busy=true;$('hL').style.width=(740*eio((t-43.95)/.6))+'px';$('hPin').style.transform='scaleY('+e5((t-44.2)/.4)+')';$('hG').style.width=(410*e5((t-44.64)/.6))+'px';$('hR').style.width=(330*e5((t-46.16)/.5))+'px';
+   $('hB').style.opacity=cl((t-44.64)/.25);$('hA').style.opacity=cl((t-46.16)/.25);}
+ if(t>=48.4&&t<51.5){busy=true;const c=$('cta');c.style.display='block';const p=e5((t-48.4)/.5);const press=t>50.08&&t<50.24;c.style.opacity=Math.min(cl((t-48.4)/.2),cl((51.5-t)/.2));c.style.filter='blur('+((1-p)*12)+'px)';c.style.transform='translateX(-50%) scale('+((1.08-.08*p)*(press?.95:1))+')';
+   const r=$('ring');r.style.display='block';const rk=((t-48.9)%1.4)/1.4;const w0=c.offsetWidth,h0=c.offsetHeight;const s=1+.18*eo(rk);r.style.width=w0*s+'px';r.style.height=h0*s+'px';r.style.left=(540-w0*s/2)+'px';r.style.top=(860+h0/2-h0*s/2)+'px';r.style.opacity=t>48.9?(1-rk)*.9:0;
+   const tp=$('tap');const k=(t-50.08)/.5;tp.style.display=(k>0&&k<1)?'block':'none';const sz=30+200*eo(k);tp.style.width=tp.style.height=sz+'px';tp.style.left=(700-sz/2)+'px';tp.style.top=(935-sz/2)+'px';tp.style.opacity=1-k;}
+ else{$('cta').style.display='none';$('ring').style.display='none';$('tap').style.display='none';}
+ const i=CH.findIndex((c,i)=>t>=c[0][1]-.05&&t<(CH[i+1]?Math.min(CH[i+1][0][1]-.05,c[c.length-1][2]+.45):c[c.length-1][2]+.45));
+ const hide=t>=48.4&&t<50.0;
+ if(i<0||hide){cap.innerHTML='';return busy?'x'+t.toFixed(2):'e';}const c=CH[i];
+ cap.innerHTML=c.map((w,k)=>{const a=cl((t-w[1]+.06)/.14);const em=EM.test(w[0].replace(/,$/,''));return '<span class="'+(em?'em':'')+'" style="opacity:'+a.toFixed(2)+';filter:blur('+((1-a)*8).toFixed(1)+'px);transform:translateY('+((1-a)*14).toFixed(0)+'px)">'+(em?w[0].replace(/[,.]$/,'').toLowerCase():w[0])+'</span>';}).join('');
+ return (busy?'x'+t.toFixed(2):'')+cap.innerHTML;}
+window.API={setWords:w=>{W=w;chunks();},render};
+</script></body></html>
