@@ -1,0 +1,201 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;src:url(mont.woff2);font-weight:100 900}
+@font-face{font-family:Anton;src:url(anton.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Mont}
+#cap{position:absolute;left:40px;width:1000px;top:1215px;text-align:center;white-space:nowrap;transform-origin:50% 50%;z-index:5}
+#cap span{display:inline-block;font:900 76px/1.15 Mont;text-transform:uppercase;color:#fff;margin:0 20px;-webkit-text-stroke:11px #000;paint-order:stroke fill;text-shadow:0 8px 18px rgba(0,0,0,.55);transform-origin:50% 60%}
+#cap span.g1{color:#4be38a}#cap span.r1{color:#ff5a4e}#cap span.on{color:#ffd23f}
+.g{position:absolute;display:none;z-index:3}
+#prog{position:absolute;left:0;top:0;height:10px;background:#ffd23f;z-index:6}
+.ant{font-family:Anton;font-weight:400}
+.out{-webkit-text-stroke:10px #111;paint-order:stroke fill;text-shadow:0 10px 30px rgba(0,0,0,.55)}
+.panel{background:rgba(12,14,20,.82);border:3px solid rgba(255,255,255,.12);border-radius:34px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+svg{overflow:visible}
+.d{fill:none;stroke-dasharray:1;stroke-linecap:round;stroke-linejoin:round}
+/* banned card */
+#gB{left:110px;width:860px;top:790px;height:430px}
+#bCard{position:absolute;inset:0;background:#fff;border-radius:34px;box-shadow:0 24px 60px rgba(0,0,0,.5);padding:26px 30px}
+.av{width:104px;height:104px;border-radius:50%;background:linear-gradient(135deg,#cfd3da,#9aa1ad);position:relative;overflow:hidden;flex:none}
+.av:before{content:'';position:absolute;left:32px;top:18px;width:40px;height:40px;border-radius:50%;background:#eef0f3}
+.av:after{content:'';position:absolute;left:16px;top:64px;width:72px;height:60px;border-radius:36px 36px 0 0;background:#eef0f3}
+.bar{display:inline-block;height:18px;border-radius:9px;background:#dfe2e7;vertical-align:middle;margin-right:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px;position:relative}
+.tile{height:118px;border-radius:14px;background:linear-gradient(160deg,#d9dde3,#b9bfc9);position:relative;overflow:hidden}
+.tile:before{content:'';position:absolute;left:50%;top:18px;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:#f1f2f4}
+.tile:after{content:'';position:absolute;left:50%;top:70px;width:96px;height:80px;margin-left:-48px;border-radius:48px 48px 0 0;background:#f1f2f4}
+.ai{position:absolute;right:8px;top:8px;background:#ff3b30;color:#fff;font:900 24px Mont;padding:4px 10px;border-radius:8px;z-index:2}
+#scan{position:absolute;left:-10px;right:-10px;height:14px;background:#00e5ff;box-shadow:0 0 30px 10px rgba(0,229,255,.7);border-radius:7px;display:none}
+#stamp{position:absolute;left:50%;top:60%;border:10px solid #ff3b30;color:#ff3b30;background:rgba(255,255,255,.9);font:400 92px/1 Anton;padding:12px 32px;border-radius:20px;white-space:nowrap;letter-spacing:2px;display:none;z-index:4}
+#shock{position:absolute;left:50%;top:60%;width:100px;height:100px;margin:-50px;border-radius:50%;border:14px solid #ff3b30;display:none}
+#ill{position:absolute;right:20px;bottom:10px;font:700 20px Mont;color:#9aa1ad;letter-spacing:2px}
+.row{display:flex;align-items:center;gap:26px;background:#fff;border-radius:60px;padding:14px 40px 14px 16px;box-shadow:0 16px 40px rgba(0,0,0,.45);margin-bottom:18px;font:900 56px Mont;color:#111;width:820px}
+.ic{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;position:relative}
+#cta{left:50%;top:820px;display:none;align-items:center;gap:18px;background:#ffd23f;color:#111;font:900 64px Mont;padding:26px 50px;border-radius:26px;border:6px solid #111;box-shadow:0 14px 34px rgba(0,0,0,.5);white-space:nowrap;overflow:hidden}
+#shine{position:absolute;top:-20px;bottom:-20px;width:90px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg)}
+#cur{position:absolute;font-size:90px;z-index:7;display:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.rip{position:absolute;border:8px solid #fff;border-radius:50%;z-index:6;display:none}
+</style></head><body>
+<div id="prog"></div>
+
+<!-- A celebrity -> AI on TV broll -->
+<div id="gA" class="g" style="left:0;width:1080px;top:1110px;height:330px;text-align:center">
+  <div id="aW" class="ant out" style="position:absolute;left:0;right:0;top:40px;font-size:190px;color:#fff;letter-spacing:4px"></div>
+  <svg style="position:absolute;left:150px;top:150px" width="780" height="40"><path id="aS" class="d" pathLength="1" d="M0 24 L780 10" stroke="#ff3b30" stroke-width="22"/></svg>
+  <div id="aAI" style="position:absolute;left:720px;top:0;background:#ff3b30;color:#fff;font:400 110px/1 Anton;padding:10px 28px;border-radius:18px;transform:rotate(10deg);box-shadow:0 12px 30px rgba(0,0,0,.5)">AI</div></div>
+
+<!-- B banned card -->
+<div id="gB" class="g"><div id="bCard">
+  <div style="display:flex;align-items:center;gap:22px"><div class="av" id="bAv"></div><div><div style="font:900 44px Mont;color:#111" ><span id="bName"></span> <span id="bH" style="font:700 30px Mont;color:#8a8f98">@alexputh</span></div>
+   <div style="margin-top:8px;font:700 24px Mont;color:#8a8f98"><span class="bar" id="bb1"></span>followers <span class="bar" id="bb2" style="margin-left:18px"></span>likes</div></div></div>
+  <div class="grid" id="grid"></div><div id="scan"></div><div id="ill">ILLUSTRATION</div></div>
+  <div id="shock"></div><div id="stamp">ACCOUNT BANNED</div></div>
+
+<!-- C real check + check yourself (quiz broll) -->
+<div id="gC" class="g" style="left:0;width:1080px;top:1090px;height:360px">
+  <svg style="position:absolute;left:390px;top:10px" width="300" height="300" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="rgba(48,209,88,.92)" id="cBg"/><path id="cRing" class="d" pathLength="1" d="M50 4 A46 46 0 1 1 49.9 4" stroke="#fff" stroke-width="5"/><path id="cChk" class="d" pathLength="1" d="M28 52 L44 67 L74 35" stroke="#fff" stroke-width="10"/></svg>
+  <div id="cT" class="ant out" style="position:absolute;left:0;right:0;top:250px;text-align:center;font-size:96px;color:#4be38a">IT'S REAL</div></div>
+<div id="gY" class="g" style="left:0;width:1080px;top:1110px;height:330px">
+  <svg id="mag" style="position:absolute;left:0;top:0" width="200" height="200" viewBox="0 0 100 100"><circle cx="40" cy="40" r="26" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="10"/><path d="M60 60 L88 88" stroke="#fff" stroke-width="14" stroke-linecap="round"/></svg>
+  <div class="ant out" id="yT" style="position:absolute;left:0;right:0;top:210px;text-align:center;font-size:96px;color:#ffd23f">CHECK IT YOURSELF</div></div>
+
+<!-- D three benefits -->
+<div id="gD" class="g" style="left:130px;top:770px;width:820px">
+  <div class="row" id="d0"><div class="ic" style="background:#30d158"><span id="d0n" style="font:400 50px Anton;color:#fff">$0</span></div><span>IT'S FREE</span></div>
+  <div class="row" id="d1"><div class="ic" style="background:#0a84ff"><svg width="70" height="70" viewBox="0 0 100 100"><path fill="#fff" d="M30 14 L44 14 L50 32 L41 39 C46 51 53 58 64 62 L71 53 L88 59 L88 73 C88 80 81 85 74 83 C46 76 26 56 18 30 C16 21 22 14 30 14 Z"/><path id="d1x" class="d" pathLength="1" d="M8 92 L92 8" stroke="#ff3b30" stroke-width="12"/></svg></div><span>NO AGENT CALLS</span></div>
+  <div class="row" id="d2"><div class="ic" style="background:#ff9f0a"><svg width="70" height="70" viewBox="0 0 100 100"><path d="M10 22 H24 L34 64 H76 L86 34 H28" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="40" cy="80" r="7" fill="#fff"/><circle cx="70" cy="80" r="7" fill="#fff"/><path id="d2x" class="d" pathLength="1" d="M8 92 L92 8" stroke="#ff3b30" stroke-width="12"/></svg></div><span>NOTHING TO BUY</span></div></div>
+
+<!-- E bar chart (car broll) -->
+<div id="gE" class="g panel" style="left:140px;width:800px;top:1060px;height:380px">
+  <div style="position:absolute;left:0;right:0;top:18px;text-align:center;font:900 34px Mont;color:#fff;letter-spacing:3px">SAME CAR · SAME COVERAGE</div>
+  <div id="e1" style="overflow:hidden;position:absolute;left:150px;bottom:70px;width:180px;background:#ff3b30;border-radius:16px 16px 0 0;display:flex;justify-content:center;font:400 64px Anton;color:#fff;padding-top:10px">$$$</div>
+  <div id="e2" style="overflow:hidden;position:absolute;left:470px;bottom:70px;width:180px;background:#30d158;border-radius:16px 16px 0 0;display:flex;justify-content:center;font:400 64px Anton;color:#fff;padding-top:10px">$$</div>
+  <div style="position:absolute;left:40px;right:40px;bottom:66px;height:6px;background:#fff;border-radius:3px"></div>
+  <div style="position:absolute;left:150px;width:180px;bottom:14px;text-align:center;font:900 36px Mont;color:#fff">YOU</div>
+  <div style="position:absolute;left:430px;width:260px;bottom:14px;text-align:center;font:900 36px Mont;color:#fff">SOMEONE ELSE</div></div>
+
+<!-- F who calls you (ring + agent broll) -->
+<div id="gF" class="g panel" style="left:90px;width:900px;top:1060px;height:380px;overflow:hidden">
+  <div id="f1" style="position:absolute;inset:0">
+    <div id="fPh" style="position:absolute;left:330px;top:50px;width:240px;height:240px;border-radius:50%;background:#30d158;display:flex;align-items:center;justify-content:center"><svg width="150" height="150" viewBox="0 0 100 100"><path fill="#fff" d="M30 14 L44 14 L50 32 L41 39 C46 51 53 58 64 62 L71 53 L88 59 L88 73 C88 80 81 85 74 83 C46 76 26 56 18 30 C16 21 22 14 30 14 Z"/></svg></div>
+    <div id="fw1" style="position:absolute;left:310px;top:30px;width:280px;height:280px;border-radius:50%;border:6px solid #30d158"></div>
+    <svg style="position:absolute;left:300px;top:20px" width="300" height="300" viewBox="0 0 100 100"><path id="fx1" class="d" pathLength="1" d="M15 15 L85 85" stroke="#ff3b30" stroke-width="12"/><path id="fx2" class="d" pathLength="1" d="M85 15 L15 85" stroke="#ff3b30" stroke-width="12"/></svg>
+    <div style="position:absolute;left:0;right:0;bottom:16px;text-align:center;font:900 40px Mont;color:#fff">YOUR INSURANCE CO.?</div></div>
+  <div id="f2" style="position:absolute;inset:0">
+    <svg style="position:absolute;left:300px;top:22px" width="300" height="180" viewBox="0 0 200 120"><path d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="#333" stroke-width="22"/><path d="M20 110 A80 80 0 0 1 60 41" fill="none" stroke="#ff3b30" stroke-width="22"/><path d="M60 41 A80 80 0 0 1 140 41" fill="none" stroke="#ff9f0a" stroke-width="22"/><path d="M140 41 A80 80 0 0 1 180 110" fill="none" stroke="#30d158" stroke-width="22"/><g id="fNd"><path d="M100 110 L100 42" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g><circle cx="100" cy="110" r="12" fill="#fff"/></svg>
+    <div id="fMb" class="ant" style="position:absolute;left:0;right:0;top:205px;text-align:center;font-size:70px;color:#ff9f0a">MAYBE</div>
+    <div style="position:absolute;left:0;right:0;bottom:16px;text-align:center;font:900 40px Mont;color:#fff">YOUR AGENT?</div></div>
+  <div id="f3" style="position:absolute;inset:0">
+    <div style="position:absolute;left:70px;top:110px;width:150px;height:150px;border-radius:50%;background:#0a84ff;display:flex;align-items:center;justify-content:center;font:900 30px Mont;color:#fff">AGENT</div>
+    <svg style="position:absolute;left:0;top:0" width="900" height="380"><path id="l0" class="d" pathLength="1" d="M220 185 C420 185 480 70 640 70" stroke="#fff" stroke-width="8"/><path id="l1" class="d" pathLength="1" d="M220 185 L640 185" stroke="#fff" stroke-width="8"/><path id="l2" class="d" pathLength="1" d="M220 185 C420 185 480 300 640 300" stroke="#fff" stroke-width="8"/></svg>
+    <div id="c0" style="position:absolute;left:650px;top:30px;width:180px;height:80px;border-radius:16px;background:#555;display:flex;align-items:center;justify-content:center;font:900 28px Mont;color:#fff">CO. A</div>
+    <div id="c1" style="position:absolute;left:650px;top:145px;width:180px;height:80px;border-radius:16px;background:#555;display:flex;align-items:center;justify-content:center;font:900 28px Mont;color:#fff">CO. B</div>
+    <div id="c2" style="position:absolute;left:650px;top:260px;width:180px;height:80px;border-radius:16px;background:#555;display:flex;align-items:center;justify-content:center;font:900 28px Mont;color:#fff">CO. C</div>
+    <div id="fOne" style="position:absolute;left:250px;top:10px;font:900 34px Mont;color:#ffd23f">ONLY ONE COMPANY</div></div></div>
+
+<!-- G every month (bills broll) -->
+<div id="gG" class="g" style="left:0;width:1080px;top:1080px;height:360px">
+  <div style="position:absolute;left:170px;top:20px;width:300px;height:300px;perspective:800px">
+   <div id="gCal" style="width:300px;height:300px;border-radius:30px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden;transform-origin:50% 0">
+    <div style="height:80px;background:#ff3b30"></div><div id="gMon" class="ant" style="text-align:center;font-size:150px;line-height:210px;color:#111">JAN</div></div></div>
+  <div style="position:absolute;left:520px;top:60px"><div style="font:900 36px Mont;color:#fff;-webkit-text-stroke:7px #111;paint-order:stroke fill">PAYMENTS MADE</div>
+   <div id="gPaid" class="ant out" style="font-size:150px;color:#ff5a4e">0</div></div>
+  <div id="gCoin" class="ant out" style="position:absolute;left:800px;top:150px;font-size:70px;color:#ff5a4e">+1</div></div>
+
+<!-- H payment timeline -->
+<div id="gH" class="g panel" style="left:90px;width:900px;top:780px;height:330px">
+  <div style="position:absolute;left:0;right:0;top:22px;text-align:center;font:900 34px Mont;color:#fff;letter-spacing:3px">NEXT PAYMENT</div>
+  <div id="hG" style="position:absolute;left:60px;top:160px;height:24px;background:#30d158;border-radius:12px 0 0 12px"></div>
+  <div id="hR" style="position:absolute;left:520px;top:160px;height:24px;background:#ff3b30;border-radius:0 12px 12px 0"></div>
+  <div id="hL" style="position:absolute;left:60px;top:168px;height:8px;background:rgba(255,255,255,.5);border-radius:4px"></div>
+  <div style="position:absolute;left:500px;top:110px;width:40px;height:120px"><div id="hPin" style="width:40px;height:120px;background:#fff;border-radius:10px"></div></div>
+  <div id="hDot" style="position:absolute;top:146px;width:52px;height:52px;border-radius:50%;background:#ffd23f;border:6px solid #111"></div>
+  <div id="hB" style="position:absolute;left:90px;top:230px;font:400 64px Anton;color:#4be38a">BEFORE ✓</div>
+  <div id="hA" style="position:absolute;left:600px;top:230px;font:400 64px Anton;color:#ff5a4e">AFTER ✗</div></div>
+
+<!-- I CTA -->
+<div id="cta" class="g">CHECK YOUR RATE ↓<div id="shine"></div></div><div id="cur">👆</div><div class="rip" id="r1"></div><div class="rip" id="r2"></div>
+
+<!-- J send to friend (call broll) -->
+<div id="gJ" class="g" style="left:0;width:1080px;top:1090px;height:360px">
+  <svg style="position:absolute;left:0;top:0" width="1080" height="360"><path id="jTr" class="d" pathLength="1" d="M160 260 C360 20 640 20 860 170" stroke="#fff" stroke-width="8" stroke-dasharray="0.02 0.02" style="stroke-dasharray:1"/></svg>
+  <div style="position:absolute;left:90px;top:210px;width:130px;height:130px;border-radius:50%;background:#0a84ff;display:flex;align-items:center;justify-content:center;font:900 30px Mont;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5)">YOU</div>
+  <div id="jF" style="position:absolute;left:800px;top:110px;width:150px;height:150px;border-radius:50%;background:#ff9f0a;display:flex;align-items:center;justify-content:center;font:900 28px Mont;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5)">FRIEND</div>
+  <svg id="jP" style="position:absolute;left:0;top:0" width="110" height="110" viewBox="0 0 100 100"><path d="M8 50 L92 14 L68 88 L52 60 Z" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M52 60 L92 14" stroke="#111" stroke-width="5"/></svg>
+  <div id="jOk" style="position:absolute;left:910px;top:90px;width:70px;height:70px;border-radius:50%;background:#30d158;color:#fff;font:900 44px Mont;display:flex;align-items:center;justify-content:center">✓</div></div>
+
+<div id="cap"></div>
+<script>
+const SPLIT=[[0.9,4.4],[14.9,19.2],[24.6,28.8],[28.88,31.6],[31.68,36.95],[37.2,40.5],[51.5,55.4]];
+const D=56.44;let W=[],CH=[];const $=id=>document.getElementById(id);const cap=$('cap');
+const GREEN=/^\$|FREE|LESS|REAL/i,RED=/BANNED|GONE|AI\.?$/i;
+function chunks(){CH=[];let c=[];W.forEach((w,i)=>{const p=W[i-1];if(c.length&&(c.length>=3||c.map(x=>x[0]).join(" ").length+w[0].length>14||(p&&w[1]-p[2]>.3)||/[.,?!:]$/.test(p[0]))){CH.push(c);c=[];}c.push(w);});if(c.length)CH.push(c);}
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
+const back=x=>{x=cl(x);const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const ela=x=>{x=cl(x);return x===0||x===1?x:Math.pow(2,-10*x)*Math.sin((x*10-.75)*2*Math.PI/3)+1;};
+const dr=(id,p)=>{$(id).style.strokeDashoffset=(1-cl(p)).toFixed(4);};
+function win(id,a,b,t,disp){const e=$(id);if(t<a||t>=b){e.style.display='none';return false;}e.style.display=disp||'block';
+  const i=eo((t-a)/.35),o=eio((t-(b-.3))/.3);e.style.opacity=Math.min(cl((t-a)/.12),1-o);e.style.transform='translateY('+((1-i)*80+o*-60).toFixed(1)+'px) scale('+(.85+.15*back((t-a)/.4)-o*.1).toFixed(3)+')';return true;}
+$('grid').innerHTML=Array.from({length:6},(_,i)=>'<div class="tile" id="tl'+i+'"><span class="ai" id="ai'+i+'">AI</span></div>').join('');
+const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+function render(t){let busy=false;const sp=SPLIT.some(a=>t>=a[0]&&t<a[1]);
+  $('prog').style.width=(1080*t/D)+'px';
+  // A
+  if(win('gA',1.0,4.4,t)){busy=true;const s='CELEBRITY';const n=Math.floor(cl((t-1.95)/.45)*s.length);const gl=t>2.9&&t<3.25;$('aW').textContent=s.slice(0,n)+(n<s.length&&t>1.95?'|':'');
+    $('aW').style.textShadow=gl?((Math.sin(t*97)*14)+'px 0 #ff2d55,'+(-Math.sin(t*97)*14)+'px 0 #00e5ff'):'0 10px 30px rgba(0,0,0,.55)';$('aW').style.transform=gl?'translateX('+Math.sin(t*131)*12+'px) skewX('+Math.sin(t*71)*8+'deg)':'none';
+    dr('aS',(t-3.25)/.25);const k=cl((t-3.45)/.3);$('aAI').style.opacity=k?1:0;$('aAI').style.transform='rotate(10deg) scale('+(k?2-1*eo(k):0)+')';}
+  // B
+  if(win('gB',6.2,13.45,t)){busy=true;const C=$('bCard');C.style.transform='';
+    $('bAv').style.transform='scale('+back((t-6.3)/.35)+')';const nm='Alex Puth';$('bName').textContent=nm.slice(0,Math.floor(cl((t-6.4)/.35)*nm.length));$('bH').style.opacity=cl((t-6.75)/.2);
+    $('bb1').style.width=(90*eo((t-6.6)/.4))+'px';$('bb2').style.width=(70*eo((t-6.7)/.4))+'px';
+    for(let i=0;i<6;i++){const e=$('tl'+i);const p=eo((t-(6.45+i*.06))/.3);let ty=(1-p)*60,rot=0,op=p;
+      const f=t-(12.35+[.0,.08,.03,.12,.05,.1][i]);if(f>0){ty+=1800*f*f;rot=[-1,1,-1,1,1,-1][i]*f*160;op=1-cl(f/.6);}
+      e.style.transform='translateY('+ty.toFixed(1)+'px) rotate('+rot.toFixed(1)+'deg)';e.style.opacity=op;
+      const rowT=9.45+Math.floor(i/3)*.22;const a=$('ai'+i);a.style.transform='scale('+(t>=rowT?back((t-rowT)/.22):0)+')';e.style.filter=t>=rowT?'hue-rotate(200deg) saturate(2)':'none';}
+    const sc=$('scan');const sp2=(t-9.3)/.55;sc.style.display=(sp2>0&&sp2<1)?'block':'none';sc.style.top=(140+sp2*270)+'px';
+    const k=cl((t-7.04)/.16);const st=$('stamp');st.style.display=t>=7.04?'block':'none';st.style.transform='translate(-50%,-50%) rotate(-12deg) scale('+(2.4-1.4*eo(k)).toFixed(3)+')';st.style.opacity=k;
+    const w=cl((t-7.12)/.45);const sh=$('shock');sh.style.display=(w>0&&w<1)?'block':'none';sh.style.transform='scale('+(1+9*eo(w))+')';sh.style.opacity=1-w;
+    let jx=0;if(t>7.1&&t<7.5)jx=Math.sin(t*90)*14*(1-(t-7.1)/.4);
+    const g=cl((t-12.32)/.4);C.style.filter='grayscale('+g+')';const z=eio((t-12.85)/.45);
+    $('gB').style.transform+=' translateX('+jx.toFixed(1)+'px)';if(z>0){$('gB').style.transform+=' scale('+(1-z*.95)+')';$('gB').style.opacity=1-z;}}
+  // C
+  if(win('gC',15.6,17.55,t)){busy=true;$('cBg').style.transform='scale('+back((t-15.6)/.35)+')';$('cBg').style.transformOrigin='50px 50px';dr('cRing',(t-15.7)/.35);dr('cChk',(t-15.95)/.3);const k=eo((t-16.08)/.3);$('cT').style.opacity=k;$('cT').style.transform='translateY('+(1-k)*40+'px)';}
+  if(win('gY',17.6,19.2,t)){busy=true;const a=(t-17.6)*5.5;$('mag').style.transform='translate('+(440+150*Math.cos(a))+'px,'+(10+30*Math.sin(a))+'px) rotate('+Math.sin(a)*12+'deg)';}
+  // D
+  if(win('gD',19.25,23.25,t)){busy=true;[19.36,20.56,22.16].forEach((s,i)=>{const e=$('d'+i);const p=eo((t-s)/.35);e.style.opacity=t>=s?1:0;e.style.transform='translateX('+((1-p)*-900).toFixed(0)+'px)';});
+    const n=Math.round(49*(1-eo((t-19.5)/.45)));$('d0n').textContent='$'+n;dr('d1x',(t-20.95)/.25);dr('d2x',(t-22.5)/.25);}
+  // E
+  if(win('gE',25.0,28.8,t)){busy=true;$('e1').style.height=(230*eo((t-25.35)/.5))+'px';$('e2').style.height=(120*ela((t-27.2)/.9))+'px';}
+  // F
+  if(win('gF',29.9,36.95,t)){busy=true;const ph=t<31.6?0:t<33.4?1:2;const sl=(id,a,b)=>{const e=$(id);const i=eo((t-a)/.35),o=eio((t-b)/.35);e.style.transform='translateX('+((1-i)*900-o*900).toFixed(0)+'px)';e.style.display=(t>=a-.01&&t<b+.36)?'block':'none';};
+    sl('f1',29.9,31.55);sl('f2',31.6,33.35);sl('f3',33.4,99);
+    const rg=t<31.12;$('fPh').style.transform=rg?'rotate('+Math.sin(t*60)*12+'deg)':'none';const wv=((t-29.9)%.6)/.6;$('fw1').style.transform='scale('+(1+.5*wv)+')';$('fw1').style.opacity=rg?1-wv:0;
+    dr('fx1',(t-31.12)/.15);dr('fx2',(t-31.22)/.15);
+    const nd=t<32.64?-70*eo((t-31.7)/.4):-70+70*ela((t-32.64)/1.0);$('fNd').style.transform='rotate('+nd+'deg)';$('fNd').style.transformOrigin='100px 110px';$('fMb').style.opacity=cl((t-32.64)/.2);
+    [0,1,2].forEach(i=>{dr('l'+i,(t-33.6-i*.08)/.4);const cut=i!==1&&t>34.4;$('l'+i).style.opacity=cut?1-cl((t-34.4)/.3):1;$('c'+i).style.background=(i===1&&t>34.4)?'#0a84ff':'#555';$('c'+i).style.opacity=cut?.35+.65*(1-cl((t-34.4)/.3)):1;});
+    $('fOne').style.opacity=cl((t-34.5)/.25);}
+  // G
+  if(win('gG',37.35,40.55,t)){busy=true;const p=(t-37.6)/.25;const i=Math.max(0,Math.min(11,Math.floor(p)));const f=p-Math.floor(p);$('gMon').textContent=MON[i];
+    $('gCal').style.transform=(p>0&&i<11)?'rotateX('+(f<.5?-f*140:-(1-f)*140)+'deg)':'none';$('gPaid').textContent=String(Math.max(0,i+(p>0?1:0)));
+    $('gCoin').style.opacity=p>0&&i<11?1-f:0;$('gCoin').style.transform='translateY('+(-f*90)+'px)';}
+  // H
+  if(win('gH',43.85,46.9,t)){busy=true;const L=eo((t-43.95)/.4);$('hL').style.width=(780*L)+'px';$('hPin').style.transform='scaleY('+back((t-44.2)/.3)+')';
+    $('hG').style.width=(440*eo((t-44.64)/.4))+'px';$('hR').style.width=(320*eo((t-46.16)/.35))+'px';$('hB').style.opacity=cl((t-44.64)/.2);$('hA').style.opacity=cl((t-46.16)/.2);
+    const x=60+400*eio((t-44.3)/1.5)+(t>46.16?320*eo((t-46.16)/.5):0);$('hDot').style.left=(x-26)+'px';}
+  // I
+  if(t>=48.4&&t<51.5){busy=true;const p=cl((t-48.4)/.3);const c=$('cta');c.style.display='flex';c.style.opacity=Math.min(p,cl((51.5-t)/.15));const press=t>50.08&&t<50.26;c.style.transform='translateX(-50%) scale('+((.6+.4*back(p))*(press?.92:1))+')';
+    $('shine').style.left=(-150+((t-48.5)%1.2)/1.2*1100)+'px';
+    const cu=$('cur');cu.style.display=t>=48.9?'block':'none';const q=eio((t-48.9)/1.0);cu.style.left=(900-300*q)+'px';cu.style.top=(1150-200*q)+'px';
+    [['r1',50.08],['r2',50.22]].forEach(([id,s])=>{const r=$(id);const k=(t-s)/.5;r.style.display=(k>0&&k<1)?'block':'none';const sz=40+260*eo(k);r.style.width=r.style.height=sz+'px';r.style.left=(660-sz/2)+'px';r.style.top=(960-sz/2)+'px';r.style.opacity=1-k;});}
+  else{$('cta').style.display='none';$('cur').style.display='none';$('r1').style.display='none';$('r2').style.display='none';}
+  // J
+  if(win('gJ',51.7,55.4,t)){busy=true;const k=eio((t-51.9)/1.3);dr('jTr',k);const P=u=>{const a=[160,260],b=[360,20],c=[640,20],d=[860,170];const m=1-u;return [m*m*m*a[0]+3*m*m*u*b[0]+3*m*u*u*c[0]+u*u*u*d[0],m*m*m*a[1]+3*m*m*u*b[1]+3*m*u*u*c[1]+u*u*u*d[1]];};
+    const p=P(k),q=P(Math.min(1,k+.01));const ang=Math.atan2(q[1]-p[1],q[0]-p[0])*180/Math.PI+22;$('jP').style.transform='translate('+(p[0]-55)+'px,'+(p[1]-55)+'px) rotate('+ang+'deg)';$('jP').style.opacity=k<.98?1:0;
+    $('jF').style.transform='scale('+(t>53.2?back((t-53.2)/.35):1)+')';$('jOk').style.transform='scale('+(t>=53.3?back((t-53.3)/.3):0)+')';}
+  let top=sp?990:1215;if(t>=6.2&&t<13.45)top=1270;cap.style.top=top+'px';
+  const i=CH.findIndex((c,i)=>t>=c[0][1]-.05&&t<(CH[i+1]?Math.min(CH[i+1][0][1]-.05,c[c.length-1][2]+.5):c[c.length-1][2]+.5));
+  if(i<0){cap.innerHTML='';return busy?'x'+t.toFixed(2):'e';}const c=CH[i];let last=-1;c.forEach((w,k)=>{if(t>=w[1]-.03)last=k;});
+  cap.innerHTML=c.map((w,k)=>{let s=1;if(k===last)s=Math.max(1.06,1+.12*(1-eo((t-w[1]+.03)/.12)));const cls=k===last?'on':(GREEN.test(w[0])?'g1':(RED.test(w[0])?'r1':''));return '<span class="'+cls+'" style="transform:scale('+s.toFixed(3)+')">'+w[0]+'</span>';}).join('');
+  const a=eo((t-c[0][1]+.05)/.12);cap.style.transform='scale('+(.85+.15*a).toFixed(3)+')';return (busy?'x'+t.toFixed(2):'')+cap.innerHTML+a.toFixed(2)+top+Math.round(t*25/6);}
+window.API={setWords:w=>{W=w;chunks();},render};
+</script></body></html>
